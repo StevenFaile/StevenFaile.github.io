@@ -178,12 +178,15 @@ img {
     opacity: 1;
 }
 
-.circle-resume { background: var(--circle-steel); color: var(--accent-ink); }
-.circle-research { background: var(--circle-olive); color: var(--accent-ink); }
-.circle-personal { background: var(--circle-copper); color: var(--accent-ink); }
-.circle-outreach { background: var(--circle-slate); color: var(--text-strong); }
-.circle-competencies { background: var(--circle-sand); color: var(--accent-ink); }
-.circle-toolkit { background: var(--circle-plum); color: var(--text-strong); }
+/* Top bar bubbles: one gray fill; the section in view turns slate (same as the Contact bubble was) */
+.topbar nav a.circle-mini {
+    background: #5C6370;
+    color: var(--text-strong);
+}
+
+.topbar nav a.circle-mini.is-active {
+    background: var(--circle-slate);
+}
 
 /* --- Hero --- */
 .hero {

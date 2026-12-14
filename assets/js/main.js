@@ -35,6 +35,43 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // Top bar bubbles: mark the bubble for the section in view as selected
+    const miniLinks = Array.from(document.querySelectorAll('.mini-circles a[href^="#"]'));
+    const miniSections = miniLinks
+        .map(link => ({ link: link, el: document.querySelector(link.getAttribute('href')) }))
+        .filter(item => item.el);
+
+    function setActiveBubble() {
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        const lineY = window.scrollY + window.innerHeight * 0.4;
+        let current = null;
+        let bestTop = -Infinity;
+        miniSections.forEach(item => {
+            const top = item.el.getBoundingClientRect().top + window.scrollY;
+            if (top <= lineY && top > bestTop) {
+                bestTop = top;
+                current = item;
+            }
+        });
+        if (atBottom && miniSections.length) {
+            current = miniSections[miniSections.length - 1];
+        }
+        miniLinks.forEach(link => link.classList.toggle('is-active', current !== null && link === current.link));
+    }
+
+    let bubbleFrame = null;
+    function queueActiveBubble() {
+        if (bubbleFrame === null) {
+            bubbleFrame = requestAnimationFrame(() => {
+                bubbleFrame = null;
+                setActiveBubble();
+            });
+        }
+    }
+    window.addEventListener('scroll', queueActiveBubble, { passive: true });
+    window.addEventListener('resize', queueActiveBubble);
+    setActiveBubble();
+
     // Project page specific functionality
     if (window.location.pathname.includes('projects/')) {
         // Add any project-specific JavaScript here
