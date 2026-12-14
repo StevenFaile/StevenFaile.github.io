@@ -897,7 +897,7 @@ footer a {
     font-family: var(--font-heading);
     font-size: 1.2rem;
     font-weight: 800;
-    color: var(--text-strong);
+    color: var(--accent);
     margin-bottom: 18px;
 }
 
@@ -924,12 +924,6 @@ footer a {
     background: #1E2129;
     color: #E5E8EE;
     font-size: 0.95rem;
-}
-
-.chip-list-accent li {
-    border-color: rgba(163, 230, 53, 0.55);
-    color: var(--accent);
-    background: transparent;
 }
 
 .skill-card {
@@ -970,6 +964,7 @@ footer a {
     font-family: var(--font-heading);
     font-size: 1.05rem;
     font-weight: 800;
+    color: var(--accent);
     margin-bottom: 8px;
 }
 
