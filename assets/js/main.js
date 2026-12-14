@@ -41,9 +41,31 @@ document.addEventListener('DOMContentLoaded', function() {
         .map(link => ({ link: link, el: document.querySelector(link.getAttribute('href')) }))
         .filter(item => item.el);
 
+    // After a bubble is clicked, keep that bubble selected until the smooth scroll ends,
+    // so the scroll position is not used to pick a neighbouring section.
+    let clickedLink = null;
+    let clickLockTimer = null;
+    function releaseClickLock() {
+        clickedLink = null;
+        clearTimeout(clickLockTimer);
+    }
+    miniSections.forEach(item => {
+        item.link.addEventListener('click', () => {
+            clickedLink = item.link;
+            clearTimeout(clickLockTimer);
+            clickLockTimer = setTimeout(releaseClickLock, 2000);
+            setActiveBubble();
+        });
+    });
+    window.addEventListener('scrollend', releaseClickLock);
+
     function setActiveBubble() {
+        if (clickedLink) {
+            miniLinks.forEach(link => link.classList.toggle('is-active', link === clickedLink));
+            return;
+        }
         const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-        const lineY = window.scrollY + window.innerHeight * 0.4;
+        const lineY = window.scrollY + window.innerHeight * 0.15;
         let current = null;
         let bestTop = -Infinity;
         miniSections.forEach(item => {
