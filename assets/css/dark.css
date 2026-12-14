@@ -905,9 +905,10 @@ footer a {
     margin: 26px 0 14px;
     padding-top: 22px;
     border-top: 1px solid var(--border-strong);
+    font-family: var(--font-heading);
     color: var(--accent);
-    font-weight: 700;
-    font-size: 0.95rem;
+    font-weight: 800;
+    font-size: 1.2rem;
 }
 
 .chip-list {
