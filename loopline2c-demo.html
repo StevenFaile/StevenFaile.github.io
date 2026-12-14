@@ -125,6 +125,35 @@
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            background: rgba(10, 11, 15, 0.78);
+            color: var(--text-strong);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .nav-arrow:hover,
+        .nav-arrow:focus-visible {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .nav-arrow.prev {
+            left: 24px;
+        }
+        .nav-arrow.next {
+            right: 24px;
+        }
         .demo-stage figcaption {
             color: var(--muted);
             font-size: 0.95rem;
@@ -162,6 +191,8 @@
                     <span id="demo-loader-text">Loading...</span>
                 </div>
                 <div class="slides" id="slides"></div>
+                <button type="button" class="nav-arrow prev" id="prev" aria-label="Previous slide" hidden><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="nav-arrow next" id="next" aria-label="Next slide" hidden><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                 <div class="dots" id="dots" hidden></div>
             </div>
             <figcaption>Demo walkthrough of the Loopline report, built in Power BI on Microsoft AdventureWorks sample data.</figcaption>
@@ -211,8 +242,11 @@
             });
         }
 
+        var paused = false;
+
         function scheduleNext() {
             clearTimeout(timer);
+            if (paused) { return; }
             timer = setTimeout(function () {
                 show((current + 1) % slides.length);
                 scheduleNext();
@@ -223,6 +257,24 @@
             show(index);
             scheduleNext();
         }
+
+        function step(delta) {
+            jumpTo((current + delta + slides.length) % slides.length);
+        }
+
+        document.getElementById('prev').addEventListener('click', function () { step(-1); });
+        document.getElementById('next').addEventListener('click', function () { step(1); });
+
+        // Hovering over the slide pauses the show so a reader can take their time
+        var frame = document.getElementById('demo-frame');
+        frame.addEventListener('mouseenter', function () { paused = true; clearTimeout(timer); });
+        frame.addEventListener('mouseleave', function () { paused = false; if (images.length) { scheduleNext(); } });
+
+        document.addEventListener('keydown', function (event) {
+            if (!images.length) { return; }
+            if (event.key === 'ArrowLeft') { step(-1); }
+            if (event.key === 'ArrowRight') { step(1); }
+        });
 
         function fail() {
             spinner.hidden = true;
@@ -259,6 +311,8 @@
                 dotsEl.appendChild(dot);
             });
             dotsEl.hidden = false;
+            document.getElementById('prev').hidden = false;
+            document.getElementById('next').hidden = false;
             loader.hidden = true;
             jumpTo(0);
         }).catch(function () {
