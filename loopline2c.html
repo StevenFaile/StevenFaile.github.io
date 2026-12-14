@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loopline Repeat Purchase Report | Documentation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for icons (rail and buttons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/dark.css">
+    <style>
+        .doc-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border-strong);
+            padding: 48px 0 40px;
+        }
+        .doc-header .back-link { display: inline-block; margin-bottom: 18px; font-size: 0.95rem; }
+        .doc-header h1 {
+            font-family: var(--font-heading);
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--text-strong);
+            margin-bottom: 12px;
+        }
+        .doc-header .lead { font-size: 1.1rem; color: var(--muted); max-width: 760px; }
+
+        .doc-section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+        .doc-section:last-child { border-bottom: none; }
+        .doc-section h2 {
+            font-family: var(--font-heading);
+            color: var(--text-strong);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .doc-section h3 {
+            font-family: var(--font-heading);
+            color: var(--text);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 22px 0 8px;
+        }
+        .doc-section p { margin-bottom: 14px; max-width: 820px; color: var(--text); }
+        .doc-section ul { margin: 0 0 14px 22px; max-width: 820px; }
+        .doc-section li { margin-bottom: 6px; }
+
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 22px 0 10px; }
+        .stat-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+        }
+        .stat-card .value { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+        .stat-card .label { font-size: 0.92rem; color: var(--muted); margin-top: 6px; }
+
+        .figure {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            margin: 22px 0;
+        }
+        .figure img { display: block; width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+        .figure figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 10px; }
+
+        .page-list li strong { color: var(--text-strong); }
+        .note {
+            background: var(--surface-2);
+            border: 1px solid var(--border-strong);
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            max-width: 820px;
+            margin: 16px 0;
+        }
+        .note strong { color: var(--text-strong); }
+        .doc-footer { padding: 28px 0 40px; font-size: 0.92rem; color: var(--muted); }
+        .doc-footer a { color: var(--accent); }
+    </style>
+</head>
+<body class="has-rail">
+
+<!-- ICON RAIL: fixed on the left on desktop, hidden on phones. Links go to the home page sections. -->
+<nav class="rail" aria-label="Documentation sections">
+    <a href="index.html" class="rail-link" title="Home" aria-label="Home"><i class="fas fa-house"></i></a>
+    <a href="#purpose" class="rail-link" title="Purpose" aria-label="Purpose"><i class="fas fa-bullseye"></i></a>
+    <a href="#data" class="rail-link" title="Data and limits" aria-label="Data and limits"><i class="fas fa-circle-info"></i></a>
+    <a href="#build" class="rail-link" title="How it was built" aria-label="How it was built"><i class="fas fa-hammer"></i></a>
+    <a href="#pages" class="rail-link" title="What is on each page" aria-label="What is on each page"><i class="fas fa-table-cells-large"></i></a>
+</nav>
+
+<header class="doc-header">
+    <div class="container">
+        <a class="back-link" href="index.html"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
+        <h1>Loopline: Repeat Purchase Report</h1>
+        <p class="lead">A Power BI report that asks one question: after a customer's first order, how soon do they order again?</p>
+    </div>
+</header>
+
+<main>
+    <!-- PURPOSE -->
+    <section id="purpose" class="doc-section">
+        <div class="container">
+            <h2>Purpose</h2>
+            <p>Loopline is a fictional cycle company. This report looks at its first-time buyers and how many of them come back. It measures two windows: an order within 90 days of the first order, and an order in the three calendar months after the first order. It then breaks the result down by month of first order, by country, and by whether the first order included a bike.</p>
+            <p>The report also compares sales for the latest 12 complete months with the 12 months before, so the repeat-purchase numbers can be read alongside overall growth.</p>
+
+            <h3>Headline numbers</h3>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="value">8.5%</div>
+                    <div class="label">of first-time buyers ordered again within 90 days (773 of 9,068 first orders, July 2003 to March 2004)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">10.5% to 7.3%</div>
+                    <div class="label">within 90 days, from the Aug to Oct 2003 group to the Jan to Mar 2004 group</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">6.5% to 6.1%</div>
+                    <div class="label">the same measure without Canada, which accounts for much of the change</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">$16.47M</div>
+                    <div class="label">sales in the latest 12 complete months, up from $5.76M in the year before (+169%)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATA AND NOTES -->
+    <section id="data" class="doc-section">
+        <div class="container">
+            <h2>Data and limits</h2>
+            <p>The data is Microsoft's AdventureWorks sample, a public sample dataset. Every date has been moved back 3,468 days, so the report shows data to 31 July 2004. The company name, Loopline Cycle Co., is invented.</p>
+            <div class="note">
+                <strong>Read these before drawing conclusions.</strong>
+                <ul>
+                    <li>July 2004 is incomplete. It is left out of the 12-month comparison.</li>
+                    <li>No customer places a second order before 1 July 2003, so repeat rates for the earliest months can't be measured.</li>
+                    <li>Differences between months or countries show what the data says. They don't show why it happens.</li>
+                </ul>
+            </div>
+            <p>Photo on the report: ozanyavuzphoto on Pexels.</p>
+        </div>
+    </section>
+
+    <!-- HOW IT WAS BUILT -->
+    <section id="build" class="doc-section">
+        <div class="container">
+            <h2>How it was built</h2>
+            <ul>
+                <li>Built in Power BI Desktop as a PBIP project, with a semantic model and report pages.</li>
+                <li>Columns are loaded from prepared files, as the Data dictionary lineage shows.</li>
+                <li>Every measure and column is listed on the Data dictionary page, with control checks against the source file.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- PAGES AND IMAGES -->
+    <section id="pages" class="doc-section">
+        <div class="container">
+            <h2>What is on each page</h2>
+            <ul class="page-list">
+                <li><strong>Overview:</strong> the headline repeat rate, a split by country, and a sales comparison. Start here.</li>
+                <li><strong>Come back:</strong> repeat rates by month of first order, and whether the first order included a bike.</li>
+                <li><strong>90 days or 3 months:</strong> the two repeat windows compared side by side, including how many customers count under both rules.</li>
+                <li><strong>Year on year:</strong> sales by category and by territory, comparing the latest 12 months with the year before.</li>
+                <li><strong>Terms:</strong> plain-English definitions of the terms used across the report, with examples and edge cases.</li>
+                <li><strong>Data dictionary:</strong> every table, column and measure the report reads, with definitions, lineage and control checks.</li>
+            </ul>
+
+            <div class="figure">
+                <img src="assets/images/loopline2c/overview.png" alt="Loopline Overview page showing the 8.5 percent repeat rate and sales cards" loading="lazy">
+                <figcaption>Overview: the headline repeat rate and sales comparison.</figcaption>
+            </div>
+
+            <div class="figure">
+                <img src="assets/images/loopline2c/come-back.png" alt="Loopline Come back page showing repeat rates by month of first order and by country" loading="lazy">
+                <figcaption>Come back: repeat rates by month of first order, with the bike and country splits.</figcaption>
+            </div>
+
+            <div class="figure">
+                <img src="assets/images/loopline2c/90-days-or-3-months.png" alt="Loopline 90 days or 3 months page comparing the two repeat windows" loading="lazy">
+                <figcaption>90 days or 3 months: the two repeat windows compared, with customers counted under each rule.</figcaption>
+            </div>
+
+            <div class="figure">
+                <img src="assets/images/loopline2c/year-on-year.png" alt="Loopline Year on year page showing sales by category and territory" loading="lazy">
+                <figcaption>Year on year: sales by category and territory, latest 12 months against the year before.</figcaption>
+            </div>
+
+            <div class="figure">
+                <img src="assets/images/loopline2c/terms.png" alt="Loopline Terms page listing the report's terms and their meanings" loading="lazy">
+                <figcaption>Terms: the report's definitions, with examples and edge cases.</figcaption>
+            </div>
+
+            <div class="figure">
+                <img src="assets/images/loopline2c/data-dictionary.png" alt="Loopline Data dictionary page listing tables, columns, measures and control checks" loading="lazy">
+                <figcaption>Data dictionary: read from the model. All six control checks pass.</figcaption>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="doc-footer">
+    <div class="container">
+        <a href="index.html">Back to portfolio</a>
+    </div>
+</footer>
+
+</body>
+</html>
