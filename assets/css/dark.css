@@ -308,6 +308,11 @@ img {
     color: var(--text-strong);
 }
 
+.btn-secondary,
+.btn-secondary:hover {
+    color: var(--accent);
+}
+
 /* --- Sections --- */
 .section {
     padding: 104px 0;
