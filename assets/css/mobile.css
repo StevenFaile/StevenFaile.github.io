@@ -1,0 +1,12 @@
+/* Phone layout only.
+   index.html loads this file with media="(max-width: 600px)", so desktop and tablet browsers never download it.
+   It loads after dark.css, so these rules win on phones. Desktop rules in dark.css are not changed. */
+
+/* Core Competencies: one card per row so each title has room */
+.skill-cards {
+    grid-template-columns: 1fr;
+}
+
+.skill-card .skill-title {
+    overflow-wrap: break-word;
+}

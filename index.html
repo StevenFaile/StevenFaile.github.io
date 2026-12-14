@@ -22,6 +22,15 @@
 
     <!-- Dark theme stylesheet -->
     <link rel="stylesheet" href="assets/css/dark.css">
+    <script>
+        // Phone layout: fetch mobile.css only on screens 600px wide or less, so desktop browsers never download it
+        if (window.matchMedia('(max-width: 600px)').matches) {
+            var phoneCss = document.createElement('link');
+            phoneCss.rel = 'stylesheet';
+            phoneCss.href = 'assets/css/mobile.css';
+            document.head.appendChild(phoneCss);
+        }
+    </script>
 </head>
 <body>
 
