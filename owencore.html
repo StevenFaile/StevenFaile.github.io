@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OwenCore Civil Group Report | Documentation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for icons (rail and buttons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/dark.css">
+    <style>
+        .doc-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border-strong);
+            padding: 48px 0 40px;
+        }
+        .doc-header .back-link { display: inline-block; margin-bottom: 18px; font-size: 0.95rem; }
+        .doc-header h1 {
+            font-family: var(--font-heading);
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--text-strong);
+            margin-bottom: 12px;
+        }
+        .doc-header .lead { font-size: 1.1rem; color: var(--muted); max-width: 760px; }
+
+        .doc-section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+        .doc-section:last-child { border-bottom: none; }
+        .doc-section h2 {
+            font-family: var(--font-heading);
+            color: var(--text-strong);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .doc-section h3 {
+            font-family: var(--font-heading);
+            color: var(--text);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 22px 0 8px;
+        }
+        .doc-section p { margin-bottom: 14px; max-width: 820px; color: var(--text); }
+        .doc-section ul { margin: 0 0 14px 22px; max-width: 820px; }
+        .doc-section li { margin-bottom: 6px; }
+
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 22px 0 10px; }
+        .stat-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+        }
+        .stat-card .value { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+        .stat-card .label { font-size: 0.92rem; color: var(--muted); margin-top: 6px; }
+
+        .figure {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            margin: 22px 0;
+        }
+        .figure img { display: block; width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+        .figure figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 10px; }
+
+        .page-list li strong { color: var(--text-strong); }
+        .note {
+            background: var(--surface-2);
+            border: 1px solid var(--border-strong);
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            max-width: 820px;
+            margin: 16px 0;
+        }
+        .note strong { color: var(--text-strong); }
+        .doc-footer { padding: 28px 0 40px; font-size: 0.92rem; color: var(--muted); }
+        .doc-footer a { color: var(--accent); }
+    </style>
+</head>
+<body class="has-rail" id="top">
+
+<!-- ICON RAIL: fixed on the left on desktop, hidden on phones. Links go to the sections on this page. -->
+<nav class="rail" aria-label="Documentation sections">
+    <a href="#top" class="rail-link" title="Top of this page" aria-label="Top of this page"><i class="fas fa-house"></i></a>
+    <a href="#purpose" class="rail-link" title="Purpose" aria-label="Purpose"><i class="fas fa-bullseye"></i></a>
+    <a href="#data" class="rail-link" title="Data and limits" aria-label="Data and limits"><i class="fas fa-circle-info"></i></a>
+    <a href="#build" class="rail-link" title="How it was built" aria-label="How it was built"><i class="fas fa-hammer"></i></a>
+    <a href="#pages" class="rail-link" title="What is on each page" aria-label="What is on each page"><i class="fas fa-table-cells-large"></i></a>
+</nav>
+
+<header class="doc-header">
+    <div class="container">
+        <a class="back-link" href="index.html"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
+        <h1>OwenCore Civil Group: Power BI Report</h1>
+        <p class="lead">A year end view of a fictional civil engineering company: revenue, job health, safety, quality, and how the model is checked.</p>
+    </div>
+</header>
+
+<main>
+    <!-- PURPOSE -->
+    <section id="purpose" class="doc-section">
+        <div class="container">
+            <h2>Purpose</h2>
+            <p>OwenCore Civil Group is a fictional company with its headquarters in Minneapolis and an office in Toronto. Its seven regional businesses are fictional too. The report is a concept piece: it shows how an engineering company could read its own year, from one model, with every figure traceable to a source.</p>
+            <p>The first page answers one question: how is the year going? The Risk page shows which open jobs are behind on cost or schedule. The Job detail page opens one of those jobs. The other pages explain how the model is built and checked.</p>
+
+            <h3>Headline numbers</h3>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="value">$949.8M</div>
+                    <div class="label">contract revenue, January to November 2026, up 5.3% on the same months of 2025</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">11.6%</div>
+                    <div class="label">gross margin, January to November 2026, down 1.1 points on the year before</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">14</div>
+                    <div class="label">of 64 open jobs flagged at risk, using cut-offs that are assumed for this report</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">$996.7M</div>
+                    <div class="label">2026 estimate, with December scaled to this year's pace, 5.3% above 2025</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATA AND NOTES -->
+    <section id="data" class="doc-section">
+        <div class="container">
+            <h2>Data and limits</h2>
+            <p>Every company, project, person and number in this report is invented. The data comes from a fixed random seed in the project's generator, so the same files can be rebuilt at any time. There is no real client, employer or project behind it.</p>
+            <div class="note">
+                <strong>Read these before drawing conclusions.</strong>
+                <ul>
+                    <li>Targets and the at-risk cut-offs are assumptions made for this concept report. They are not industry standards.</li>
+                    <li>December 2026 is an estimate. Last December is scaled to this year's pace, so the year end figure is a projection, not a result.</li>
+                    <li>November shows a sharp drop in planned, earned and actual cost. The same dip appears in November 2025, so it comes from the source data, not from a partial month.</li>
+                    <li>The source is plain CSV files. There is no live connection to a system, and no query folding.</li>
+                    <li>Differences between months, regions or jobs show what the data says. They don't show why it happens.</li>
+                </ul>
+            </div>
+            <p>Photos are from Pexels, used under its free licence.</p>
+        </div>
+    </section>
+
+    <!-- HOW IT WAS BUILT -->
+    <section id="build" class="doc-section">
+        <div class="container">
+            <h2>How it was built</h2>
+            <ul>
+                <li>Built in Power BI Desktop as a PBIP project: one semantic model and one report, with nine pages.</li>
+                <li>The model has 9 fact tables and 10 dimensions, 248 measures, 33 relationships and 3 security roles. Figures on the pages come from measures, and the static checks flag any typed figure on a page with filters.</li>
+                <li>Every table, column and measure has a description and a lineage line, and the Data dictionary page reads them from the model. There are 484 objects, and none is missing a description.</li>
+                <li>17 reconciliation figures are checked by a Python script that rebuilds them from the source CSV files, outside the report.</li>
+                <li>Security is tested with a query for two of the three roles. The third, the Company Manager role, is checked by its logic only, because it needs a real sign-in to test live.</li>
+                <li>The timed queries on the Quality page are measured against the loaded model, with the median of three runs.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- PAGES AND IMAGES -->
+    <section id="pages" class="doc-section">
+        <div class="container">
+            <h2>What is on each page</h2>
+            <ul class="page-list">
+                <li><strong>Overview:</strong> the headline, five live figures and a short revenue chart with the year end estimate. Start here.</li>
+                <li><strong>Risk:</strong> the 14 open jobs at risk, a scatter of cost and schedule health, and a table of the jobs with the most risk. Right-click a job in the table or the scatter to open its detail.</li>
+                <li><strong>Job detail:</strong> one job's cost and schedule position, change orders, safety and quality. It opens from the Risk page.</li>
+                <li><strong>Model checks:</strong> how the model is checked: size, time views, access rules, reconciliation, descriptions and query speed.</li>
+                <li><strong>Star schema:</strong> the tables and how they connect, with the rule that every measure follows.</li>
+                <li><strong>Security:</strong> who sees what. Regions see their own jobs, and field staff can't see pay rates.</li>
+                <li><strong>Quality:</strong> source control, the pipeline stages, the reconciliation tests and the timed queries.</li>
+                <li><strong>Glossary:</strong> plain-English definitions of the terms and KPIs used across the report.</li>
+                <li><strong>Data dictionary:</strong> every table, column, measure and role, read from the model, with lineage.</li>
+            </ul>
+
+            <p><a href="owencore-demo.html" class="btn btn-secondary">View Dashboard</a></p>
+
+            <div class="figure">
+                <img src="assets/images/owencore/01-overview.png" alt="OwenCore Overview page showing the revenue headline and four figures" loading="lazy">
+                <figcaption>Overview: the headline, five live figures and the year end estimate.</figcaption>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="doc-footer">
+    <div class="container">
+        <a href="index.html">Back to portfolio</a>
+    </div>
+</footer>
+
+</body>
+</html>

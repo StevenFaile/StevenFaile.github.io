@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OwenCore Demo | Steven Faile</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for icons (rail and buttons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/dark.css">
+    <style>
+        .demo-bar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border-strong);
+            padding: 20px 0;
+        }
+        .demo-bar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .demo-bar strong {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-strong);
+        }
+        .demo-bar small {
+            display: block;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .demo-stage {
+            padding: 48px 0 72px;
+        }
+        .demo-stage figure {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .demo-stage img {
+            display: block;
+            width: 100%;
+            border-radius: 8px;
+        }
+        [hidden] {
+            display: none !important;
+        }
+        .demo-frame {
+            position: relative;
+            min-height: 240px;
+        }
+        .slides {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--bg);
+        }
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transition: opacity 0.7s ease;
+        }
+        .slide.is-active {
+            opacity: 1;
+        }
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .dot {
+            width: 11px;
+            height: 11px;
+            padding: 0;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            background: transparent;
+            cursor: pointer;
+        }
+        .dot.is-active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        .demo-loader {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: var(--surface);
+            border-radius: 8px;
+            color: var(--muted);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            z-index: 1;
+        }
+        .spinner {
+            width: 38px;
+            height: 38px;
+            border: 3px solid var(--border-strong);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            background: rgba(10, 11, 15, 0.78);
+            color: var(--text-strong);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .nav-arrow:hover,
+        .nav-arrow:focus-visible {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .nav-arrow.prev {
+            left: 24px;
+        }
+        .nav-arrow.next {
+            right: 24px;
+        }
+        .demo-stage figcaption {
+            color: var(--muted);
+            font-size: 0.95rem;
+            padding: 14px 4px 2px;
+        }
+    </style>
+</head>
+<body class="has-rail">
+
+<!-- ICON RAIL: fixed on the left on desktop, hidden on phones. Links go to the home page sections. -->
+<nav class="rail" aria-label="Quick links">
+    <a href="index.html#top" class="rail-link" title="About" aria-label="About"><i class="fas fa-user"></i></a>
+    <a href="index.html#research" class="rail-link" title="Projects" aria-label="Projects"><i class="fas fa-folder-open"></i></a>
+    <a href="index.html#personal" class="rail-link" title="Personal" aria-label="Personal"><i class="fas fa-lightbulb"></i></a>
+    <a href="index.html#outreach" class="rail-link" title="Contact" aria-label="Contact"><i class="fas fa-envelope"></i></a>
+    <a href="https://www.linkedin.com/in/stevenfaile/" class="rail-link" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+</nav>
+
+<div class="demo-bar">
+    <div class="container">
+        <div>
+            <strong>OwenCore demo</strong>
+            <small>Nine report pages, shown in order. Use the button to return to the portfolio.</small>
+        </div>
+        <a href="index.html" class="btn">Back to portfolio</a>
+    </div>
+</div>
+
+<main class="demo-stage">
+    <div class="container">
+        <figure>
+            <div class="demo-frame" id="demo-frame">
+                <div class="demo-loader" id="demo-loader" role="status" aria-live="polite">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span id="demo-loader-text">Loading...</span>
+                </div>
+                <div class="slides" id="slides"></div>
+                <button type="button" class="nav-arrow prev" id="prev" aria-label="Previous slide" hidden><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="nav-arrow next" id="next" aria-label="Next slide" hidden><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                <div class="dots" id="dots" hidden></div>
+            </div>
+            <figcaption>Demo walkthrough of the OwenCore report, built in Power BI on fictional, synthetic data.</figcaption>
+        </figure>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p><a href="index.html">Back to portfolio</a> &middot; <a href="owencore.html">Documentation</a></p>
+    </div>
+</footer>
+
+<script>
+    (function () {
+        var base = 'assets/images/owencore/tour/';
+        // Each slide: image, alt text and how long it stays on screen (ms)
+        var slides = [
+            { src: '1-overview.png', alt: 'Demo 1 of 9: Overview page', hold: 3200 },
+            { src: '2-risk.png', alt: 'Demo 2 of 9: Risk page', hold: 2600 },
+            { src: '3-job-detail.png', alt: 'Demo 3 of 9: Job detail page', hold: 2600 },
+            { src: '4-model-checks.png', alt: 'Demo 4 of 9: Model checks page', hold: 2600 },
+            { src: '5-star-schema.png', alt: 'Demo 5 of 9: Star schema page', hold: 2600 },
+            { src: '6-security.png', alt: 'Demo 6 of 9: Security page', hold: 2600 },
+            { src: '7-quality.png', alt: 'Demo 7 of 9: Quality page', hold: 2600 },
+            { src: '8-glossary.png', alt: 'Demo 8 of 9: Glossary page', hold: 2600 },
+            { src: '9-data-dictionary.png', alt: 'Demo 9 of 9: Data dictionary page', hold: 3000 }
+        ];
+
+        var loader = document.getElementById('demo-loader');
+        var text = document.getElementById('demo-loader-text');
+        var spinner = loader.querySelector('.spinner');
+        var slidesEl = document.getElementById('slides');
+        var dotsEl = document.getElementById('dots');
+        var images = [];
+        var current = 0;
+        var timer = null;
+
+        function setLoading(count) {
+            text.textContent = 'Loading ' + count + ' of ' + slides.length + '...';
+        }
+
+        function show(index) {
+            current = index;
+            images.forEach(function (img, i) { img.classList.toggle('is-active', i === index); });
+            dotsEl.querySelectorAll('.dot').forEach(function (dot, i) {
+                dot.classList.toggle('is-active', i === index);
+                dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+            });
+        }
+
+        var paused = false;
+
+        function scheduleNext() {
+            clearTimeout(timer);
+            if (paused) { return; }
+            timer = setTimeout(function () {
+                show((current + 1) % slides.length);
+                scheduleNext();
+            }, slides[current].hold);
+        }
+
+        function jumpTo(index) {
+            show(index);
+            scheduleNext();
+        }
+
+        function step(delta) {
+            jumpTo((current + delta + slides.length) % slides.length);
+        }
+
+        document.getElementById('prev').addEventListener('click', function () { step(-1); });
+        document.getElementById('next').addEventListener('click', function () { step(1); });
+
+        // Hovering over the slide pauses the show so a reader can take their time
+        var frame = document.getElementById('demo-frame');
+        frame.addEventListener('mouseenter', function () { paused = true; clearTimeout(timer); });
+        frame.addEventListener('mouseleave', function () { paused = false; if (images.length) { scheduleNext(); } });
+
+        document.addEventListener('keydown', function (event) {
+            if (!images.length) { return; }
+            if (event.key === 'ArrowLeft') { step(-1); }
+            if (event.key === 'ArrowRight') { step(1); }
+        });
+
+        function fail() {
+            spinner.hidden = true;
+            text.textContent = "Couldn't load the demo. Please refresh the page.";
+        }
+
+        // Preload every slide so the show never stalls mid-way
+        var loaded = 0;
+        var failed = false;
+        var sources = slides.map(function (slide) {
+            return new Promise(function (resolve, reject) {
+                var img = new Image();
+                img.onload = function () { loaded += 1; setLoading(loaded); resolve(img); };
+                img.onerror = reject;
+                img.src = base + slide.src;
+            });
+        });
+        setLoading(0);
+
+        Promise.all(sources).then(function (loadedImages) {
+            loadedImages.forEach(function (preloaded, i) {
+                var img = document.createElement('img');
+                img.className = 'slide';
+                img.src = preloaded.src;
+                img.alt = slides[i].alt;
+                slidesEl.appendChild(img);
+                images.push(img);
+
+                var dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'dot';
+                dot.setAttribute('aria-label', 'Show slide ' + (i + 1));
+                dot.addEventListener('click', function () { jumpTo(i); });
+                dotsEl.appendChild(dot);
+            });
+            dotsEl.hidden = false;
+            document.getElementById('prev').hidden = false;
+            document.getElementById('next').hidden = false;
+            loader.hidden = true;
+            jumpTo(0);
+        }).catch(function () {
+            if (!failed) { failed = true; fail(); }
+        });
+    })();
+</script>
+</body>
+</html>
