@@ -83,6 +83,38 @@
         .note strong { color: var(--text-strong); }
         .doc-footer { padding: 28px 0 40px; font-size: 0.92rem; color: var(--muted); }
         .doc-footer a { color: var(--accent); }
+
+        .code-caption { font-size: 0.92rem; color: var(--muted); margin: 18px 0 0; max-width: 820px; }
+        .code-block {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            line-height: 1.55;
+            color: var(--text);
+            background: var(--field);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            max-width: 820px;
+            overflow-x: auto;
+            white-space: pre;
+            margin: 8px 0 6px;
+        }
+        .code-block:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .challenge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 18px 0; }
+        .challenge-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; }
+        .challenge-card h3 { font-family: var(--font-heading); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; line-height: 1.4; }
+        .challenge-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0; }
+        .decision-list { margin: 0 0 14px 22px; max-width: 820px; }
+        .decision-list li { margin-bottom: 12px; }
+        .model-diagram { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; margin: 22px 0 10px; max-width: 1200px; }
+        .model-diagram img { display: block; width: 100%; height: auto; }
+        .model-diagram figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 10px; }
+        .src-link { color: var(--accent); font-weight: 700; }
+        .data-note { font-size: 0.92rem; color: var(--muted); margin: 14px 0 0; }
+        @media (max-width: 640px) {
+            .model-diagram { overflow-x: auto; }
+            .model-diagram img { width: 1000px; max-width: none; }
+        }
     </style>
 </head>
 <body class="has-rail" id="top">
@@ -91,8 +123,11 @@
 <nav class="rail" aria-label="Documentation sections">
     <a href="#top" class="rail-link" title="Top of this page" aria-label="Top of this page"><i class="fas fa-house"></i></a>
     <a href="#purpose" class="rail-link" title="Purpose" aria-label="Purpose"><i class="fas fa-bullseye"></i></a>
+    <a href="#decisions" class="rail-link" title="Decisions this report supports" aria-label="Decisions this report supports"><i class="fas fa-compass"></i></a>
     <a href="#data" class="rail-link" title="Data and limits" aria-label="Data and limits"><i class="fas fa-circle-info"></i></a>
     <a href="#build" class="rail-link" title="How it was built" aria-label="How it was built"><i class="fas fa-hammer"></i></a>
+    <a href="#challenge" class="rail-link" title="Technical challenge and solution" aria-label="Technical challenge and solution"><i class="fas fa-puzzle-piece"></i></a>
+    <a href="#model" class="rail-link" title="Model and selected DAX" aria-label="Model and selected DAX"><i class="fas fa-diagram-project"></i></a>
     <a href="#pages" class="rail-link" title="What is on each page" aria-label="What is on each page"><i class="fas fa-table-cells-large"></i></a>
 </nav>
 
@@ -101,6 +136,7 @@
         <a class="back-link" href="index.html"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
         <h1>Loopline: Repeat Purchase Report</h1>
         <p class="lead">A Power BI report that asks one question: after a customer's first order, how soon do they order again?</p>
+        <p class="data-note">Data: Microsoft's AdventureWorks sample, a public dataset, with dates moved back. See Data and limits below.</p>
     </div>
 </header>
 
@@ -128,9 +164,22 @@
                 </div>
                 <div class="stat-card">
                     <div class="value">$16.47M</div>
-                    <div class="label">sales in the latest 12 complete months, up from $5.76M in the year before (+169%)</div>
+                    <div class="label">sales in the latest 12 complete months, 2.9 times the $5.76M of the year before, which holds bikes only</div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- DECISIONS -->
+    <section id="decisions" class="doc-section">
+        <div class="container">
+            <h2>Decisions this report supports</h2>
+            <ol class="decision-list">
+                <li><strong>Is repeat buying getting better or worse for new customers?</strong> The 90-day rate moved from 10.5% (Aug to Oct 2003 group) to 7.3% (Jan to Mar 2004 group). The Come back and 90 days or 3 months pages show the rates by month.</li>
+                <li><strong>Does one country explain the change?</strong> The Overview page splits repeat rates by country. Without Canada, the 90-day rate is 6.5% to 6.1%, and Canada accounts for much of the change.</li>
+                <li><strong>Which categories and territories drive sales growth?</strong> The Year on year page compares the latest 12 complete months ($16.47M) with the year before ($5.76M, which holds bikes only), split by category and territory. Bikes alone are up 169%.</li>
+            </ol>
+            <p>The data shows whether these numbers move. It doesn't show why they move.</p>
         </div>
     </section>
 
@@ -160,6 +209,61 @@
                 <li>Columns are loaded from prepared files, as the Data dictionary lineage shows.</li>
                 <li>Every measure and column is listed on the Data dictionary page, with control checks against the source file.</li>
             </ul>
+        </div>
+    </section>
+
+    <!-- CHALLENGE -->
+    <section id="challenge" class="doc-section">
+        <div class="container">
+            <h2>Technical challenge and solution</h2>
+            <div class="challenge-grid">
+                <div class="challenge-card">
+                    <h3>Challenge</h3>
+                    <p>Two rules count a customer as returning: an order within 90 days of the first order, or an order in the next three calendar months. The rules give different answers. Recent groups have not had time to show their answer, and July 2004 is incomplete.</p>
+                </div>
+                <div class="challenge-card">
+                    <h3>Approach</h3>
+                    <p>Each first-order month is a cohort. A cohort counts only once its window has fully passed. The Cohort complete flags show this, and Cohort is comparable decides which cohorts enter the pooled rates. Each customer is counted by both rules, by one rule, or by neither.</p>
+                </div>
+                <div class="challenge-card">
+                    <h3>Result</h3>
+                    <p>The headline is 8.5%, from 773 of 9,068 first orders (July 2003 to March 2004). The 90-day and three-month pages show how many customers each rule counts, so the two rules can be compared on the same base.</p>
+                </div>
+                <div class="challenge-card">
+                    <h3>Limit</h3>
+                    <p>The data shows whether repeat rates change. It can't show why they change. The incomplete July 2004 month is left out of the 12-month comparison.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODEL AND DAX: the fragment between the markers is generated by _tools/make_model_assets.py -->
+    <section id="model" class="doc-section">
+        <div class="container">
+            <h2>Model and selected DAX</h2>
+            <p>The model has one Sales fact table with Date, Customer, Product and Territory dimensions, and a Cohort table of first-order months joined to Customer. The diagram is drawn from the model's relationship file, and each code block is copied unchanged from the model.</p>
+            <!-- MODEL:START -->
+<figure class="model-diagram">
+    <img src="assets/images/diagrams/loopline-model.svg" width="1200" height="340" alt="Model diagram: one Sales fact table joined to Date, Customer, Product and Territory, with Cohort joined to Customer. 5 relationships, all active.">
+    <figcaption>The Sales table is the fact table. Cohort is a table of first-order months, joined to Customer by cohort month.</figcaption>
+</figure>
+<p class="code-caption">Measure Returned within 90 days (Report Measures.tmdl): Customers who ordered again within 90 days of their first order.</p>
+<pre class="code-block" tabindex="0"><code>// First-time buyers who ordered again within 90 days.
+VAR d = [Return window days]
+RETURN
+    CALCULATE (
+        COUNTROWS ( Customer ),
+        KEEPFILTERS ( FILTER ( ALL ( Customer[Days to return] ), Customer[Days to return] &gt;= 1 &amp;&amp; Customer[Days to return] &lt;= d ) )
+    ) + 0</code></pre>
+<p class="code-caption">Measure Return rate 3 months (Report Measures.tmdl): Share of customers who ordered again in the next three calendar months.</p>
+<pre class="code-block" tabindex="0"><code>// Share who ordered again in the next 3 calendar months.
+IF ( [Three months measurable] = 1, DIVIDE ( [Returned in following 3 months], [Customers measurable 3 months] ) )</code></pre>
+<p class="code-caption">Measure Cohort complete 90 days (Report Measures.tmdl): Flag: 1 when a first-order month has had its full 90 days.</p>
+<pre class="code-block" tabindex="0"><code>// Flags (with a 1) a group whose 90 days have fully passed.
+VAR lastFirst = MAX ( Cohort[Latest first order date] )
+RETURN
+    IF ( lastFirst + [Return window days] &lt;= [Data end date], 1, 0 )</code></pre>
+<!-- MODEL:END -->
         </div>
     </section>
 

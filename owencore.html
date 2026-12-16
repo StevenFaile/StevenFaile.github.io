@@ -83,6 +83,38 @@
         .note strong { color: var(--text-strong); }
         .doc-footer { padding: 28px 0 40px; font-size: 0.92rem; color: var(--muted); }
         .doc-footer a { color: var(--accent); }
+
+        .code-caption { font-size: 0.92rem; color: var(--muted); margin: 18px 0 0; max-width: 820px; }
+        .code-block {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            line-height: 1.55;
+            color: var(--text);
+            background: var(--field);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            max-width: 820px;
+            overflow-x: auto;
+            white-space: pre;
+            margin: 8px 0 6px;
+        }
+        .code-block:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .challenge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 18px 0; }
+        .challenge-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; }
+        .challenge-card h3 { font-family: var(--font-heading); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; line-height: 1.4; }
+        .challenge-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0; }
+        .decision-list { margin: 0 0 14px 22px; max-width: 820px; }
+        .decision-list li { margin-bottom: 12px; }
+        .model-diagram { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; margin: 22px 0 10px; max-width: 1200px; }
+        .model-diagram img { display: block; width: 100%; height: auto; }
+        .model-diagram figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 10px; }
+        .src-link { color: var(--accent); font-weight: 700; }
+        .data-note { font-size: 0.92rem; color: var(--muted); margin: 14px 0 0; }
+        @media (max-width: 640px) {
+            .model-diagram { overflow-x: auto; }
+            .model-diagram img { width: 1000px; max-width: none; }
+        }
     </style>
 </head>
 <body class="has-rail" id="top">
@@ -91,8 +123,11 @@
 <nav class="rail" aria-label="Documentation sections">
     <a href="#top" class="rail-link" title="Top of this page" aria-label="Top of this page"><i class="fas fa-house"></i></a>
     <a href="#purpose" class="rail-link" title="Purpose" aria-label="Purpose"><i class="fas fa-bullseye"></i></a>
+    <a href="#decisions" class="rail-link" title="Decisions this report supports" aria-label="Decisions this report supports"><i class="fas fa-compass"></i></a>
     <a href="#data" class="rail-link" title="Data and limits" aria-label="Data and limits"><i class="fas fa-circle-info"></i></a>
     <a href="#build" class="rail-link" title="How it was built" aria-label="How it was built"><i class="fas fa-hammer"></i></a>
+    <a href="#challenge" class="rail-link" title="Technical challenge and solution" aria-label="Technical challenge and solution"><i class="fas fa-puzzle-piece"></i></a>
+    <a href="#model" class="rail-link" title="Model and selected DAX" aria-label="Model and selected DAX"><i class="fas fa-diagram-project"></i></a>
     <a href="#pages" class="rail-link" title="What is on each page" aria-label="What is on each page"><i class="fas fa-table-cells-large"></i></a>
 </nav>
 
@@ -101,6 +136,7 @@
         <a class="back-link" href="index.html"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
         <h1>OwenCore Civil Group: Power BI Report</h1>
         <p class="lead">A year end view of a fictional civil engineering company: revenue, job health, safety, quality, and how the model is checked.</p>
+        <p class="data-note">Data: invented for this concept report. Every company, project, person and number is made up. See Data and limits below.</p>
     </div>
 </header>
 
@@ -131,6 +167,19 @@
                     <div class="label">2026 estimate, with December scaled to this year's pace, 5.3% above 2025</div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- DECISIONS -->
+    <section id="decisions" class="doc-section">
+        <div class="container">
+            <h2>Decisions this report supports</h2>
+            <ol class="decision-list">
+                <li><strong>Which open jobs need attention first?</strong> The Risk page flags 14 of 64 open jobs as at risk. It shows a scatter of cost and schedule health and a table of the jobs with the most risk. The cut-offs are assumed for this report.</li>
+                <li><strong>Is the year on track?</strong> The Overview page shows contract revenue of $949.8M for January to November 2026, up 5.3%. The 2026 estimate is $996.7M, with December scaled to this year's pace.</li>
+                <li><strong>Is margin holding?</strong> The Overview page shows gross margin at 11.6% for January to November 2026, down 1.1 points on the year before.</li>
+            </ol>
+            <p>The report shows what the data says. It doesn't show why a job is behind or why margin moved.</p>
         </div>
     </section>
 
@@ -165,6 +214,58 @@
                 <li>Security is tested with a query for two of the three roles. The third, the Company Manager role, is checked by its logic only, because it needs a real sign-in to test live.</li>
                 <li>The timed queries on the Quality page are measured against the loaded model, with the median of three runs.</li>
             </ul>
+            <p>Source: <a class="src-link" href="https://github.com/StevenFaile/OwenCore" target="_blank" rel="noopener">OwenCore repository on GitHub</a>, with the semantic model, report, data and build scripts.</p>
+        </div>
+    </section>
+
+    <!-- CHALLENGE -->
+    <section id="challenge" class="doc-section">
+        <div class="container">
+            <h2>Technical challenge and solution</h2>
+            <div class="challenge-grid">
+                <div class="challenge-card">
+                    <h3>Challenge</h3>
+                    <p>Nine fact tables record progress, cost, hours, change orders, safety, quality, nonconformance, equipment use and plant output, each at its own level of detail. Every figure has to agree across pages, one time rule has to apply to every measure, and field staff and company managers must see different data.</p>
+                </div>
+                <div class="challenge-card">
+                    <h3>Approach</h3>
+                    <p>A star schema with 10 dimensions. Date and Company filter all nine facts, and Project filters seven. One calculation group gives eight time views that every measure uses. Three roles: Company Manager (dynamic row-level security), Southeast Region (static row-level security) and Field Operations (object-level security hides burdened pay rates).</p>
+                </div>
+                <div class="challenge-card">
+                    <h3>Result</h3>
+                    <p>Each on-page figure comes from a measure. A Python script rebuilds 17 reconciliation figures from the source CSV files, outside the report. The Data dictionary lists 484 objects, and none is missing a description.</p>
+                </div>
+                <div class="challenge-card">
+                    <h3>Limit</h3>
+                    <p>The Company Manager role is checked by its logic only, because it needs a real sign-in to test live. Targets and at-risk cut-offs are assumptions made for this concept report.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODEL AND DAX: the fragment between the markers is generated by _tools/make_model_assets.py -->
+    <section id="model" class="doc-section">
+        <div class="container">
+            <h2>Model and selected DAX</h2>
+            <p>The semantic model has 9 fact tables, 10 dimensions and 33 relationships. The diagram is drawn from the model's relationship file, and each code block is copied unchanged from the model.</p>
+            <p><a class="src-link" href="https://github.com/StevenFaile/OwenCore" target="_blank" rel="noopener">View the source on GitHub</a></p>
+            <!-- MODEL:START -->
+<figure class="model-diagram">
+    <img src="assets/images/diagrams/owencore-model.svg" width="1200" height="420" alt="Model diagram: 9 fact tables in a row above 10 dimension tables, joined by 33 relationships. 1 relationship is off by default: Nonconformance to Date.">
+    <figcaption>Green boxes are fact tables, grey boxes are dimension tables. The dashed line is the second date link. It is off by default and a measure uses it only where it asks, with USERELATIONSHIP. Row counts are read from the model on the Star schema page of the report.</figcaption>
+</figure>
+<p class="code-caption">Measure CPI To Date (_Measures.tmdl): cost performance index, earned value divided by actual cost.</p>
+<pre class="code-block" tabindex="0"><code>// Cost score over the whole life of the job so far. Below 1.00 is over budget.
+DIVIDE ( [Earned Value To Date], [Actual Cost To Date] )</code></pre>
+<p class="code-caption">Measure Revenue YTD (_Measures.tmdl): revenue since 1 January, up to the period end.</p>
+<pre class="code-block" tabindex="0"><code>// Revenue since January 1.
+VAR _end = [Period End]
+RETURN
+    CALCULATE ( [Revenue], DATESYTD ( 'dim_Date'[Date] ), KEEPFILTERS ( 'dim_Date'[Date] &lt;= _end ) )</code></pre>
+<p class="code-caption">Row-level security, role Company Manager, dim_Project (Company Manager.tmdl): a manager sees only the jobs of companies assigned to their sign-in.</p>
+<pre class="code-block" tabindex="0"><code>// Security: a company manager sees only the jobs of companies assigned to their sign-in.
+'dim_Project'[Company Key] IN CALCULATETABLE ( VALUES ( 'User Access'[Company Key] ), 'User Access'[User Email] = USERPRINCIPALNAME () )</code></pre>
+<!-- MODEL:END -->
         </div>
     </section>
 

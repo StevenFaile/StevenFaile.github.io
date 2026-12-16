@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="presentation">
+<path d="M 600.0 86.0 C 600.0 138.0, 150.0 138.0, 150.0 190.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 600.0 86.0 C 600.0 138.0, 450.0 138.0, 450.0 190.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 600.0 86.0 C 600.0 138.0, 750.0 138.0, 750.0 190.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 600.0 86.0 C 600.0 138.0, 1050.0 138.0, 1050.0 190.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 450.0 242.0 C 450.0 261.0, 450.0 261.0, 450.0 280.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<rect x="500" y="30" width="200" height="56" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="600" y="58" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Sales</text>
+<rect x="60" y="190" width="180" height="52" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="150" y="216" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Date</text>
+<rect x="360" y="190" width="180" height="52" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="450" y="216" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Customer</text>
+<rect x="660" y="190" width="180" height="52" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="750" y="216" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Product</text>
+<rect x="960" y="190" width="180" height="52" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="1050" y="216" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Territory</text>
+<rect x="360" y="280" width="180" height="52" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="450" y="306" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Cohort</text>
+</svg>

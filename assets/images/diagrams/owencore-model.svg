@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="presentation">
+<text x="20" y="22" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#8A93A3" stroke="#0b0d12" stroke-width="5" paint-order="stroke">Fact tables (9)</text>
+<text x="20" y="302" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#8A93A3" stroke="#0b0d12" stroke-width="5" paint-order="stroke">Dimension tables (10)</text>
+<path d="M 729.5 98.0 C 729.5 209.0, 424.0 209.0, 424.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 729.5 98.0 C 729.5 209.0, 72.0 209.0, 72.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 211.5 98.0 C 211.5 209.0, 424.0 209.0, 424.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 211.5 98.0 C 211.5 209.0, 72.0 209.0, 72.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 1118.0 98.0 C 1118.0 209.0, 424.0 209.0, 424.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 1118.0 98.0 C 1118.0 209.0, 72.0 209.0, 72.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 82.0 98.0 C 82.0 209.0, 424.0 209.0, 424.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 82.0 98.0 C 82.0 209.0, 72.0 209.0, 72.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 988.5 98.0 C 988.5 209.0, 424.0 209.0, 424.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 988.5 98.0 C 988.5 209.0, 72.0 209.0, 72.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 859.0 98.0 C 859.0 209.0, 424.0 209.0, 424.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 859.0 98.0 C 859.0 209.0, 72.0 209.0, 72.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 470.5 98.0 C 470.5 209.0, 424.0 209.0, 424.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 470.5 98.0 C 470.5 209.0, 72.0 209.0, 72.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 341.0 98.0 C 341.0 209.0, 424.0 209.0, 424.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 341.0 98.0 C 341.0 209.0, 72.0 209.0, 72.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 600.0 98.0 C 600.0 209.0, 424.0 209.0, 424.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 600.0 98.0 C 600.0 209.0, 72.0 209.0, 72.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 470.5 98.0 C 470.5 209.0, 424.0 209.0, 424.0 320.0" stroke="#E08A4B" stroke-width="1.6" fill="none" stroke-dasharray="6 5"/>
+<path d="M 729.5 98.0 C 729.5 209.0, 1010.7 209.0, 1010.7 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 211.5 98.0 C 211.5 209.0, 1010.7 209.0, 1010.7 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 1118.0 98.0 C 1118.0 209.0, 1010.7 209.0, 1010.7 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 82.0 98.0 C 82.0 209.0, 1010.7 209.0, 1010.7 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 988.5 98.0 C 988.5 209.0, 1010.7 209.0, 1010.7 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 859.0 98.0 C 859.0 209.0, 1010.7 209.0, 1010.7 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 470.5 98.0 C 470.5 209.0, 1010.7 209.0, 1010.7 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 211.5 98.0 C 211.5 209.0, 189.3 209.0, 189.3 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 1118.0 98.0 C 1118.0 209.0, 306.7 209.0, 306.7 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 988.5 98.0 C 988.5 209.0, 658.7 209.0, 658.7 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 859.0 98.0 C 859.0 209.0, 1128.0 209.0, 1128.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 341.0 98.0 C 341.0 209.0, 541.3 209.0, 541.3 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 600.0 98.0 C 600.0 209.0, 893.3 209.0, 893.3 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<path d="M 600.0 98.0 C 600.0 209.0, 776.0 209.0, 776.0 320.0" stroke="#8A93A3" stroke-width="1" fill="none" opacity="0.4"/>
+<rect x="20" y="44" width="124" height="54" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="82" y="71" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Change Order</text>
+<rect x="149" y="44" width="124" height="54" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="211" y="71" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Cost</text>
+<rect x="279" y="44" width="124" height="54" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="341" y="71" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Equipment Usage</text>
+<rect x="408" y="44" width="124" height="54" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="470" y="71" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Nonconformance</text>
+<rect x="538" y="44" width="124" height="54" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="600" y="71" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Plant Production</text>
+<rect x="667" y="44" width="124" height="54" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="729" y="71" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Progress</text>
+<rect x="797" y="44" width="124" height="54" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="859" y="71" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Quality Test</text>
+<rect x="926" y="44" width="124" height="54" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="988" y="71" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Safety Event</text>
+<rect x="1056" y="44" width="124" height="54" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="1118" y="71" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Timesheet</text>
+<rect x="20" y="320" width="104" height="54" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="72" y="347" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Company</text>
+<rect x="137" y="320" width="104" height="54" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="189" y="347" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Cost Code</text>
+<rect x="254" y="320" width="104" height="54" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="306" y="347" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Craft</text>
+<rect x="372" y="320" width="104" height="54" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="424" y="347" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Date</text>
+<rect x="489" y="320" width="104" height="54" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="541" y="347" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Equipment</text>
+<rect x="606" y="320" width="104" height="54" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="658" y="347" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Event Type</text>
+<rect x="724" y="320" width="104" height="54" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="776" y="347" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Material</text>
+<rect x="841" y="320" width="104" height="54" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="893" y="347" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Plant</text>
+<rect x="958" y="320" width="104" height="54" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="1010" y="347" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Project</text>
+<rect x="1076" y="320" width="104" height="54" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="1128" y="347" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Test Type</text>
+</svg>
