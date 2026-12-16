@@ -6,7 +6,7 @@ Live site: https://stevenfaile.github.io/
 
 ## Projects
 
-- **OwenCore (Demo):** a concept Power BI report for a fictional civil engineering company. Covers multi-fact semantic modeling, DAX measures, security roles, automated documentation and reconciliation. Source: OwenCore repository (coming soon).
+- **OwenCore (Demo):** a concept Power BI report for a fictional civil engineering company. Covers multi-fact semantic modeling, DAX measures, security roles, automated documentation and reconciliation. Source: [OwenCore repository](https://github.com/StevenFaile/OwenCore).
 - **Loopline (Demo):** a Power BI report on Microsoft's AdventureWorks sample data, showing how often first-time buyers order again.
 
 ## What is in this repository
