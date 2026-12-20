@@ -135,7 +135,7 @@
     <div class="container">
         <a class="back-link" href="index.html"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
         <h1>OwenCore Civil Group: Power BI Report</h1>
-        <p class="lead">A year end view of a fictional civil engineering company: revenue, job health, safety, quality, and how the model is checked.</p>
+        <p class="lead">A year end view of a fictional civil engineering company: revenue, job health, where the jobs at risk are on a map, safety, quality, and how the model is checked.</p>
         <p class="data-note">Data: invented for this concept report. Every company, project, person and number is made up. See Data and limits below.</p>
     </div>
 </header>
@@ -146,7 +146,7 @@
         <div class="container">
             <h2>Purpose</h2>
             <p>OwenCore Civil Group is a fictional company with its headquarters in Minneapolis and an office in Toronto. Its seven regional businesses are fictional too. The report is a concept piece: it shows how an engineering company could read its own year, from one model, with every figure traceable to a source.</p>
-            <p>The first page answers one question: how is the year going? The Risk page shows which open jobs are behind on cost or schedule. The Job detail page opens one of those jobs. The other pages explain how the model is built and checked.</p>
+            <p>The first page answers one question: how is the year going? The Risk page shows which open jobs are behind on cost or schedule. The Map page shows where those jobs are, state by state. The Job detail page opens one of those jobs. The other pages explain how the model is built and checked.</p>
 
             <h3>Headline numbers</h3>
             <div class="stat-grid">
@@ -178,6 +178,7 @@
                 <li><strong>Which open jobs need attention first?</strong> The Risk page flags 14 of 64 open jobs as at risk. It shows a scatter of cost and schedule health and a table of the jobs with the most risk. The cut-offs are assumed for this report.</li>
                 <li><strong>Is the year on track?</strong> The Overview page shows contract revenue of $949.8M for January to November 2026, up 5.3%. The 2026 estimate is $996.7M, with December scaled to this year's pace.</li>
                 <li><strong>Is margin holding?</strong> The Overview page shows gross margin at 11.6% for January to November 2026, down 1.1 points on the year before.</li>
+                <li><strong>Where are the jobs at risk?</strong> The Map page shows 14 jobs at risk across 9 of the 15 states with open jobs. California has the most: 4 of its 12 open jobs. The cut-offs are assumed for this report.</li>
             </ol>
             <p>The report shows what the data says. It doesn't show why a job is behind or why margin moved.</p>
         </div>
@@ -207,12 +208,13 @@
         <div class="container">
             <h2>How it was built</h2>
             <ul>
-                <li>Built in Power BI Desktop as a PBIP project: one semantic model and one report, with nine pages.</li>
+                <li>Built in Power BI Desktop as a PBIP project: one semantic model and one report, with ten pages.</li>
                 <li>The model has 9 fact tables and 10 dimensions, 248 measures, 33 relationships and 3 security roles. Figures on the pages come from measures, and the static checks flag any typed figure on a page with filters.</li>
-                <li>Every table, column and measure has a description and a lineage line, and the Data dictionary page reads them from the model. There are 484 objects, and none is missing a description.</li>
+                <li>Every table, column and measure has a description and a lineage line, and the Data dictionary page reads them from the model. There are 445 objects, and none is missing a description.</li>
                 <li>17 reconciliation figures are checked by a Python script that rebuilds them from the source CSV files, outside the report.</li>
                 <li>Security is tested with a query for two of the three roles. The third, the Company Manager role, is checked by its logic only, because it needs a real sign-in to test live.</li>
-                <li>The timed queries on the Quality page are measured against the loaded model, with the median of three runs.</li>
+                <li>The Quality page reports the median of 18 timed queries, 42 ms, measured cold against the loaded model.</li>
+                <li>The map is drawn as an SVG layer of state shapes with a transparent bubble layer on top, not as Azure Maps, so it needs no sign-in or tenant setting.</li>
             </ul>
             <p>Source: <a class="src-link" href="https://github.com/StevenFaile/OwenCore" target="_blank" rel="noopener">OwenCore repository on GitHub</a>, with the semantic model, report, data and build scripts.</p>
         </div>
@@ -276,6 +278,7 @@ RETURN
             <ul class="page-list">
                 <li><strong>Overview:</strong> the headline, five live figures and a short revenue chart with the year end estimate. Start here.</li>
                 <li><strong>Risk:</strong> the 14 open jobs at risk, a scatter of cost and schedule health, and a table of the jobs with the most risk. Right-click a job in the table or the scatter to open its detail.</li>
+                <li><strong>Map:</strong> the 15 states with open jobs, with a bubble for each state that has a job at risk. Click a bubble to list its jobs at risk, and Ctrl-click to add another state.</li>
                 <li><strong>Job detail:</strong> one job's cost and schedule position, change orders, safety and quality. It opens from the Risk page.</li>
                 <li><strong>Model checks:</strong> how the model is checked: size, time views, access rules, reconciliation, descriptions and query speed.</li>
                 <li><strong>Star schema:</strong> the tables and how they connect, with the rule that every measure follows.</li>
@@ -288,7 +291,7 @@ RETURN
             <p><a href="owencore-demo.html" class="btn btn-secondary">View Dashboard</a></p>
 
             <div class="figure">
-                <img src="assets/images/owencore/01-overview.png" alt="OwenCore Overview page showing the revenue headline and four figures" loading="lazy">
+                <img src="assets/images/owencore/tour-map/1-overview.jpg" width="1600" height="875" alt="OwenCore Overview page showing the revenue headline and five figures" loading="lazy">
                 <figcaption>Overview: the headline, five live figures and the year end estimate.</figcaption>
             </div>
         </div>
