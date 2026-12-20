@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="presentation">
+<path d="M 530.0 87.0 L 720.0 87.0" stroke="#8A93A3" stroke-width="1.6" fill="none" opacity="0.7"/>
+<path d="M 795.0 114.0 L 795.0 240.0" stroke="#8A93A3" stroke-width="1.6" fill="none" opacity="0.7"/>
+<path d="M 190.0 87.0 L 380.0 87.0" stroke="#8A93A3" stroke-width="1.6" fill="none" opacity="0.7"/>
+<path d="M 1115.0 114.0 L 1115.0 240.0" stroke="#8A93A3" stroke-width="1.6" fill="none" opacity="0.7"/>
+<path d="M 455.0 114.0 L 455.0 240.0" stroke="#8A93A3" stroke-width="1.6" fill="none" opacity="0.7"/>
+<rect x="40" y="60" width="150" height="54" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="115" y="87" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Exposure</text>
+<rect x="380" y="60" width="150" height="54" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="455" y="87" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Employee</text>
+<rect x="720" y="60" width="150" height="54" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="795" y="87" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Role</text>
+<rect x="1040" y="60" width="150" height="54" rx="10" fill="#171b23" stroke="#5C6370" stroke-width="1.5"/><text x="1115" y="87" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Critical role</text>
+<rect x="380" y="240" width="150" height="54" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="455" y="267" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Talent review</text>
+<rect x="720" y="240" width="150" height="54" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="795" y="267" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Requisition</text>
+<rect x="1040" y="240" width="150" height="54" rx="10" fill="#1c2a12" stroke="#A3E635" stroke-width="1.5"/><text x="1115" y="267" text-anchor="middle" dominant-baseline="middle" font-size="13" font-family="Segoe UI, system-ui, sans-serif" fill="#EEF1F5">Succession</text>
+</svg>

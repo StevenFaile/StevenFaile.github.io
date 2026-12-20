@@ -247,21 +247,18 @@
         <div class="container">
             <h2>Model and selected DAX</h2>
             <p>The code blocks below are measure text copied unchanged from the model.</p>
-            <h3>Leaving rate per 100 a year</h3>
-            <pre class="code-block">DIVIDE ( 1200 * [Exposure leavers], [Exposure months] )</pre>
-            <p class="code-caption">Leavers over months at risk, scaled to a year per 100 people. Twelve months times 100 people.</p>
-            <h3>Shown rate, Level 2 holders</h3>
-            <pre class="code-block">IF (
-    [Level 2 holders, leavers] &lt; 5 || [Same roles without Level 2, leavers] &lt; 5,
-    "Too few",
-    FORMAT ( [Leaving rate, Level 2 holders], "0.0" )
-)</pre>
-            <p class="code-caption">A rate is hidden when either group in a tenure band has fewer than five leavers.</p>
-            <h3>Shown high-potential people</h3>
-            <pre class="code-block">VAR _n = [High-potential people]
-RETURN IF ( _n &gt; 0 &amp;&amp; _n &lt; 5, "&lt;5", _n )</pre>
-            <p class="code-caption">The privacy rule: a count under five is shown as &lt;5.</p>
-            <p class="data-note">A model diagram for this version is not yet drawn. It will be added when the diagram is generated from the model's relationships.</p>
+            <!-- MODEL:START -->
+<figure class="model-diagram">
+    <img src="assets/images/diagrams/halden-model.svg" width="1200" height="360" alt="Model diagram: 7 tables joined by 5 relationships, all active. Exposure joins Employee, Employee joins Role, Requisition joins Role, Talent review joins Employee, and Succession joins Critical role. 8 other tables have no relationship: Date, Control, Data load, Data Dictionary, Lineage, Terms, User access and _Measures.">
+    <figcaption>Each line joins a table to the table it looks up. Green boxes only look up other tables (Exposure, Requisition, Succession, Talent review). Grey boxes are looked up by other tables (Employee, Role, Critical role). The 8 other tables are not joined to anything: Date, Control, Data load, Data Dictionary, Lineage, Terms, User access and _Measures.</figcaption>
+</figure>
+<p class="code-caption">Measure Leaving rate per 100 a year (_Measures.tmdl): Leavers over months at risk, scaled to a year per 100 people. Twelve months times 100 people.</p>
+<pre class="code-block" tabindex="0"><code></code></pre>
+<p class="code-caption">Measure Shown rate, Level 2 holders (_Measures.tmdl): A rate is hidden when either group in a tenure band has fewer than five leavers.</p>
+<pre class="code-block" tabindex="0"><code></code></pre>
+<p class="code-caption">Measure Shown high-potential people (_Measures.tmdl): The privacy rule: a count under five is shown as &lt;5.</p>
+<pre class="code-block" tabindex="0"><code></code></pre>
+<!-- MODEL:END -->
         </div>
     </section>
 
