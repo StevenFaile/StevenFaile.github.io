@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halden Assay Labs People Report | Documentation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for icons (rail and buttons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/dark.css">
+    <style>
+        .doc-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border-strong);
+            padding: 48px 0 40px;
+        }
+        .doc-header .back-link { display: inline-block; margin-bottom: 18px; font-size: 0.95rem; }
+        .doc-header h1 {
+            font-family: var(--font-heading);
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--text-strong);
+            margin-bottom: 12px;
+        }
+        .doc-header .lead { font-size: 1.1rem; color: var(--muted); max-width: 760px; }
+
+        .doc-section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+        .doc-section:last-child { border-bottom: none; }
+        .doc-section h2 {
+            font-family: var(--font-heading);
+            color: var(--text-strong);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .doc-section h3 {
+            font-family: var(--font-heading);
+            color: var(--text);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 22px 0 8px;
+        }
+        .doc-section p { margin-bottom: 14px; max-width: 820px; color: var(--text); }
+        .doc-section ul { margin: 0 0 14px 22px; max-width: 820px; }
+        .doc-section li { margin-bottom: 6px; }
+
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 22px 0 10px; }
+        .stat-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+        }
+        .stat-card .value { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+        .stat-card .label { font-size: 0.92rem; color: var(--muted); margin-top: 6px; }
+
+        .figure {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            margin: 22px 0;
+        }
+        .figure img { display: block; width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+        .figure figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 10px; }
+
+        .page-list li strong { color: var(--text-strong); }
+        .note {
+            background: var(--surface-2);
+            border: 1px solid var(--border-strong);
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            max-width: 820px;
+            margin: 16px 0;
+        }
+        .note strong { color: var(--text-strong); }
+        .doc-footer { padding: 28px 0 40px; font-size: 0.92rem; color: var(--muted); }
+        .doc-footer a { color: var(--accent); }
+
+        .code-caption { font-size: 0.92rem; color: var(--muted); margin: 18px 0 0; max-width: 820px; }
+        .code-block {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            line-height: 1.55;
+            color: var(--text);
+            background: var(--field);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            max-width: 820px;
+            overflow-x: auto;
+            white-space: pre;
+            margin: 8px 0 6px;
+        }
+        .code-block:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .challenge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 18px 0; }
+        .challenge-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; }
+        .challenge-card h3 { font-family: var(--font-heading); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; line-height: 1.4; }
+        .challenge-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0; }
+        .decision-list { margin: 0 0 14px 22px; max-width: 820px; }
+        .decision-list li { margin-bottom: 12px; }
+        .model-diagram { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; margin: 22px 0 10px; max-width: 1200px; }
+        .model-diagram img { display: block; width: 100%; height: auto; }
+        .model-diagram figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 10px; }
+        .src-link { color: var(--accent); font-weight: 700; }
+        .data-note { font-size: 0.92rem; color: var(--muted); margin: 14px 0 0; }
+        @media (max-width: 640px) {
+            .model-diagram { overflow-x: auto; }
+            .model-diagram img { width: 1000px; max-width: none; }
+        }
+    </style>
+</head>
+<body class="has-rail" id="top">
+
+<!-- ICON RAIL: fixed on the left on desktop, hidden on phones. Links go to the sections on this page. -->
+<nav class="rail" aria-label="Documentation sections">
+    <a href="#top" class="rail-link" title="Top of this page" aria-label="Top of this page"><i class="fas fa-house"></i></a>
+    <a href="#purpose" class="rail-link" title="Purpose" aria-label="Purpose"><i class="fas fa-bullseye"></i></a>
+    <a href="#decisions" class="rail-link" title="Decisions this report supports" aria-label="Decisions this report supports"><i class="fas fa-compass"></i></a>
+    <a href="#data" class="rail-link" title="Data and limits" aria-label="Data and limits"><i class="fas fa-circle-info"></i></a>
+    <a href="#build" class="rail-link" title="How it was built" aria-label="How it was built"><i class="fas fa-hammer"></i></a>
+    <a href="#challenge" class="rail-link" title="Technical challenge and solution" aria-label="Technical challenge and solution"><i class="fas fa-puzzle-piece"></i></a>
+    <a href="#model" class="rail-link" title="Model and selected DAX" aria-label="Model and selected DAX"><i class="fas fa-diagram-project"></i></a>
+    <a href="#pages" class="rail-link" title="What is on each page" aria-label="What is on each page"><i class="fas fa-table-cells-large"></i></a>
+</nav>
+
+<header class="doc-header">
+    <div class="container">
+        <a class="back-link" href="index.html"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
+        <h1>Halden Assay Labs: People Power BI Report</h1>
+        <p class="lead">A people report for a fictional materials testing lab: who leaves and where, how long hiring takes, the Level 2 certificate, succession and talent.</p>
+        <p class="data-note">Data: invented for this concept report. Every company, person, role, target and rating is made up. See Data and limits below. <a class="src-link" href="halden-demo.html">Open the demo</a></p>
+    </div>
+</header>
+
+<main>
+    <!-- PURPOSE -->
+    <section id="purpose" class="doc-section">
+        <div class="container">
+            <h2>Purpose</h2>
+            <p>Halden Assay Labs is a fictional materials testing lab with about 550 people across six teams and several roles. The report is a concept piece. It shows how a lab could read its own people data: where people leave, how long roles take to fill, who holds the Level 2 certificate, whether the critical roles have successors, and who is ready to grow.</p>
+            <p>The Start page links to every page. The Overview answers how attrition compares with each role's own target. The other pages answer the questions in the list below.</p>
+
+            <h3>Headline numbers</h3>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="value">14.7</div>
+                    <div class="label">leavers per 100 people a year, rolling 12 full months to November 2026, from 79 leavers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">38.0</div>
+                    <div class="label">median days to fill a requisition, across 911 filled requisitions since 2013</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">13 of 24</div>
+                    <div class="label">critical roles with a successor ready now, and 4 with no successor named</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">49 of 67</div>
+                    <div class="label">high-potential people not named as a successor for any critical role</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DECISIONS -->
+    <section id="decisions" class="doc-section">
+        <div class="container">
+            <h2>Decisions this report supports</h2>
+            <ol class="decision-list">
+                <li><strong>Which roles are losing people faster than their own target?</strong> The Overview compares each role with its own invented target. Lab Technician is 6.4 points above, Scientist 7.7 above and Support 1.7 above. Metrology Specialist and Quality Engineer are below.</li>
+                <li><strong>Where should leaver follow-up focus?</strong> Who leaves splits leavers by team, reason, tenure and role. The leaving rate per 100 a year is close in every tenure band, from 12.5 to 15.5, so tenure alone does not single out a group.</li>
+                <li><strong>Is the Level 2 certificate linked to lower leaving?</strong> Over 24 months, Level 2 holders leave at 11.5 per 100 a year and same-role peers at 10.5. The gap is within what chance could produce, so the report says there is no clear gap.</li>
+                <li><strong>How long does a hire take, and where are the gaps?</strong> The hiring path shows the median time to fill for each role, with the sample size, and the open requisitions.</li>
+                <li><strong>Which critical roles have no ready successor?</strong> Succession coverage shows the 24 critical roles by team, with the four roles that have no successor named.</li>
+            </ol>
+            <p>The report shows what the data says. It does not show why a person left, what a vacancy costs, or whether the Level 2 certificate works. Those need other data.</p>
+        </div>
+    </section>
+
+    <!-- DATA AND NOTES -->
+    <section id="data" class="doc-section">
+        <div class="container">
+            <h2>Data and limits</h2>
+            <p>Every company, person, role, target and rating in this report is invented. The data is generated by a fixed random seed in the project's build scripts, so the same files can be rebuilt at any time. There is no real lab, employer or person behind it.</p>
+            <div class="note">
+                <strong>Read these before drawing conclusions.</strong>
+                <ul>
+                    <li>The role targets, the critical roles, the talent ratings and the bench settings are invented. The bench is thin in two teams because the data was set that way.</li>
+                    <li>The report holds no cost or safety data. It cannot say what a vacancy costs or whether leaving relates to safety.</li>
+                    <li>The data runs to 14 December 2026. Rates use complete months to November 2026, so December is left out of the rates. The monthly table stops at November, which is why 348 leavers appear there and 356 in the employee table.</li>
+                    <li>Groups with fewer than five leavers are marked too few to compare. Counts under five show as &lt;5 on the talent pages so that a very small group cannot identify a person.</li>
+                    <li>The data is a set of CSV files. There is no live connection to a system.</li>
+                </ul>
+            </div>
+            <p>The landing page background is a photo by Carrie Allen on Unsplash, used under the Unsplash License, blurred and tinted for this report.</p>
+        </div>
+    </section>
+
+    <!-- HOW IT WAS BUILT -->
+    <section id="build" class="doc-section">
+        <div class="container">
+            <ul>
+                <li>Built in Power BI Desktop as a PBIP project: one semantic model and one report, with a landing page and eight report pages.</li>
+                <li>The model has 15 tables and 88 measures. Figures on the pages come from measures, and the static checks flag any typed figure on a page with filters.</li>
+                <li>All 88 measures evaluate with no error, and the row counts of all 15 tables match the source CSV files.</li>
+                <li>Every table, column and measure has a description and a lineage line, and the Data dictionary page reads them from the model.</li>
+                <li>A click check was run on the drill-down tree. Clicking a node filters the team and reason bars, and the tenure rates table is kept whole so that no band shows a false zero.</li>
+                <li>Five fresh reviewers checked the screenshots in two rounds. The confirmed fixes were applied and checked in new screenshots.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CHALLENGE -->
+    <section id="challenge" class="doc-section">
+        <div class="container">
+            <div class="challenge-grid">
+                <div class="challenge-card">
+                    <h3>Challenge</h3>
+                    <p>Leaving rates can be read two ways: as a share of headcount on a date, or as leavers per month at risk. A reader can mix them up, and the numbers on neighbouring pages differ slightly.</p>
+                </div>
+                <div class="challenge-card">
+                    <h3>Approach</h3>
+                    <p>Each page names its basis. The Overview uses leavers over average monthly headcount, and the tenure pages use months at risk. Terms explains both, and the glossary example shows a worked case.</p>
+                </div>
+                <div class="challenge-card">
+                    <h3>Result</h3>
+                    <p>Each headline figure can be traced to a card, a table and a definition on the same page, and the totals reconcile across pages: 356 leavers by team, reason and tree, and 911 filled requisitions by role.</p>
+                </div>
+                <div class="challenge-card">
+                    <h3>Limit</h3>
+                    <p>The rates are close in every tenure band, so the report reports that rather than a finding. Small groups cannot be compared, and the privacy rule hides their counts. Row-level security must be tested in the Power BI service before the report is published.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODEL AND DAX -->
+    <section id="model" class="doc-section">
+        <div class="container">
+            <h2>Model and selected DAX</h2>
+            <p>The code blocks below are measure text copied unchanged from the model.</p>
+            <h3>Leaving rate per 100 a year</h3>
+            <pre class="code-block">DIVIDE ( 1200 * [Exposure leavers], [Exposure months] )</pre>
+            <p class="code-caption">Leavers over months at risk, scaled to a year per 100 people. Twelve months times 100 people.</p>
+            <h3>Shown rate, Level 2 holders</h3>
+            <pre class="code-block">IF (
+    [Level 2 holders, leavers] &lt; 5 || [Same roles without Level 2, leavers] &lt; 5,
+    "Too few",
+    FORMAT ( [Leaving rate, Level 2 holders], "0.0" )
+)</pre>
+            <p class="code-caption">A rate is hidden when either group in a tenure band has fewer than five leavers.</p>
+            <h3>Shown high-potential people</h3>
+            <pre class="code-block">VAR _n = [High-potential people]
+RETURN IF ( _n &gt; 0 &amp;&amp; _n &lt; 5, "&lt;5", _n )</pre>
+            <p class="code-caption">The privacy rule: a count under five is shown as &lt;5.</p>
+            <p class="data-note">A model diagram for this version is not yet drawn. It will be added when the diagram is generated from the model's relationships.</p>
+        </div>
+    </section>
+
+    <!-- PAGES -->
+    <section id="pages" class="doc-section">
+        <div class="container">
+            <h2>What is on each page</h2>
+            <ul class="page-list">
+                <li><strong>Start:</strong> the headline counts, the nine-box grid, buttons to every page and the scope line (people only, no cost or safety data).</li>
+                <li><strong>Overview:</strong> the leaving rate against target, the monthly leavers and the role table with gaps in points.</li>
+                <li><strong>Who leaves:</strong> the drill-down tree, the team and reason bars, and the rates by tenure band.</li>
+                <li><strong>The hiring path:</strong> median time to fill by role, the hires by month and the requisition counts.</li>
+                <li><strong>Level 2 certificates:</strong> the leaving rates with and without the certificate, by tenure band.</li>
+                <li><strong>Succession coverage:</strong> the bench board by team, and the 24 critical roles ranked by ready-now successors.</li>
+                <li><strong>Talent review:</strong> the nine-box grid, the high-potential counts by team and by tenure.</li>
+                <li><strong>Terms:</strong> the plain meaning and a worked example for each term used in the report.</li>
+                <li><strong>Data dictionary:</strong> every table, column and measure, with its definition, lineage and the control totals.</li>
+            </ul>
+            <figure class="figure">
+                <img src="assets/images/halden/tour/2-overview.jpg" alt="Halden Assay Labs Overview page" width="1600" height="875" loading="lazy">
+                <figcaption>Overview: the headline, the leaving rate against target, the monthly leavers and the role table.</figcaption>
+            </figure>
+        </div>
+    </section>
+</main>
+
+<footer class="doc-footer">
+    <div class="container">
+        <a href="index.html">Back to portfolio</a>
+    </div>
+</footer>
+
+</body>
+</html>
