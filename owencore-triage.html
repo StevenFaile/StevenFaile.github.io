@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwenCore Job Triage, Fabric App concept | Steven Faile</title>
+<meta name="description" content="A front-end concept of a Fabric App: assign, plan and escalate at-risk jobs. Invented data. Not deployed to Fabric.">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#00573D;--g2:#00432F;--y:#FFC20E;--pale:#FCEFC3;--ink:#14231E;--mut:#4C5F58;--bg:#EDF1EF;--line:#CBD6D1;--blue:#1F5F99;
+--h:'Barlow Semi Condensed','Bahnschrift','Arial Narrow',sans-serif;--b:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 var(--b);color:var(--ink);background:var(--bg)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--g)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3{font-family:var(--h);font-weight:700;line-height:1.12;text-wrap:balance}
+::selection{background:var(--pale);color:var(--ink)}
+input,textarea{caret-color:var(--g)}
+abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+.skip{position:absolute;left:8px;top:-80px;z-index:20;background:#fff;color:var(--g);font-weight:600;padding:10px 14px;border:2px solid var(--g);border-radius:4px}
+.skip:focus{top:8px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 28px}
+.concept{background:var(--ink);color:#fff}
+.concept .wrap{display:flex;justify-content:space-between;gap:8px 28px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.concept strong{color:var(--y)}
+.concept a{color:#fff}
+.links{display:flex;gap:20px;flex-wrap:wrap}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:64px;flex-wrap:wrap}
+.logo{font:700 30px/1 var(--h);color:var(--g);border-bottom:2px solid var(--g);padding-bottom:5px}
+.tabs{display:flex;gap:6px}
+.tabs button{border:0;background:none;padding:10px 16px;border-radius:4px;min-height:44px}
+.tabs button:hover{background:var(--bg)}
+.tabs button[aria-pressed=true]{background:var(--g);color:#fff;font-weight:600}
+.through{margin-left:auto;color:var(--mut)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;padding-top:26px;padding-bottom:20px}
+h1{font-size:clamp(34px,4.4vw,54px)}
+.sub{font-size:18px;color:var(--mut);margin-top:8px;text-wrap:pretty}
+.sofar{margin-top:4px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead{margin-top:6px}
+.topl{flex:1 1 420px;min-width:0}
+.limtog{display:none}
+.limits{display:flex;flex:none;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.rng{display:block;margin-top:4px}
+.tolist{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tolist:focus{position:static;width:auto;height:auto;clip:auto;margin-bottom:12px}
+label{font-size:14px;color:var(--mut);display:block}
+input,select,textarea{border:1px solid #7E918A;border-radius:4px;background:#fff;padding:9px 11px;min-height:44px;width:100%;margin-top:6px;color:var(--ink);font-size:16px}
+[aria-invalid=true]{border-color:#9B1C1C;box-shadow:0 0 0 1px #9B1C1C}
+.limits input{width:130px;display:block}
+.btn{border:1px solid var(--g);background:#fff;color:var(--g);border-radius:4px;padding:9px 18px;min-height:44px;font-weight:600}
+.btn:hover{background:#E3EDE8}
+.btn.main{background:var(--g);color:#fff}.btn.main:hover{background:var(--g2)}
+.app{display:grid;grid-template-columns:minmax(380px,5fr) 7fr;gap:24px;align-items:start;padding-bottom:36px}
+.queue,.detail,.log{background:#fff;border:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.bar label{flex:1 1 140px;min-width:0}
+.rows{max-height:760px;overflow:auto;position:relative}
+.grp{font:700 18px var(--h);padding:12px 16px 6px;background:#fff;position:sticky;top:0;z-index:1;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:26px 1fr 58px 58px;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #E1E8E5;background:#fff;padding:9px 16px}
+.row:hover{background:#F4F7F5}
+.row:focus-visible{outline-offset:-3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nw{white-space:nowrap}
+.row[aria-current=true]{background:#DCE9E3;box-shadow:inset 5px 0 var(--g)}
+.row b{display:block;font-weight:600;line-height:1.3}
+.row small{color:var(--mut);font-size:14px;display:block;line-height:1.35}
+.num{font-variant-numeric:tabular-nums;text-align:center;padding:5px 0}
+.miss{background:var(--y);font-weight:600}
+.cols{display:grid;grid-template-columns:26px 1fr 58px 58px;gap:8px;padding:8px 16px;font-size:14px;color:var(--mut);border-bottom:1px solid var(--line)}
+.cols span:nth-child(n+3){text-align:center}
+.dia{width:15px;height:15px;transform:rotate(45deg);background:var(--y);border:2px solid var(--ink);margin-left:4px}
+.dot{width:14px;height:14px;border-radius:50%;background:#A0B0A9;margin-left:5px}
+.detail{padding:24px 28px 28px}
+.detail h2{font-size:34px}
+.why{font-size:17px;margin:14px 0 18px;padding:11px 14px;background:var(--pale)}
+.why.ok{background:var(--bg)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:20px}
+.facts dt{font-size:14px;color:var(--mut)}
+.facts dd{margin:0;font-size:14px;color:var(--mut)}
+.facts dd strong{display:inline-block;font:700 32px/1.2 var(--h);font-variant-numeric:tabular-nums;color:var(--ink);padding:2px 6px;margin:4px 0 4px -6px}
+.gloss,.cap,.hint{font-size:14px;color:var(--mut);max-width:75ch}
+.gloss{margin:-6px 0 22px}
+.cap{margin-top:8px}
+.hint{margin:-4px 0 14px}
+.chart svg{display:block;width:100%;height:auto}
+.chart{margin-bottom:22px}
+h3{font-size:22px;margin-bottom:10px}
+form{border-top:2px solid var(--g);padding-top:18px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:14px}
+.acts{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.err{color:#9B1C1C;font-weight:600}
+label .err{display:block;margin-top:4px;font-size:14px}
+.hist{list-style:none;padding:0;margin-top:22px}
+.hist li,.log li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.hist small,.log small{color:var(--mut);font-size:14px}
+.log{padding:24px 28px;margin-bottom:36px}
+.log ul{list-style:none;padding:0;margin-top:14px}
+.empty{padding:22px 16px;color:var(--mut)}
+.back{display:none}
+.how{background:#fff;border-top:1px solid var(--line);padding:36px 0 44px}
+.how h2{font-size:30px;margin-bottom:8px}
+.how p{max-width:72ch}
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:11px 20px 11px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+#toast{position:fixed;right:24px;bottom:24px;background:var(--ink);color:#fff;padding:8px 10px 8px 18px;border-radius:4px;display:flex;gap:12px;align-items:center;z-index:9;max-width:min(460px,92vw)}
+#toast[hidden],[hidden]{display:none!important}
+#toast button{background:none;border:0;color:var(--y);font-weight:600;min-height:44px;padding:0 8px;text-decoration:underline}
+@media(max-width:960px){
+.wrap{padding-left:16px;padding-right:16px}
+.app{grid-template-columns:minmax(0,1fr)}
+.rows{max-height:none}.bar{flex-wrap:wrap}.bar label{flex:1 1 40%}.bar label:first-child{flex-basis:100%}
+.app .detail{display:none}.app.open .detail{display:block}.app.open .queue{display:none}
+.back{display:inline-block;margin-bottom:14px}
+.detail{padding:18px 16px}.facts{grid-template-columns:1fr 1fr}.f2{grid-template-columns:1fr}
+.through{margin-left:0;padding-bottom:10px}header .wrap{gap:6px 18px;padding-top:10px}
+.how td,.how th{display:block;padding:4px 0;border:0}.how tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.how thead{display:none}
+.how td::before{content:attr(data-l);display:block;font-size:14px;color:var(--mut)}
+.concept a{display:inline-block;padding:10px 0}
+.limtog{display:inline-block;margin-top:14px}.limits{display:none}.top.lim-open .limits{display:flex}
+.tolist,.tolist:focus{display:none}
+.sofar{white-space:normal}.sofar.none{display:none}
+#toast{left:16px;right:16px;bottom:16px;max-width:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#rows">Skip to job list</a>
+<div class="concept"><div class="wrap">
+<div><strong>Fabric App concept.</strong> Front-end prototype on invented data, not deployed to Fabric. Your changes stay in this browser.</div>
+<div class="links"><a href="index.html">Back to portfolio</a><a href="owencore-demo.html">See the Power BI report</a></div>
+</div></div>
+<header><div class="wrap">
+<div class="logo">OwenCore</div>
+<div class="tabs" role="group" aria-label="App views"><button id="vQ" aria-pressed="true">Job triage</button><button id="vL" aria-pressed="false">Activity</button></div>
+<div class="through">Data through Nov 30, 2026</div>
+</div></header>
+<main class="wrap">
+<div id="queueView">
+<div class="top" id="top">
+<div class="topl"><div aria-live="polite"><h1 id="head" tabindex="-1"></h1><p class="sub" id="sub"></p><p class="sofar" id="sofar"></p></div>
+<p class="lead" id="lead">Choose a job, name an owner and save. Your decisions appear in Activity.</p>
+<noscript><p class="lead">This prototype needs JavaScript to show the jobs and save decisions.</p></noscript>
+<button class="btn limtog" id="limtog" type="button" aria-expanded="false" aria-controls="limits">Limits and reset</button></div>
+<div class="limits" id="limits">
+<label>Cost limit (CPI)<input id="lc" type="number" min="0.8" max="1.1" step="0.01" aria-describedby="lcr"><span class="rng" id="lcr">0.80 to 1.10</span></label>
+<label>Schedule limit (SPI)<input id="ls" type="number" min="0.6" max="1.2" step="0.01" aria-describedby="lsr"><span class="rng" id="lsr">0.60 to 1.20</span></label>
+<button class="btn" id="reset">Reset demo</button>
+</div></div>
+<div class="app" id="app">
+<section class="queue" aria-label="Job queue">
+<div class="bar">
+<label>Show<select id="show"><option value="risk">Jobs at risk</option><option value="all">All open jobs</option></select></label>
+<label>Company<select id="co"><option value="">All companies</option></select></label>
+<label>Sort<select id="sort"><option value="cpi">Lowest CPI</option><option value="spi">Lowest SPI</option><option value="over">Largest overrun</option><option value="val">Contract value</option></select></label>
+</div>
+<div class="cols"><span></span><span>Job</span><span><abbr title="Cost performance index. Under 1.00 means the work done cost more than budgeted.">CPI</abbr></span><span><abbr title="Schedule performance index. Under 1.00 means less work is done than planned by now.">SPI</abbr></span></div>
+<div class="rows" id="rows" tabindex="-1"></div>
+</section>
+<section class="detail" id="detail" aria-label="Selected job"></section>
+</div></div>
+<div id="logView" hidden><div class="top"><h1 id="logHead" tabindex="-1">Activity</h1></div><section class="log"><h2>Decisions saved in this browser</h2><ul id="log"></ul></section></div>
+</main>
+<section class="how"><div class="wrap">
+<h2>What is real here, and what Fabric would add</h2>
+<p>The screens, the rules and the job figures work as shown. The figures come from the same invented data as the OwenCore Power BI report. The back end is not built.</p>
+<table><thead><tr><th>Part</th><th>In this prototype</th><th>In a deployed Fabric App</th></tr></thead><tbody>
+<tr><th>Job figures</th><td data-l="In this prototype">A fixed copy, checked against the report's baseline</td><td data-l="In a deployed Fabric App">Queried from the OwenCore semantic model</td></tr>
+<tr><th>Decisions</th><td data-l="In this prototype">Kept in your browser only</td><td data-l="In a deployed Fabric App">Saved to the app's database and shared by the team</td></tr>
+<tr><th>Sign-in</th><td data-l="In this prototype">None</td><td data-l="In a deployed Fabric App">Microsoft Entra ID, so every decision has a name on it</td></tr>
+</tbody></table>
+</div></section>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script>
+(function(){
+var JOBS=[{"id":"P-260097","name":"Union Grove Grade Crossing Program","co":"Kestrel Ridge Builders","st":"North Carolina","sec":"Rail & Transit","pm":"D. Novak","fin":"2027-04-30","cpi":0.92108,"spi":0.88595,"mg":2.9,"aw":9.06,"val":16601500.0,"over":654037,"ser":[["2026-07",0.9088,0.9412],["2026-08",0.9255,0.8631],["2026-09",0.9198,0.8686],["2026-10",0.9178,0.8889],["2026-11",0.9211,0.886]],"pc":1,"pr":-92500.0,"ncr":1},{"id":"P-260180","name":"Pine Bluff Commercial Site Package","co":"Basalt Coast Contractors","st":"California","sec":"Site Development","pm":"N. Abara","fin":"2027-05-31","cpi":0.92539,"spi":1.01908,"mg":5.87,"aw":12.51,"val":74047000.0,"over":3679524,"ser":[["2026-02",0.9053,0.9751],["2026-03",0.9133,1.0013],["2026-04",0.9205,0.975],["2026-05",0.9181,0.9881],["2026-06",0.9157,1.0062],["2026-07",0.9282,1.0217],["2026-08",0.9291,1.024],["2026-09",0.9271,1.0301],["2026-10",0.9263,1.0225],["2026-11",0.9254,1.0191]],"pc":0,"pr":0,"ncr":3},{"id":"P-250174","name":"Juniper Runway Rehabilitation","co":"Basalt Coast Contractors","st":"California","sec":"Airport","pm":"K. Banerjee","fin":"2027-04-30","cpi":0.93036,"spi":0.9681,"mg":2.86,"aw":9.36,"val":14875500.0,"over":813635,"ser":[["2025-12",0.9296,0.968],["2026-01",0.9256,0.9718],["2026-02",0.9239,0.9661],["2026-03",0.9258,0.9651],["2026-04",0.9282,0.9614],["2026-05",0.9297,0.9632],["2026-06",0.9329,0.9682],["2026-07",0.934,0.969],["2026-08",0.9319,0.9698],["2026-09",0.9302,0.9696],["2026-10",0.9307,0.9678],["2026-11",0.9304,0.9681]],"pc":0,"pr":0,"ncr":1},{"id":"P-260138","name":"Iron Gate Downtown Streetscape","co":"Pinecrest Civil","st":"Illinois","sec":"Municipal","pm":"M. Sokol","fin":"2027-03-31","cpi":0.93331,"spi":0.92149,"mg":4.23,"aw":10.17,"val":5547500.0,"over":269178,"ser":[["2026-05",0.952,0.952],["2026-06",0.9294,0.937],["2026-07",0.9216,0.9322],["2026-08",0.9238,0.9107],["2026-09",0.9303,0.9242],["2026-10",0.9296,0.9218],["2026-11",0.9333,0.9215]],"pc":0,"pr":0,"ncr":1},{"id":"P-260184","name":"Glacier View Mill and Overlay","co":"Basalt Coast Contractors","st":"California","sec":"Highway","pm":"A. Rivera","fin":"2028-07-31","cpi":0.944,"spi":1.02642,"mg":13.57,"aw":16.06,"val":9002000.0,"over":69180,"ser":[["2026-07",0.9753,0.9798],["2026-08",0.9594,1.0071],["2026-09",0.9473,1.0026],["2026-10",0.9493,1.0179],["2026-11",0.944,1.0264]],"pc":0,"pr":0,"ncr":0},{"id":"P-260047","name":"Valley View Rail Yard Paving","co":"Ashgrove Paving","st":"New York","sec":"Rail & Transit","pm":"P. Ivanov","fin":"2028-03-31","cpi":0.94512,"spi":0.97408,"mg":6.46,"aw":9.42,"val":95880000.0,"over":1077540,"ser":[["2026-07",0.9548,0.9982],["2026-08",0.968,0.9916],["2026-09",0.9636,0.9782],["2026-10",0.9422,0.9858],["2026-11",0.9451,0.9741]],"pc":0,"pr":0,"ncr":2},{"id":"P-260098","name":"Silver Lake Apron Expansion","co":"Kestrel Ridge Builders","st":"Georgia","sec":"Airport","pm":"P. Ivanov","fin":"2027-06-30","cpi":0.94657,"spi":0.97568,"mg":8.27,"aw":11.69,"val":8910000.0,"over":157996,"ser":[["2026-08",0.9714,1.0581],["2026-09",0.9575,0.9851],["2026-10",0.9454,0.9833],["2026-11",0.9466,0.9757]],"pc":0,"pr":0,"ncr":1},{"id":"P-260041","name":"Yellow Pine Widening","co":"Ashgrove Paving","st":"New York","sec":"Highway","pm":"A. Rivera","fin":"2027-12-31","cpi":0.9491,"spi":1.00422,"mg":10.31,"aw":13.95,"val":10530000.0,"over":238882,"ser":[["2026-01",0.9663,0.9751],["2026-02",0.9637,0.9585],["2026-03",0.9815,0.9878],["2026-04",0.9784,0.9644],["2026-05",0.9777,0.9687],["2026-06",0.9588,0.971],["2026-07",0.9564,0.9947],["2026-08",0.9501,0.9989],["2026-09",0.9532,0.9968],["2026-10",0.9535,0.9992],["2026-11",0.9491,1.0042]],"pc":1,"pr":110500.0,"ncr":1},{"id":"P-250244","name":"Glacier View Resurfacing","co":"Arctic Fjord Works","st":"Alaska","sec":"Highway","pm":"K. Banerjee","fin":"2027-06-30","cpi":0.95168,"spi":1.01914,"mg":6.69,"aw":10.98,"val":39839000.0,"over":1446186,"ser":[["2025-12",0.925,0.9777],["2026-01",0.9307,0.9928],["2026-02",0.9375,0.9943],["2026-03",0.943,1.027],["2026-04",0.9459,1.0408],["2026-05",0.9441,1.0462],["2026-06",0.9525,1.0413],["2026-07",0.9584,1.0171],["2026-08",0.956,1.0223],["2026-09",0.9545,1.0197],["2026-10",0.9523,1.017],["2026-11",0.9517,1.0191]],"pc":0,"pr":0,"ncr":0},{"id":"P-260093","name":"Eagle Pass Subdivision Roads","co":"Kestrel Ridge Builders","st":"Georgia","sec":"Site Development","pm":"K. Banerjee","fin":"2026-11-30","cpi":0.95307,"spi":0.96795,"mg":10.53,"aw":14.71,"val":10740000.0,"over":436595,"ser":[["2026-03",0.957,0.9105],["2026-04",0.9566,0.8821],["2026-05",0.947,0.8559],["2026-06",0.9502,0.8776],["2026-07",0.9488,0.8838],["2026-08",0.9507,0.9119],["2026-09",0.9552,0.9339],["2026-10",0.9528,0.9497],["2026-11",0.9531,0.9679]],"pc":0,"pr":0,"ncr":0},{"id":"P-260247","name":"Red Mesa Logistics Park Site Work","co":"Arctic Fjord Works","st":"Alaska","sec":"Site Development","pm":"D. Novak","fin":"2027-03-31","cpi":0.95751,"spi":0.94228,"mg":7.15,"aw":10.97,"val":28780000.0,"over":973921,"ser":[["2026-05",0.9712,0.9409],["2026-06",0.965,0.9476],["2026-07",0.9641,0.9456],["2026-08",0.9597,0.9224],["2026-09",0.9539,0.9356],["2026-10",0.9545,0.9365],["2026-11",0.9575,0.9423]],"pc":0,"pr":0,"ncr":1},{"id":"P-260046","name":"Birch Creek Widening","co":"Ashgrove Paving","st":"Pennsylvania","sec":"Highway","pm":"C. Okafor","fin":"2027-11-30","cpi":0.96106,"spi":1.11083,"mg":9.95,"aw":12.26,"val":66000000.0,"over":723424,"ser":[["2026-07",0.9734,1.1308],["2026-08",0.9669,1.1346],["2026-09",0.9657,1.1144],["2026-10",0.9629,1.1146],["2026-11",0.9611,1.1108]],"pc":0,"pr":0,"ncr":1},{"id":"P-250243","name":"Alder Commercial Site Package","co":"Arctic Fjord Works","st":"Alaska","sec":"Site Development","pm":"I. Delgado","fin":"2027-02-28","cpi":0.96274,"spi":1.00982,"mg":5.62,"aw":9.15,"val":6251500.0,"over":215304,"ser":[["2025-12",0.953,0.9932],["2026-01",0.9533,0.9944],["2026-02",0.9528,0.9914],["2026-03",0.9552,0.997],["2026-04",0.9591,1.0035],["2026-05",0.9626,0.9997],["2026-06",0.958,1.0053],["2026-07",0.9596,1.0156],["2026-08",0.961,1.0122],["2026-09",0.9609,1.0073],["2026-10",0.9629,1.0121],["2026-11",0.9627,1.0098]],"pc":0,"pr":0,"ncr":2},{"id":"P-260141","name":"Copper Canyon Transit Corridor Civil Works","co":"Pinecrest Civil","st":"Missouri","sec":"Rail & Transit","pm":"A. Rivera","fin":"2027-07-31","cpi":0.96447,"spi":0.69861,"mg":9.02,"aw":10.53,"val":5419500.0,"over":18756,"ser":[["2026-10",0.9522,0.7042],["2026-11",0.9645,0.6986]],"pc":0,"pr":0,"ncr":0},{"id":"P-260100","name":"Copper Canyon Street Rehabilitation","co":"Kestrel Ridge Builders","st":"Georgia","sec":"Municipal","pm":"G. Marsh","fin":"2028-04-30","cpi":0.96542,"spi":0.96939,"mg":8.55,"aw":9.74,"val":14880000.0,"over":10409,"ser":[["2026-11",0.9654,0.9694]],"pc":0,"pr":0,"ncr":0},{"id":"P-250212","name":"Alder Reconstruction","co":"Summit Ridge Works","st":"Wyoming","sec":"Highway","pm":"P. Ivanov","fin":"2026-11-30","cpi":0.97131,"spi":0.99982,"mg":9.48,"aw":12.07,"val":5450500.0,"over":141560,"ser":[["2025-12",0.9589,1.0768],["2026-01",0.9587,1.0738],["2026-02",0.9604,1.0711],["2026-03",0.9588,1.0695],["2026-04",0.9577,1.0722],["2026-05",0.9618,1.0629],["2026-06",0.9625,1.0574],["2026-07",0.968,1.0564],["2026-08",0.9688,1.0511],["2026-09",0.9708,1.041],["2026-10",0.9713,1.0192],["2026-11",0.9713,0.9998]],"pc":0,"pr":0,"ncr":0},{"id":"P-260248","name":"Valley View Bridge Approach Paving","co":"Arctic Fjord Works","st":"Alaska","sec":"Highway","pm":"O. Pruitt","fin":"2027-07-31","cpi":0.97194,"spi":0.99568,"mg":7.79,"aw":9.93,"val":19900000.0,"over":281317,"ser":[["2026-06",0.9423,0.9804],["2026-07",0.9534,0.9749],["2026-08",0.9556,0.9754],["2026-09",0.9603,0.9939],["2026-10",0.9717,0.9883],["2026-11",0.9719,0.9957]],"pc":0,"pr":0,"ncr":0},{"id":"P-260261","name":"Juniper Reconstruction","co":"OwenCore Solutions","st":"Indiana","sec":"Highway","pm":"P. Ivanov","fin":"2027-07-31","cpi":0.97263,"spi":1.11479,"mg":11.78,"aw":13.98,"val":13844000.0,"over":236323,"ser":[["2026-02",0.9734,1.1085],["2026-03",0.9741,1.1214],["2026-04",0.9693,1.0738],["2026-05",0.9669,1.1134],["2026-06",0.963,1.1278],["2026-07",0.9732,1.1107],["2026-08",0.9724,1.1132],["2026-09",0.9697,1.1163],["2026-10",0.9714,1.1157],["2026-11",0.9726,1.1148]],"pc":0,"pr":0,"ncr":0},{"id":"P-260045","name":"Willow Bend Bridge Approach Paving","co":"Ashgrove Paving","st":"Pennsylvania","sec":"Highway","pm":"D. Novak","fin":"2027-11-30","cpi":0.9737,"spi":0.94646,"mg":11.61,"aw":13.49,"val":31008000.0,"over":257296,"ser":[["2026-05",0.9981,0.9316],["2026-06",0.9758,0.9266],["2026-07",0.9747,0.9085],["2026-08",0.9644,0.9284],["2026-09",0.9737,0.928],["2026-10",0.9752,0.9431],["2026-11",0.9737,0.9465]],"pc":0,"pr":0,"ncr":1},{"id":"P-260136","name":"Harbor Point Logistics Park Site Work","co":"Pinecrest Civil","st":"Arkansas","sec":"Site Development","pm":"A. Rivera","fin":"2027-01-31","cpi":0.97459,"spi":1.04015,"mg":11.53,"aw":13.83,"val":3392500.0,"over":72583,"ser":[["2026-02",0.9561,1.0547],["2026-03",0.9592,1.0426],["2026-04",0.9687,1.0459],["2026-05",0.9806,1.0515],["2026-06",0.9809,1.0319],["2026-07",0.9798,1.0505],["2026-08",0.9795,1.0587],["2026-09",0.9772,1.0572],["2026-10",0.9752,1.0471],["2026-11",0.9746,1.0402]],"pc":0,"pr":0,"ncr":1},{"id":"P-250260","name":"Fox Hollow Widening","co":"OwenCore Solutions","st":"Indiana","sec":"Highway","pm":"O. Pruitt","fin":"2027-06-30","cpi":0.97684,"spi":0.89191,"mg":9.59,"aw":11.53,"val":26596000.0,"over":383900,"ser":[["2025-12",0.9513,0.8851],["2026-01",0.953,0.8857],["2026-02",0.9562,0.8785],["2026-03",0.9612,0.8757],["2026-04",0.9655,0.8774],["2026-05",0.9691,0.8846],["2026-06",0.9726,0.8776],["2026-07",0.972,0.8718],["2026-08",0.9785,0.8821],["2026-09",0.9784,0.8927],["2026-10",0.9776,0.8909],["2026-11",0.9768,0.8919]],"pc":1,"pr":756500.0,"ncr":0},{"id":"P-260262","name":"Yellow Pine Bridge Approach Paving","co":"OwenCore Solutions","st":"Texas","sec":"Highway","pm":"B. Chen","fin":"2027-11-30","cpi":0.97742,"spi":0.91946,"mg":14.67,"aw":16.09,"val":25310000.0,"over":201787,"ser":[["2026-03",0.9471,0.9018],["2026-04",0.9563,0.9351],["2026-05",0.9727,0.9386],["2026-06",0.9698,0.9028],["2026-07",0.9756,0.9173],["2026-08",0.9796,0.9141],["2026-09",0.9752,0.9162],["2026-10",0.9756,0.9227],["2026-11",0.9774,0.9195]],"pc":0,"pr":0,"ncr":1},{"id":"P-260250","name":"Kestrel Flats Widening","co":"Arctic Fjord Works","st":"Alaska","sec":"Highway","pm":"H. Tanaka","fin":"2028-07-31","cpi":0.97764,"spi":0.95135,"mg":12.39,"aw":13.18,"val":6230000.0,"over":5784,"ser":[["2026-10",0.9773,0.9341],["2026-11",0.9776,0.9514]],"pc":0,"pr":0,"ncr":0},{"id":"P-260217","name":"Foundry Park Interchange Improvements","co":"Summit Ridge Works","st":"Wyoming","sec":"Highway","pm":"M. Sokol","fin":"2027-12-31","cpi":0.97879,"spi":0.97869,"mg":7.25,"aw":8.69,"val":31270000.0,"over":249225,"ser":[["2026-04",0.9763,1.03],["2026-05",0.9856,1.0132],["2026-06",0.9802,0.978],["2026-07",0.9789,0.9986],["2026-08",0.9801,0.9875],["2026-09",0.9778,0.9855],["2026-10",0.9807,0.9802],["2026-11",0.9788,0.9787]],"pc":0,"pr":0,"ncr":0},{"id":"P-260049","name":"Eagle Pass Intersection Upgrade","co":"Ashgrove Paving","st":"New Jersey","sec":"Municipal","pm":"A. Rivera","fin":"2027-06-30","cpi":0.98135,"spi":1.04579,"mg":11.25,"aw":12.37,"val":10380000.0,"over":56765,"ser":[["2026-09",0.9937,1.0364],["2026-10",0.9969,1.0507],["2026-11",0.9814,1.0458]],"pc":1,"pr":227500.0,"ncr":0},{"id":"P-260092","name":"Orchard Hill Subdivision Roads","co":"Kestrel Ridge Builders","st":"Georgia","sec":"Site Development","pm":"O. Pruitt","fin":"2028-01-31","cpi":0.98259,"spi":0.91541,"mg":10.79,"aw":11.96,"val":23011000.0,"over":136725,"ser":[["2026-02",0.9657,0.9209],["2026-03",0.9889,0.9346],["2026-04",0.9834,0.9219],["2026-05",0.9743,0.899],["2026-06",0.9783,0.9092],["2026-07",0.981,0.8967],["2026-08",0.9799,0.8982],["2026-09",0.9772,0.902],["2026-10",0.9797,0.9087],["2026-11",0.9826,0.9154]],"pc":0,"pr":0,"ncr":0},{"id":"P-260215","name":"Lakeshore Street Rehabilitation","co":"Summit Ridge Works","st":"Wyoming","sec":"Municipal","pm":"B. Chen","fin":"2027-02-28","cpi":0.98785,"spi":1.00829,"mg":14.83,"aw":15.86,"val":10180000.0,"over":100299,"ser":[["2026-01",0.9578,0.9587],["2026-02",0.9608,1.0087],["2026-03",0.9555,1.0237],["2026-04",0.9746,0.9829],["2026-05",0.9711,1.0116],["2026-06",0.9826,1.0002],["2026-07",0.9888,0.9938],["2026-08",0.9801,1.0025],["2026-09",0.9841,1.0004],["2026-10",0.9871,1.0058],["2026-11",0.9879,1.0083]],"pc":0,"pr":0,"ncr":0},{"id":"P-260142","name":"Timber Run Interchange Improvements","co":"Pinecrest Civil","st":"Illinois","sec":"Highway","pm":"F. Lindqvist","fin":"2027-07-31","cpi":0.98895,"spi":1.00606,"mg":15.11,"aw":15.49,"val":13370000.0,"over":6614,"ser":[["2026-11",0.989,1.0061]],"pc":0,"pr":0,"ncr":0},{"id":"P-250179","name":"Dover Mill Resurfacing","co":"Basalt Coast Contractors","st":"California","sec":"Highway","pm":"M. Sokol","fin":"2026-12-31","cpi":0.99181,"spi":0.95833,"mg":12.21,"aw":13.09,"val":12698500.0,"over":83399,"ser":[["2025-12",1.0144,0.875],["2026-01",0.9867,0.9161],["2026-02",0.9994,0.9215],["2026-03",0.9849,0.9081],["2026-04",0.9889,0.9074],["2026-05",0.9878,0.9272],["2026-06",0.9831,0.9234],["2026-07",0.9839,0.9367],["2026-08",0.9876,0.9467],["2026-09",0.9896,0.9459],["2026-10",0.9904,0.9525],["2026-11",0.9918,0.9583]],"pc":0,"pr":0,"ncr":1},{"id":"P-260099","name":"Granite Bay Industrial Pad and Paving","co":"Kestrel Ridge Builders","st":"North Carolina","sec":"Site Development","pm":"M. Sokol","fin":"2028-07-31","cpi":0.99185,"spi":1.1151,"mg":10.64,"aw":10.94,"val":3640000.0,"over":1395,"ser":[["2026-10",0.9893,1.0615],["2026-11",0.9918,1.1151]],"pc":0,"pr":0,"ncr":0},{"id":"P-250131","name":"Quarry Road Chip Seal Program","co":"Pinecrest Civil","st":"Missouri","sec":"Municipal","pm":"L. Romero","fin":"2026-11-30","cpi":0.99678,"spi":0.97045,"mg":8.74,"aw":9.08,"val":14539000.0,"over":40507,"ser":[["2025-12",1.0226,0.872],["2026-01",1.0204,0.8754],["2026-02",1.0184,0.8807],["2026-03",1.0155,0.8933],["2026-04",1.0162,0.9029],["2026-05",1.0063,0.9104],["2026-06",1.0031,0.9259],["2026-07",1.0016,0.9307],["2026-08",0.9983,0.9357],["2026-09",0.9951,0.9466],["2026-10",0.9962,0.9613],["2026-11",0.9968,0.9704]],"pc":0,"pr":0,"ncr":1},{"id":"P-260216","name":"Pine Bluff Intersection Upgrade","co":"Summit Ridge Works","st":"Wyoming","sec":"Municipal","pm":"O. Pruitt","fin":"2026-11-30","cpi":1.00067,"spi":0.98417,"mg":16.57,"aw":16.47,"val":21703000.0,"over":-11711,"ser":[["2026-02",0.99,0.9059],["2026-03",1.0039,0.8694],["2026-04",0.9788,0.8765],["2026-05",0.9801,0.8687],["2026-06",0.9878,0.8999],["2026-07",0.9916,0.9218],["2026-08",0.9999,0.9426],["2026-09",1.0002,0.9629],["2026-10",1.0013,0.9745],["2026-11",1.0007,0.9842]],"pc":0,"pr":0,"ncr":0},{"id":"P-260249","name":"Elk Meadow Widening","co":"Arctic Fjord Works","st":"Alaska","sec":"Highway","pm":"H. Tanaka","fin":"2028-08-31","cpi":1.00466,"spi":0.92653,"mg":16.32,"aw":16.13,"val":68710000.0,"over":-31285,"ser":[["2026-08",1.0107,0.9761],["2026-09",1.0064,0.9497],["2026-10",1.0031,0.9302],["2026-11",1.0047,0.9265]],"pc":0,"pr":0,"ncr":1},{"id":"P-260094","name":"Quarry Road Widening","co":"Kestrel Ridge Builders","st":"Georgia","sec":"Highway","pm":"K. Banerjee","fin":"2027-12-31","cpi":1.00493,"spi":1.00483,"mg":15.12,"aw":14.84,"val":20215000.0,"over":-31470,"ser":[["2026-04",0.9848,1.0502],["2026-05",1.0092,1.0524],["2026-06",1.0068,1.0538],["2026-07",1.0158,1.0503],["2026-08",1.0038,1.048],["2026-09",1.0032,1.0242],["2026-10",1.0031,1.0108],["2026-11",1.0049,1.0048]],"pc":0,"pr":0,"ncr":0},{"id":"P-260139","name":"Foundry Park Mill and Overlay","co":"Pinecrest Civil","st":"Arkansas","sec":"Highway","pm":"J. Whitfield","fin":"2027-10-31","cpi":1.00622,"spi":1.00161,"mg":13.84,"aw":13.63,"val":9521000.0,"over":-18381,"ser":[["2026-06",0.9986,1.0295],["2026-07",0.9985,1.0336],["2026-08",1.0131,0.9964],["2026-09",1.007,1.0095],["2026-10",1.0102,1.0077],["2026-11",1.0062,1.0016]],"pc":0,"pr":0,"ncr":0},{"id":"P-260044","name":"Kestrel Flats Resurfacing","co":"Ashgrove Paving","st":"New Jersey","sec":"Highway","pm":"C. Okafor","fin":"2027-06-30","cpi":1.00643,"spi":1.09247,"mg":10.44,"aw":9.9,"val":30759500.0,"over":-128692,"ser":[["2026-04",1.0143,1.0924],["2026-05",0.9893,1.0646],["2026-06",0.9812,1.0656],["2026-07",0.995,1.0864],["2026-08",1.0004,1.0835],["2026-09",1.0063,1.0744],["2026-10",1.0051,1.0897],["2026-11",1.0064,1.0925]],"pc":0,"pr":0,"ncr":0},{"id":"P-260218","name":"Elk Meadow Apron Expansion","co":"Summit Ridge Works","st":"Wyoming","sec":"Airport","pm":"K. Banerjee","fin":"2027-07-31","cpi":1.0066,"spi":1.29505,"mg":15.8,"aw":15.31,"val":37045000.0,"over":-137933,"ser":[["2026-06",0.9828,1.2634],["2026-07",0.9919,1.3403],["2026-08",0.9993,1.3115],["2026-09",1.0105,1.289],["2026-10",1.0058,1.2947],["2026-11",1.0066,1.295]],"pc":0,"pr":0,"ncr":2},{"id":"P-250214","name":"Juniper Chip Seal Program","co":"Summit Ridge Works","st":"Idaho","sec":"Municipal","pm":"N. Abara","fin":"2027-03-31","cpi":1.00953,"spi":1.01199,"mg":14.97,"aw":14.17,"val":9460000.0,"over":-71705,"ser":[["2025-12",0.9965,1.0237],["2026-01",0.9965,1.0278],["2026-02",0.9998,1.0275],["2026-03",1.0003,1.0325],["2026-04",1.0149,1.0334],["2026-05",1.0146,1.0422],["2026-06",1.0053,1.0241],["2026-07",1.0049,1.0275],["2026-08",1.0082,1.0176],["2026-09",1.009,1.0115],["2026-10",1.0085,1.0104],["2026-11",1.0095,1.012]],"pc":1,"pr":231000.0,"ncr":0},{"id":"P-250090","name":"Elk Meadow Reconstruction","co":"Kestrel Ridge Builders","st":"North Carolina","sec":"Highway","pm":"M. Sokol","fin":"2027-04-30","cpi":1.01378,"spi":0.94553,"mg":12.06,"aw":10.92,"val":9390000.0,"over":-87845,"ser":[["2025-12",1.0115,0.9483],["2026-01",1.0131,0.9175],["2026-02",0.9995,0.9225],["2026-03",0.9882,0.9299],["2026-04",0.9968,0.9455],["2026-05",0.9991,0.9449],["2026-06",1.0063,0.9474],["2026-07",1.0072,0.9492],["2026-08",1.0102,0.9554],["2026-09",1.0122,0.9494],["2026-10",1.0126,0.9454],["2026-11",1.0138,0.9455]],"pc":0,"pr":0,"ncr":0},{"id":"P-250040","name":"Glacier View Subdivision Roads","co":"Ashgrove Paving","st":"New Jersey","sec":"Site Development","pm":"H. Tanaka","fin":"2027-06-30","cpi":1.01389,"spi":0.89488,"mg":11.52,"aw":10.41,"val":6180000.0,"over":-51842,"ser":[["2025-12",0.9795,0.9079],["2026-01",0.9912,0.8992],["2026-02",0.9956,0.8941],["2026-03",1.0077,0.8829],["2026-04",1.0144,0.8733],["2026-05",1.0086,0.8809],["2026-06",1.015,0.8889],["2026-07",1.0175,0.8912],["2026-08",1.0151,0.8864],["2026-09",1.0161,0.8926],["2026-10",1.0149,0.8924],["2026-11",1.0139,0.8949]],"pc":0,"pr":0,"ncr":0},{"id":"P-260187","name":"Copper Canyon Chip Seal Program","co":"Basalt Coast Contractors","st":"California","sec":"Municipal","pm":"H. Tanaka","fin":"2027-12-31","cpi":1.01411,"spi":0.94399,"mg":14.73,"aw":14.27,"val":22530000.0,"over":-7697,"ser":[["2026-11",1.0141,0.944]],"pc":0,"pr":0,"ncr":1},{"id":"P-250087","name":"Dover Mill Bridge Approach Paving","co":"Kestrel Ridge Builders","st":"South Carolina","sec":"Highway","pm":"P. Ivanov","fin":"2027-05-31","cpi":1.01584,"spi":0.96447,"mg":13.88,"aw":12.59,"val":14323000.0,"over":-155529,"ser":[["2025-12",1.0213,0.9217],["2026-01",1.0223,0.9183],["2026-02",1.0235,0.9124],["2026-03",1.0197,0.9129],["2026-04",1.0224,0.9232],["2026-05",1.0253,0.9344],["2026-06",1.0238,0.9437],["2026-07",1.0238,0.9528],["2026-08",1.0233,0.9585],["2026-09",1.0169,0.96],["2026-10",1.0166,0.961],["2026-11",1.0158,0.9645]],"pc":0,"pr":0,"ncr":0},{"id":"P-260140","name":"Fox Hollow Interchange Improvements","co":"Pinecrest Civil","st":"Missouri","sec":"Highway","pm":"K. Banerjee","fin":"2027-10-31","cpi":1.01688,"spi":1.24734,"mg":12.98,"aw":12.05,"val":12974500.0,"over":-54839,"ser":[["2026-08",1.0031,1.1901],["2026-09",1.0194,1.2153],["2026-10",1.0142,1.2526],["2026-11",1.0169,1.2473]],"pc":0,"pr":0,"ncr":1},{"id":"P-260220","name":"Silver Lake Downtown Streetscape","co":"Summit Ridge Works","st":"Idaho","sec":"Municipal","pm":"I. Delgado","fin":"2028-10-31","cpi":1.01703,"spi":1.07052,"mg":10.58,"aw":9.92,"val":13860000.0,"over":-16087,"ser":[["2026-09",1.0504,1.009],["2026-10",1.0278,1.0636],["2026-11",1.017,1.0705]],"pc":0,"pr":0,"ncr":0},{"id":"P-260186","name":"Maple Junction Chip Seal Program","co":"Basalt Coast Contractors","st":"California","sec":"Municipal","pm":"L. Romero","fin":"2027-07-31","cpi":1.02025,"spi":0.97436,"mg":9.77,"aw":8.87,"val":32060000.0,"over":-77256,"ser":[["2026-10",1.0185,1.0069],["2026-11",1.0203,0.9744]],"pc":0,"pr":0,"ncr":0},{"id":"P-250134","name":"Kestrel Flats Transit Corridor Civil Works","co":"Pinecrest Civil","st":"Arkansas","sec":"Rail & Transit","pm":"E. Haddad","fin":"2026-11-30","cpi":1.02308,"spi":0.9428,"mg":11.42,"aw":9.39,"val":15810000.0,"over":-301900,"ser":[["2025-12",1.071,0.8234],["2026-01",1.0188,0.8354],["2026-02",1.0235,0.8231],["2026-03",1.0285,0.8199],["2026-04",1.0307,0.8188],["2026-05",1.0275,0.8502],["2026-06",1.0304,0.8578],["2026-07",1.0295,0.8631],["2026-08",1.026,0.8791],["2026-09",1.0252,0.8945],["2026-10",1.0227,0.925],["2026-11",1.0231,0.9428]],"pc":0,"pr":0,"ncr":0},{"id":"P-260095","name":"Birch Creek Utility and Paving","co":"Kestrel Ridge Builders","st":"North Carolina","sec":"Municipal","pm":"G. Marsh","fin":"2027-09-30","cpi":1.02374,"spi":1.1299,"mg":13.62,"aw":12.01,"val":19786000.0,"over":-191287,"ser":[["2026-05",1.0227,1.1012],["2026-06",1.026,1.1001],["2026-07",1.031,1.1013],["2026-08",1.0269,1.1237],["2026-09",1.0269,1.1234],["2026-10",1.0259,1.1252],["2026-11",1.0237,1.1299]],"pc":0,"pr":0,"ncr":0},{"id":"P-260048","name":"Quarry Road Resurfacing","co":"Ashgrove Paving","st":"New Jersey","sec":"Highway","pm":"G. Marsh","fin":"2027-11-30","cpi":1.02481,"spi":1.07414,"mg":17.11,"aw":16.13,"val":14492000.0,"over":-46150,"ser":[["2026-09",1.0416,1.0449],["2026-10",1.0252,1.047],["2026-11",1.0248,1.0741]],"pc":0,"pr":0,"ncr":0},{"id":"P-260137","name":"North Fork Widening","co":"Pinecrest Civil","st":"Missouri","sec":"Highway","pm":"E. Haddad","fin":"2027-01-31","cpi":1.02949,"spi":1.00197,"mg":17.1,"aw":14.65,"val":12474000.0,"over":-287952,"ser":[["2026-04",1.0415,1.0435],["2026-05",1.0437,1.0505],["2026-06",1.0287,1.0247],["2026-07",1.0361,1.0026],["2026-08",1.022,1.0156],["2026-09",1.0264,1.004],["2026-10",1.0261,1.0012],["2026-11",1.0295,1.002]],"pc":1,"pr":33000.0,"ncr":0},{"id":"P-260181","name":"Foundry Park Reconstruction","co":"Basalt Coast Contractors","st":"California","sec":"Highway","pm":"L. Romero","fin":"2026-12-31","cpi":1.02973,"spi":0.97405,"mg":15.21,"aw":12.72,"val":29684000.0,"over":-696657,"ser":[["2026-03",1.0483,0.9997],["2026-04",1.0241,0.977],["2026-05",1.0377,0.9624],["2026-06",1.0369,0.9546],["2026-07",1.0266,0.9481],["2026-08",1.0339,0.9617],["2026-09",1.0296,0.9701],["2026-10",1.0289,0.9679],["2026-11",1.0297,0.9741]],"pc":0,"pr":0,"ncr":0},{"id":"P-260135","name":"Hickory Flat Resurfacing","co":"Pinecrest Civil","st":"Arkansas","sec":"Highway","pm":"F. Lindqvist","fin":"2027-04-30","cpi":1.031,"spi":0.99491,"mg":15.4,"aw":12.84,"val":38605000.0,"over":-847350,"ser":[["2026-01",1.027,0.978],["2026-02",1.0292,1.0257],["2026-03",1.0363,1.0364],["2026-04",1.0199,1.0502],["2026-05",1.0318,1.05],["2026-06",1.034,1.024],["2026-07",1.0301,1.0058],["2026-08",1.0306,1.0007],["2026-09",1.0264,0.9997],["2026-10",1.0302,0.9947],["2026-11",1.031,0.9949]],"pc":0,"pr":0,"ncr":0},{"id":"P-260182","name":"Elk Meadow Resurfacing","co":"Basalt Coast Contractors","st":"California","sec":"Highway","pm":"B. Chen","fin":"2026-12-31","cpi":1.03637,"spi":0.94244,"mg":18.29,"aw":15.38,"val":8171500.0,"over":-214782,"ser":[["2026-05",1.0178,0.9261],["2026-06",1.0228,0.8909],["2026-07",1.0212,0.8773],["2026-08",1.0288,0.8859],["2026-09",1.029,0.9104],["2026-10",1.0369,0.9299],["2026-11",1.0364,0.9424]],"pc":0,"pr":0,"ncr":1},{"id":"P-260183","name":"Eagle Pass Bridge Approach Paving","co":"Basalt Coast Contractors","st":"California","sec":"Highway","pm":"K. Banerjee","fin":"2026-12-31","cpi":1.03717,"spi":0.92615,"mg":16.63,"aw":13.62,"val":14620000.0,"over":-394561,"ser":[["2026-05",1.0407,0.8738],["2026-06",1.0388,0.8919],["2026-07",1.0351,0.879],["2026-08",1.0312,0.8682],["2026-09",1.0359,0.8807],["2026-10",1.0359,0.9078],["2026-11",1.0372,0.9262]],"pc":0,"pr":0,"ncr":2},{"id":"P-260221","name":"Valley View Taxiway Reconstruction","co":"Summit Ridge Works","st":"Idaho","sec":"Airport","pm":"C. Okafor","fin":"2027-09-30","cpi":1.0391,"spi":1.41723,"mg":12.4,"aw":10.66,"val":86210000.0,"over":-431715,"ser":[["2026-10",1.0324,1.3703],["2026-11",1.0391,1.4172]],"pc":0,"pr":0,"ncr":1},{"id":"P-250176","name":"Copper Canyon Grade Crossing Program","co":"Basalt Coast Contractors","st":"California","sec":"Rail & Transit","pm":"J. Whitfield","fin":"2027-02-28","cpi":1.03958,"spi":0.96583,"mg":12.12,"aw":8.72,"val":19293500.0,"over":-590680,"ser":[["2025-12",1.0531,0.9052],["2026-01",1.0567,0.9241],["2026-02",1.0544,0.9308],["2026-03",1.0547,0.9314],["2026-04",1.0503,0.9361],["2026-05",1.0475,0.9403],["2026-06",1.0482,0.9475],["2026-07",1.0467,0.9554],["2026-08",1.0456,0.9527],["2026-09",1.0442,0.9549],["2026-10",1.0414,0.9607],["2026-11",1.0396,0.9658]],"pc":0,"pr":0,"ncr":0},{"id":"P-260042","name":"Harbor Point Interchange Improvements","co":"Ashgrove Paving","st":"Pennsylvania","sec":"Highway","pm":"N. Abara","fin":"2027-01-31","cpi":1.04185,"spi":1.00945,"mg":15.88,"aw":12.38,"val":13850000.0,"over":-472920,"ser":[["2026-01",1.0404,1.0963],["2026-02",1.0531,1.0664],["2026-03",1.0258,1.1005],["2026-04",1.0376,1.0664],["2026-05",1.0316,1.0522],["2026-06",1.0377,1.0538],["2026-07",1.0454,1.0425],["2026-08",1.0431,1.0444],["2026-09",1.0417,1.0328],["2026-10",1.0415,1.0193],["2026-11",1.0418,1.0095]],"pc":2,"pr":186000.0,"ncr":0},{"id":"P-260246","name":"Alder Widening","co":"Arctic Fjord Works","st":"Alaska","sec":"Highway","pm":"G. Marsh","fin":"2027-07-31","cpi":1.04337,"spi":1.00469,"mg":12.59,"aw":9.18,"val":36180000.0,"over":-925412,"ser":[["2026-03",1.0575,0.9363],["2026-04",1.036,0.9514],["2026-05",1.064,0.9982],["2026-06",1.0448,1.0165],["2026-07",1.0409,1.0195],["2026-08",1.0384,1.0246],["2026-09",1.0381,1.0136],["2026-10",1.0412,1.0032],["2026-11",1.0434,1.0047]],"pc":0,"pr":0,"ncr":3},{"id":"P-250178","name":"Willow Bend Street Rehabilitation","co":"Basalt Coast Contractors","st":"California","sec":"Municipal","pm":"F. Lindqvist","fin":"2027-04-30","cpi":1.04693,"spi":0.95865,"mg":16.73,"aw":13.11,"val":15467500.0,"over":-462445,"ser":[["2025-12",1.029,0.9432],["2026-01",1.0465,0.9444],["2026-02",1.0421,0.9254],["2026-03",1.0444,0.9197],["2026-04",1.0548,0.9259],["2026-05",1.044,0.9203],["2026-06",1.0444,0.9299],["2026-07",1.0448,0.9385],["2026-08",1.0441,0.9482],["2026-09",1.045,0.9558],["2026-10",1.0452,0.9562],["2026-11",1.0469,0.9586]],"pc":0,"pr":0,"ncr":0},{"id":"P-260185","name":"Yellow Pine Downtown Streetscape","co":"Basalt Coast Contractors","st":"California","sec":"Municipal","pm":"D. Novak","fin":"2028-04-30","cpi":1.04986,"spi":0.76566,"mg":11.38,"aw":9.33,"val":36331500.0,"over":-164719,"ser":[["2026-08",1.0337,0.7763],["2026-09",1.0453,0.768],["2026-10",1.0502,0.7582],["2026-11",1.0499,0.7657]],"pc":0,"pr":0,"ncr":0},{"id":"P-260263","name":"Elk Meadow Street Rehabilitation","co":"OwenCore Solutions","st":"Texas","sec":"Municipal","pm":"N. Abara","fin":"2027-08-31","cpi":1.0524,"spi":0.86267,"mg":11.08,"aw":8.98,"val":15605000.0,"over":-73093,"ser":[["2026-10",1.0368,0.8352],["2026-11",1.0524,0.8627]],"pc":0,"pr":0,"ncr":1},{"id":"P-260219","name":"Granite Bay Reconstruction","co":"Summit Ridge Works","st":"Wyoming","sec":"Highway","pm":"J. Whitfield","fin":"2027-06-30","cpi":1.05338,"spi":1.02863,"mg":14.0,"aw":10.05,"val":9460000.0,"over":-260796,"ser":[["2026-06",1.0912,1.0305],["2026-07",1.0762,1.0332],["2026-08",1.0636,1.0137],["2026-09",1.0575,1.0274],["2026-10",1.0561,1.0275],["2026-11",1.0534,1.0286]],"pc":0,"pr":0,"ncr":0},{"id":"P-250129","name":"Willow Bend Industrial Pad and Paving","co":"Pinecrest Civil","st":"Illinois","sec":"Site Development","pm":"K. Banerjee","fin":"2026-11-30","cpi":1.05956,"spi":1.01718,"mg":14.68,"aw":9.7,"val":3813500.0,"over":-193793,"ser":[["2025-12",1.0652,1.0729],["2026-01",1.0637,1.0679],["2026-02",1.065,1.0644],["2026-03",1.0622,1.0651],["2026-04",1.0607,1.0616],["2026-05",1.0628,1.0585],["2026-06",1.0622,1.0441],["2026-07",1.0608,1.0349],["2026-08",1.0609,1.0256],["2026-09",1.0598,1.0154],["2026-10",1.0596,1.035],["2026-11",1.0596,1.0172]],"pc":0,"pr":0,"ncr":0},{"id":"P-260050","name":"Hickory Flat Widening","co":"Ashgrove Paving","st":"New Jersey","sec":"Highway","pm":"A. Rivera","fin":"2027-09-30","cpi":1.06575,"spi":0.8189,"mg":18.09,"aw":16.03,"val":17200000.0,"over":-25513,"ser":[["2026-11",1.0658,0.8189]],"pc":0,"pr":0,"ncr":0},{"id":"P-260096","name":"Maple Junction Taxiway Reconstruction","co":"Kestrel Ridge Builders","st":"Georgia","sec":"Airport","pm":"M. Sokol","fin":"2028-06-30","cpi":1.06891,"spi":0.99833,"mg":18.23,"aw":15.08,"val":124640000.0,"over":-1383398,"ser":[["2026-06",1.0466,0.9349],["2026-07",1.0571,0.9662],["2026-08",1.0497,1.0005],["2026-09",1.0557,0.9918],["2026-10",1.0648,1.0043],["2026-11",1.0689,0.9983]],"pc":0,"pr":0,"ncr":0}];
+var KEY='owencore-triage-v1',DEF={lc:.95,ls:.9},$=function(i){return document.getElementById(i)};
+var ST={none:'Needs an owner',assigned:'Owner assigned',plan:'Recovery plan agreed',esc:'Escalated'},ORDER=['esc','none','assigned','plan'];
+var S={dec:{},log:[],lc:.95,ls:.9},drafts={},sel=null,undo=null,timer;
+function lim(v,d,lo,hi){v=+v;return isFinite(v)&&v>=lo&&v<=hi?v:d}
+try{var t=JSON.parse(localStorage.getItem(KEY));if(t&&typeof t==='object'){var dc={};
+ Object.keys(t.dec||{}).forEach(function(k){var x=t.dec[k];if(x&&ST[x.status]&&job(k))dc[k]={owner:String(x.owner||''),status:x.status,due:String(x.due||''),next:String(x.next||'')}});
+ S={dec:dc,log:(Array.isArray(t.log)?t.log:[]).filter(function(l){return l&&job(l.id)&&isFinite(l.at)&&typeof l.what==='string'}),lc:lim(t.lc,DEF.lc,.8,1.1),ls:lim(t.ls,DEF.ls,.6,1.2)}}}catch(e){}
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+var TODAY=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function same(a,b){return['owner','status','due','next'].every(function(k){return(a[k]||'')===(b[k]||'')})}
+function money(v){var a=Math.abs(v),s=v<0?'\u2212$':'$';return a>=1e6?s+(a/1e6).toFixed(1)+'M':s+Math.round(a/1e3)+'K'}
+function cost(j){return j.cpi<S.lc}function late(j){return j.spi<S.ls}function risk(j){return cost(j)||late(j)}
+function dec(j){return S.dec[j.id]||{status:'none',owner:'',due:'',next:''}}
+function job(id){return JOBS.find(function(j){return j.id===id})}
+function pl(n,a,b){return n+' '+(n===1?a:b)}
+function day(d){return new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+var cos=JOBS.map(function(j){return j.co}).filter(function(c,i,a){return a.indexOf(c)===i}).sort();
+$('co').innerHTML+=cos.map(function(c){return'<option>'+esc(c)+'</option>'}).join('');
+var pms=JOBS.map(function(j){return j.pm}).filter(function(c,i,a){return a.indexOf(c)===i}).sort();
+function list(){
+ var k=$('sort').value;
+ return JOBS.filter(function(j){return($('show').value==='all'||risk(j))&&(!$('co').value||j.co===$('co').value)})
+ .sort(function(a,b){return k==='cpi'||k==='spi'?a[k]-b[k]:b[k]-a[k]})}
+function heads(){
+ var r=JOBS.filter(risk),c=function(s){return r.filter(function(j){return dec(j).status===s}).length},n=c('none'),a=c('assigned'),p=c('plan'),e=c('esc'),both=r.filter(function(j){return cost(j)&&late(j)}).length,done=[];
+ if(a)done.push(pl(a,'owner assigned','owners assigned'));
+ $('lead').textContent=r.length&&!n?'Review plans as they come due. Every decision is listed in Activity.':'Choose a job, name an owner and save. Your decisions appear in Activity.';if(p)done.push(pl(p,'plan agreed','plans agreed'));if(e)done.push(e+' escalated');
+ $('head').textContent=!r.length?'No open job misses these limits':n?pl(n,'job needs an owner','jobs need an owner'):a?pl(a,'job needs a recovery plan','jobs need a recovery plan'):'Every job at risk has a plan or is escalated';
+ $('sub').textContent=r.length+' of '+JOBS.length+' open jobs are at risk: '+r.filter(cost).length+' miss the cost limit and '+r.filter(late).length+' the schedule limit'+(both?' ('+both+' '+(both===1?'misses':'miss')+' both)':'')+'.';
+ $('sofar').textContent=done.length?'So far: '+done.join(', ')+'.':'No decisions saved yet.';$('sofar').classList.toggle('none',!done.length);
+}
+function rows(){
+ var L=list(),h='',mark=innerWidth>960||$('app').classList.contains('open');
+ function one(j){var d=dec(j);return'<button class="row" data-id="'+j.id+'" aria-current="'+(mark&&j.id===sel)+'"><span class="'+(risk(j)?'dia':'dot')+'"></span><span><b>'+esc(j.name)+'</b><small>'+esc(j.co+', '+j.st)+'</small>'+(d.owner?'<small>'+esc(d.owner)+(d.due?', due '+day(d.due):'')+'</small>':'')+'</span><span class="num '+(cost(j)?'miss':'')+'"><span class="sr">, CPI </span>'+j.cpi.toFixed(3)+(cost(j)?'<span class="sr">, misses the limit</span>':'')+'</span><span class="num '+(late(j)?'miss':'')+'"><span class="sr">, SPI </span>'+j.spi.toFixed(3)+(late(j)?'<span class="sr">, misses the limit</span>':'')+'</span></button>'}
+ ORDER.forEach(function(s){var g=L.filter(function(j){return risk(j)&&dec(j).status===s});if(g.length)h+='<div class="grp">'+ST[s]+' ('+g.length+')</div>'+g.map(one).join('')});
+ var o=L.filter(function(j){return!risk(j)});if(o.length)h+='<div class="grp">Within limits ('+o.length+')</div>'+o.map(one).join('');
+ if(!L.some(function(j){return j.id===sel}))sel=L.length?L[0].id:null;
+ $('rows').innerHTML=h||'<p class="empty">'+($('show').value==='risk'&&!JOBS.some(risk)?'No open job misses these limits. Raise a limit, or show all open jobs.':'No jobs match. Choose another company, or show all open jobs.')+'</p>';
+ if(sel&&mark){var cur=$('rows').querySelector('[data-id="'+sel+'"]');if(cur)cur.setAttribute('aria-current','true')}
+}
+function chart(j){
+ var dw=$('detail').clientWidth,cw=dw?dw-(innerWidth<=960?32:56):innerWidth-64;
+ var s=j.ser.filter(function(p){return p[1]&&p[2]}),W=Math.round(Math.min(720,Math.max(300,cw))),H=190,l=44,r=92,t=12,b=26;if(s.length<2)return'<p>Not enough months for a trend yet.</p>';
+ var v=[S.lc,S.ls];s.forEach(function(p){v.push(p[1],p[2])});var lo=Math.min.apply(0,v)-.02,hi=Math.max.apply(0,v)+.02;
+ var x=function(i){return l+i*(W-l-r)/(s.length-1)},y=function(n){return t+(hi-n)*(H-t-b)/(hi-lo)};
+ var mo=function(m){return new Date(m+'-15').toLocaleDateString('en-US',{month:'short',year:'numeric'})};
+ var line=function(k,c){return'<polyline fill="none" stroke="'+c+'" stroke-width="3" points="'+s.map(function(p,i){return x(i).toFixed(1)+','+y(p[k]).toFixed(1)}).join(' ')+'"/>'+s.map(function(p,i){return'<circle cx="'+x(i).toFixed(1)+'" cy="'+y(p[k]).toFixed(1)+'" r="3" fill="'+c+'"/>'}).join('')};
+ var lim=function(n,c){return'<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(n)+'" y2="'+y(n)+'" stroke="'+c+'" stroke-width="1.5" stroke-dasharray="4 5"/><text x="0" y="'+(y(n)+5)+'" fill="'+c+'" font-weight="600">'+n.toFixed(2)+'</text>'};
+ var one=lo<1&&hi>1&&Math.abs(y(1)-y(S.lc))>14&&Math.abs(y(1)-y(S.ls))>14?'<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(1)+'" y2="'+y(1)+'" stroke="#CBD6D1"/><text x="0" y="'+(y(1)+5)+'">1.00</text>':'';
+ var e=s[s.length-1],yc=y(e[1]),ys=y(e[2]);if(Math.abs(yc-ys)<20){var m=(yc+ys)/2,u=yc<=ys?-10:10;yc=m+u;ys=m-u}
+ return'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="CPI and SPI to date by month, ending at '+e[1].toFixed(3)+' and '+e[2].toFixed(3)+'" font-family="Segoe UI,system-ui,sans-serif" font-size="14" fill="#4C5F58">'+one+lim(S.lc,'#1F5F99')+lim(S.ls,'#14231E')+line(1,'#1F5F99')+line(2,'#14231E')+'<text x="'+(W-r+10)+'" y="'+(yc+5)+'" fill="#1F5F99" font-weight="600">CPI '+e[1].toFixed(3)+'</text><text x="'+(W-r+10)+'" y="'+(ys+5)+'" fill="#14231E" font-weight="600">SPI '+e[2].toFixed(3)+'</text><text x="'+l+'" y="'+(H-4)+'">'+mo(s[0][0])+'</text><text x="'+(W-r)+'" y="'+(H-4)+'" text-anchor="end">'+mo(e[0])+'</text></svg>'+
+ '<p class="cap">One point per month. Dashed lines are the limits: cost '+S.lc.toFixed(2)+' (blue) and schedule '+S.ls.toFixed(2)+' (black). A line below its dashed line misses that limit.</p>'}
+function why(j){var a=[];if(cost(j))a.push('Cost performance is below the '+S.lc.toFixed(2)+' limit');if(late(j))a.push((a.length?'schedule':'Schedule')+' performance is below the '+S.ls.toFixed(2)+' limit');
+ return a.length?a.join(', and ')+'.':'This job is within both limits.'}
+function act(l){return'<li>'+esc(l.what)+'<br><small>'+new Date(l.at).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+(l.lim?'. Limits in force: CPI '+l.lim[0].toFixed(2)+', SPI '+l.lim[1].toFixed(2):'')+'</small></li>'}
+function nlab(s){return s==='esc'?'Why escalate, and the next step':'Next step'}
+function blab(s){return s==='esc'?'Save and escalate':'Save decision'}
+function detail(){
+ var j=job(sel);if(!j){$('detail').innerHTML='<h2 tabindex="-1">No job selected</h2><p class="sub">The list is empty. Raise a limit, choose another company, or show all open jobs.</p>';return}
+ var d=drafts[j.id]||dec(j),f=j.mg-j.aw,H=S.log.filter(function(l){return l.id===j.id});
+ var own=[j.pm].concat(pms.filter(function(p){return p!==j.pm}));
+ $('detail').innerHTML='<button class="btn back" type="button">Back to queue</button><button class="btn tolist" type="button">Back to job list</button><h2 tabindex="-1">'+esc(j.name)+'</h2><p class="sub">'+esc(j.co+', '+j.st)+'. Job '+j.id+', managed by '+esc(j.pm)+'.</p><p class="why '+(risk(j)?'':'ok')+'">'+why(j)+'</p>'+
+ '<dl class="facts"><div><dt>Cost (CPI)</dt><dd><strong class="'+(cost(j)?'miss':'')+'">'+j.cpi.toFixed(3)+'</strong><br>'+(j.over>=0?money(j.over)+' over earned value':money(-j.over)+' under earned value')+'</dd></div>'+
+ '<div><dt>Schedule (SPI)</dt><dd><strong class="'+(late(j)?'miss':'')+'">'+j.spi.toFixed(3)+'</strong><br>Planned finish '+day(j.fin)+'</dd></div>'+
+ '<div><dt>Forecast margin</dt><dd><strong>'+j.mg.toFixed(1)+'%</strong><br>'+(Math.abs(f)<.05?'Same as at award':(f<0?'Down ':'Up ')+Math.abs(f).toFixed(1)+' points from award')+'</dd></div>'+
+ '<div><dt>Contract value</dt><dd><strong>'+money(j.val)+'</strong><br>'+(j.pc?pl(j.pc,'change order','change orders')+' pending, '+(j.pr<0?'would reduce the contract by <span class="nw">'+money(-j.pr)+'</span>':'worth <span class="nw">'+money(j.pr)+'</span>'):'No change orders pending')+'<br>'+(j.ncr?pl(j.ncr,'quality issue','quality issues')+' open':'No quality issues open')+'</dd></div></dl>'+
+ '<p class="gloss">CPI under 1.00 means the work done cost more than budgeted. SPI under 1.00 means less work is done than planned by now. "Over earned value" is the amount spent beyond the budgeted value of the work done.</p>'+
+ '<div class="chart"><h3>Cost and schedule to date</h3>'+chart(j)+'</div>'+
+ '<form id="form" novalidate><h3>Decide what happens next</h3><p class="hint">The owner is the person accountable for bringing this job back inside the limits, often the job manager.</p><div class="f2"><label>Owner<select name="owner"><option value="">Choose an owner</option>'+own.map(function(p,i){return'<option value="'+esc(p)+'"'+(p===d.owner?' selected':'')+'>'+esc(p)+(i?'':' (job manager)')+'</option>'}).join('')+'</select></label><label>Status<select name="status">'+['none','assigned','plan','esc'].map(function(s){return'<option value="'+s+'"'+(s===d.status?' selected':'')+'>'+ST[s]+'</option>'}).join('')+'</select></label><label>Due<input type="date" name="due" min="'+TODAY+'" value="'+esc(d.due)+'"></label></div><label><span id="nlab">'+nlab(d.status)+'</span><textarea name="next" rows="2" maxlength="280" placeholder="What will be done first">'+esc(d.next)+'</textarea></label><div class="acts"><button class="btn main" id="savebtn">'+blab(d.status)+'</button><span class="err" id="ferr" role="alert"></span></div></form>'+
+ (H.length?'<ul class="hist">'+H.map(act).join('')+'</ul>':'');
+}
+function log(){$('log').innerHTML=S.log.length?S.log.map(function(l){var j=job(l.id);return act({at:l.at,what:(j?j.name+': ':'')+l.what})}).join(''):'<li>Nothing saved yet. Open a job in Job triage and save a decision.</li>'}
+function all(){heads();rows();detail();log()}
+function hideToast(){$('toast').hidden=true;clearTimeout(timer)}
+function toast(m,u){undo=u||null;$('toast').querySelector('span').textContent=m;$('toast').querySelector('button').hidden=!u;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(hideToast,10000)}
+['mouseenter','focusin'].forEach(function(v){$('toast').addEventListener(v,function(){clearTimeout(timer)})});
+['mouseleave','focusout'].forEach(function(v){$('toast').addEventListener(v,function(){clearTimeout(timer);timer=setTimeout(hideToast,4000)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('toast').hidden)hideToast()});
+function closeJob(){$('app').classList.remove('open');var r=$('rows').querySelector('.row[aria-current=true]');if(r){r.scrollIntoView({block:'center'});r.focus({preventScroll:true})}else scrollTo(0,$('app').offsetTop)}
+var pend=false,rt,rw=innerWidth;
+addEventListener('popstate',function(){if($('app').classList.contains('open'))closeJob();if(pend){pend=false;view(false)}});
+addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(innerWidth===rw)return;rw=innerWidth;var c=$('detail').querySelector('.chart'),j=job(sel);if(c&&j)c.innerHTML='<h3>Cost and schedule to date</h3>'+chart(j)},200)});
+function read(f){return{owner:f.owner.value,status:f.status.value,due:f.due.value,next:f.next.value.trim()}}
+$('rows').addEventListener('click',function(e){var b=e.target.closest('.row');if(!b)return;sel=b.dataset.id;document.querySelectorAll('.row').forEach(function(r){r.setAttribute('aria-current',r===b)});detail();var h=$('detail').querySelector('h2');
+ if(innerWidth<=960){if(!$('app').classList.contains('open')&&!(history.state&&history.state.job))history.pushState({job:sel},'');$('app').classList.add('open');scrollTo(0,$('app').offsetTop)}
+ else if($('detail').getBoundingClientRect().top<0)$('detail').scrollIntoView();
+ h.focus({preventScroll:true})});
+$('detail').addEventListener('click',function(e){if(e.target.closest('.back')){if(history.state&&history.state.job)history.back();else closeJob()}
+ if(e.target.closest('.tolist')){var r=$('rows').querySelector('.row[aria-current=true]')||$('rows').querySelector('.row');if(r)r.focus()}});
+$('detail').addEventListener('input',function(e){var f=$('form');if(!f)return;if(e.target===f.owner&&f.owner.value&&f.status.value==='none')f.status.value='assigned';
+ $('nlab').textContent=nlab(f.status.value);$('savebtn').textContent=blab(f.status.value);$('ferr').textContent='';[].forEach.call(f.elements,function(x){x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby')});drafts[sel]=read(f)});
+$('detail').addEventListener('submit',function(e){e.preventDefault();var f=e.target,d=read(f),old=S.dec[sel],m='',at=null;
+ if(d.status==='none'&&d.owner){m='Choose a status for the new owner.';at=f.status}
+ else if(d.status!=='none'&&!d.owner){m='Choose an owner first.';at=f.owner}
+ else if(d.status==='plan'&&!d.next){m='Write the next step before agreeing a plan.';at=f.next}
+ else if(d.status==='plan'&&!d.due){m='Set a due date before agreeing a plan.';at=f.due}
+ else if(d.status==='esc'&&!d.next){m='Say why this is escalated in Next step.';at=f.next}
+ else if(d.due&&d.due<TODAY&&d.due!==dec(job(sel)).due){m='Choose a due date from today on.';at=f.due}
+ else if(same(d,dec(job(sel)))){m='Nothing has changed yet.'}
+ if(m){(at?at.closest('label'):f.querySelector('.acts')).appendChild($('ferr'));$('ferr').textContent=m;
+  if(at){hideToast();at.setAttribute('aria-invalid','true');at.setAttribute('aria-describedby','ferr');at.focus()}return}
+ var id=sel,snap=JSON.stringify(S);S.dec[id]=d;delete drafts[id];
+ S.log.unshift({id:id,at:Date.now(),lim:[S.lc,S.ls],what:ST[d.status]+(d.owner?', '+d.owner:'')+(d.due?', due '+day(d.due):'')+(d.next?'. '+d.next:'')});
+ var nm=job(id).name;keep();all();var h2=$('detail').querySelector('h2');if(h2)h2.focus({preventScroll:true});
+ var R=$('rows'),cr=R.querySelector('.row[aria-current=true]');if(cr&&innerWidth>960&&(cr.offsetTop<R.scrollTop||cr.offsetTop+cr.offsetHeight>R.scrollTop+R.clientHeight))R.scrollTop=Math.max(0,cr.offsetTop-R.clientHeight/2);
+ toast('Decision saved for '+nm,function(){var p=JSON.parse(snap);S.dec=p.dec;S.log=p.log;keep();all();toast('Decision undone for '+nm)})});
+$('toast').querySelector('button').addEventListener('click',function(){if(undo)undo()});
+['show','co','sort'].forEach(function(i){$(i).addEventListener('change',function(){var s=sel;rows();if(sel!==s)detail()})});
+['lc','ls'].forEach(function(i){$(i).value=S[i].toFixed(2);$(i).addEventListener('change',function(){var v=parseFloat(this.value),n=isNaN(v)?DEF[i]:Math.min(+this.max,Math.max(+this.min,v));S[i]=n;this.value=n.toFixed(2);keep();all();
+ if(isNaN(v))toast('Limit set back to '+n.toFixed(2)+'.');else if(n!==v)toast('Limit set to '+n.toFixed(2)+'. Allowed range '+(+this.min).toFixed(2)+' to '+(+this.max).toFixed(2)+'.')})});
+$('limtog').addEventListener('click',function(){var o=$('top').classList.toggle('lim-open');this.setAttribute('aria-expanded',o)});
+$('reset').addEventListener('click',function(){var snap=JSON.stringify(S);S={dec:{},log:[],lc:DEF.lc,ls:DEF.ls};drafts={};$('lc').value='0.95';$('ls').value='0.90';keep();all();toast('Demo reset',function(){S=JSON.parse(snap);$('lc').value=S.lc.toFixed(2);$('ls').value=S.ls.toFixed(2);keep();all();toast('Your decisions are back')})});
+function view(q){$('queueView').hidden=!q;$('logView').hidden=q;$('vQ').setAttribute('aria-pressed',q);$('vL').setAttribute('aria-pressed',!q);$(q?'head':'logHead').focus({preventScroll:true})}
+$('vQ').onclick=function(){view(true)};
+$('vL').onclick=function(){if($('app').classList.contains('open')&&history.state&&history.state.job){pend=true;history.back()}else view(false)};
+var first=list()[0];sel=first?first.id:JOBS[0].id;all();
+})();
+</script>
+</body></html>
