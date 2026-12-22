@@ -110,6 +110,7 @@
         .model-diagram img { display: block; width: 100%; height: auto; }
         .model-diagram figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 10px; }
         .src-link { color: var(--accent); font-weight: 700; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
         .data-note { font-size: 0.92rem; color: var(--muted); margin: 14px 0 0; }
         @media (max-width: 640px) {
             .model-diagram { overflow-x: auto; }
@@ -305,9 +306,9 @@ RETURN
             <h2>Job triage app (Fabric App concept)</h2>
             <p>The report shows which jobs are at risk. The job triage app is where a manager acts on them. For each of the 14 jobs at risk, the manager names an owner, then agrees a recovery plan with a due date and a next step, or escalates the job with a reason. Every decision is listed in the app's Activity view.</p>
             <p>The app uses the same invented data as the report and the same rule for a job at risk: cost performance (CPI) to date under 0.95, or schedule performance (SPI) to date under 0.90. That is why both show 14 of the 64 open jobs.</p>
-            <p>It is a front-end prototype, not deployed to Fabric. Decisions stay in your browser and there is no sign-in. The app page explains what a deployed Fabric App would add.</p>
+            <p>It is a front-end prototype, not deployed to Fabric. Decisions stay in your browser and there is no sign-in. The app page explains what a deployed Fabric App would add, and the <a class="src-link" href="owencore-architecture.html">proposed architecture</a> shows how the report and the app would run in Fabric: medallion layers, Direct Lake, write-back, users, capacity and release.</p>
 
-            <p><a href="owencore-triage.html" class="btn btn-secondary">Open App</a></p>
+            <p class="btn-row"><a href="owencore-triage.html" class="btn btn-secondary">Open App</a> <a href="owencore-architecture.html" class="btn btn-secondary">Proposed Fabric architecture</a></p>
 
             <div class="figure">
                 <img src="assets/images/owencore/triage.jpg" width="1600" height="900" alt="OwenCore job triage app: the headline 14 jobs need an owner, the list of jobs at risk with their CPI and SPI, and the selected job's figures and trend" loading="lazy">

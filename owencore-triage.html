@@ -174,10 +174,11 @@ th{font-weight:600}
 </main>
 <section class="how"><div class="wrap">
 <h2>What is real here, and what Fabric would add</h2>
-<p>The screens, the rules and the job figures work as shown. The figures come from the same invented data as the OwenCore Power BI report. The back end is not built.</p>
+<p>The screens, the rules and the job figures work as shown. The figures come from the same invented data as the OwenCore Power BI report. The back end is not built. The <a href="owencore-architecture.html">proposed architecture</a> shows how it would be.</p>
 <table><thead><tr><th>Part</th><th>In this prototype</th><th>In a deployed Fabric App</th></tr></thead><tbody>
 <tr><th>Job figures</th><td data-l="In this prototype">A fixed copy, checked against the report's baseline</td><td data-l="In a deployed Fabric App">Queried from the OwenCore semantic model</td></tr>
 <tr><th>Decisions</th><td data-l="In this prototype">Kept in your browser only</td><td data-l="In a deployed Fabric App">Saved to the app's database and shared by the team</td></tr>
+<tr><th>Limits</th><td data-l="In this prototype">Anyone can change them, to try the rules</td><td data-l="In a deployed Fabric App">Owned by finance; read-only for managers</td></tr>
 <tr><th>Sign-in</th><td data-l="In this prototype">None</td><td data-l="In a deployed Fabric App">Microsoft Entra ID, so every decision has a name on it</td></tr>
 </tbody></table>
 </div></section>

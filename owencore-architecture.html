@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OwenCore on Microsoft Fabric: Proposed Architecture</title>
+    <meta name="description" content="A proposed design for running the OwenCore report and job triage app in Microsoft Fabric: medallion layers, Direct Lake, write-back, access, licensing, operations and release. Not deployed.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/dark.css">
+    <style>
+        .skip { position: absolute; left: 8px; top: -80px; z-index: 50; background: var(--surface); color: var(--accent); font-weight: 700; padding: 10px 14px; border: 2px solid var(--accent); border-radius: 8px; }
+        .skip:focus { top: 8px; }
+        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+        .doc-header { background: var(--surface); border-bottom: 1px solid var(--border-strong); padding: 48px 0 40px; }
+        .doc-header .back-link { display: inline-block; margin: 0 22px 18px 0; font-size: 0.95rem; }
+        .doc-header h1 { font-family: var(--font-heading); font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--text-strong); margin-bottom: 12px; text-wrap: balance; }
+        .doc-header .lead { font-size: 1.1rem; color: var(--text); max-width: 58ch; text-wrap: pretty; }
+        .data-note { font-size: 0.95rem; color: var(--text); margin: 14px 0 0; max-width: 58ch; text-wrap: pretty; }
+
+        .doc-section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+        .doc-section:last-child { border-bottom: none; }
+        .doc-section h2 { font-family: var(--font-heading); color: var(--text-strong); font-size: 1.8rem; font-weight: 800; margin-bottom: 16px; text-wrap: balance; }
+        .doc-section h3 { font-family: var(--font-heading); color: var(--text); font-size: 1.2rem; font-weight: 700; margin: 26px 0 8px; text-wrap: balance; }
+        .doc-section p { margin-bottom: 14px; max-width: 58ch; color: var(--text); text-wrap: pretty; }
+        .doc-section ul, .doc-section ol { margin: 0 0 14px 22px; max-width: 58ch; }
+        .doc-section li { margin-bottom: 8px; text-wrap: pretty; }
+        .doc-section li strong, .doc-section p strong { color: var(--text-strong); }
+        .doc-section p.decision { font-size: 1.1rem; color: var(--text-strong); max-width: 56ch; }
+
+        .note { background: var(--surface-2); border: 1px solid var(--border-strong); padding: 16px 20px; border-radius: var(--radius-md); max-width: 820px; margin: 16px 0; }
+        .note p:last-child, .note ul:last-child { margin-bottom: 0; }
+        .quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px 28px; list-style: none; margin: 0 !important; padding: 0; max-width: 1000px !important; }
+        .quick li { margin: 0; }
+        .quick a { color: var(--accent); font-weight: 700; }
+        .toc { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 18px 0 0 !important; padding: 0; }
+        .toc a { color: var(--accent); font-size: 0.95rem; }
+
+        .table-wrap { max-width: 1000px; margin: 14px 0 18px; }
+        table.arch { border-collapse: collapse; width: 100%; font-size: 0.95rem; border: 1px solid var(--border); }
+        table.arch th, table.arch td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+        table.arch thead th { background: var(--surface-2); color: var(--text-strong); font-weight: 700; }
+        table.arch tbody th { color: var(--text-strong); font-weight: 700; }
+        table.arch tbody tr:last-child th, table.arch tbody tr:last-child td { border-bottom: none; }
+        table.arch .num { text-align: right; font-variant-numeric: tabular-nums; }
+        table.arch tfoot th, table.arch tfoot td { border-top: 1px solid var(--border-strong); color: var(--text-strong); font-weight: 700; }
+
+        .diagram { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; margin: 22px 0 10px; max-width: 1200px; overflow-x: auto; }
+        .diagram svg { display: block; width: 100%; min-width: 1060px; height: auto; }
+        .diagram:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .diagram-caption { font-size: 0.95rem; color: var(--muted); max-width: 58ch; }
+        .scroll-hint { display: none; font-size: 0.95rem; color: var(--text); margin: 18px 0 0 !important; }
+        .flow-steps { display: none; }
+
+        .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 18px 0; max-width: 1000px; }
+        .option { background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 18px 20px; }
+        .option h3 { margin: 0 0 4px; color: var(--text-strong); font-size: 1.1rem; }
+        .option .verdict { font-weight: 700; color: var(--text-strong); margin-bottom: 10px; }
+        .option dl { margin: 0; }
+        .option dt { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+        .option dd { margin: 2px 0 0; color: var(--text); text-wrap: pretty; }
+
+        .sources li { color: var(--muted); }
+        .sources a, .src-link { color: var(--accent); }
+        .src-link { font-weight: 700; }
+        .doc-footer { padding: 28px 0 40px; font-size: 0.95rem; color: var(--muted); }
+        .doc-footer a { color: var(--accent); margin-right: 22px; }
+
+        @media (max-width: 1200px) {
+            .scroll-hint { display: block; }
+        }
+        @media (max-width: 900px) {
+            .flow-steps { display: block; }
+        }
+        @media (max-width: 640px) {
+            .doc-header h1 { font-size: 1.9rem; }
+            table.arch, table.arch tbody, table.arch tr, table.arch th, table.arch td, table.arch tfoot { display: block; }
+            table.arch thead { display: none; }
+            table.arch tr { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+            table.arch tbody tr:last-child { border-bottom: none; }
+            table.arch th, table.arch td { padding: 2px 0; border: 0; text-align: left !important; }
+            table.arch td::before { content: attr(data-l); display: block; font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+            table.arch tfoot tr { border-top: 1px solid var(--border-strong); }
+        }
+    </style>
+</head>
+<body class="has-rail" id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ICON RAIL: fixed on the left on desktop, hidden on phones. -->
+<nav class="rail" aria-label="Architecture sections">
+    <a href="#top" class="rail-link" title="Top of this page" aria-label="Top of this page"><i class="fas fa-house"></i></a>
+    <a href="#scope" class="rail-link" title="Today and in Fabric" aria-label="Today and in Fabric"><i class="fas fa-circle-info"></i></a>
+    <a href="#overview" class="rail-link" title="Data flow" aria-label="Data flow"><i class="fas fa-sitemap"></i></a>
+    <a href="#medallion" class="rail-link" title="Medallion layers" aria-label="Medallion layers"><i class="fas fa-layer-group"></i></a>
+    <a href="#model" class="rail-link" title="Semantic model and report" aria-label="Semantic model and report"><i class="fas fa-cubes"></i></a>
+    <a href="#app" class="rail-link" title="Job triage app and write-back" aria-label="Job triage app and write-back"><i class="fas fa-clipboard-check"></i></a>
+    <a href="#users" class="rail-link" title="Users, access and licenses" aria-label="Users, access and licenses"><i class="fas fa-users"></i></a>
+    <a href="#security" class="rail-link" title="Security" aria-label="Security"><i class="fas fa-shield-halved"></i></a>
+    <a href="#refresh" class="rail-link" title="Refresh and failures" aria-label="Refresh and failures"><i class="fas fa-rotate"></i></a>
+    <a href="#release" class="rail-link" title="Workspaces, release and recovery" aria-label="Workspaces, release and recovery"><i class="fas fa-code-branch"></i></a>
+    <a href="#limits" class="rail-link" title="Assumptions and sources" aria-label="Assumptions and sources"><i class="fas fa-list-check"></i></a>
+    <a href="#plan" class="rail-link" title="Build order" aria-label="Build order"><i class="fas fa-flag-checkered"></i></a>
+</nav>
+
+<header class="doc-header">
+    <div class="container">
+        <a class="back-link" href="owencore.html"><i class="fas fa-arrow-left"></i> OwenCore documentation</a>
+        <a class="back-link" href="index.html"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
+        <h1>OwenCore on Microsoft Fabric: proposed architecture</h1>
+        <p class="lead">OwenCore is an invented group of 7 civil contractors with a Power BI report and a job triage app. This page sets out how both would run in Microsoft Fabric: where the data lands, how the model reads it, where decisions are saved, who uses it, what it costs in licenses and how it is released.</p>
+        <p class="data-note">Proposed design, not deployed. User numbers are assumptions. Fabric feature status was checked against Microsoft Learn on 22 December 2026.</p>
+    </div>
+</header>
+
+<main id="main">
+    <!-- SCOPE -->
+    <section id="scope" class="doc-section">
+        <div class="container">
+            <h2>Today and in Fabric</h2>
+            <div class="table-wrap">
+                <table class="arch">
+                    <thead><tr><th scope="col">Part</th><th scope="col">Today</th><th scope="col">Proposed in Fabric</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Source data</th><td data-l="Today">Invented CSV files from a Python generator with a fixed seed</td><td data-l="Proposed in Fabric">Extracts from the company's job cost, timekeeping, safety, quality and equipment systems</td></tr>
+                        <tr><th scope="row">Storage</th><td data-l="Today">Files on disk</td><td data-l="Proposed in Fabric">Three lakehouses in OneLake: bronze, silver and gold</td></tr>
+                        <tr><th scope="row">Semantic model</th><td data-l="Today">Import mode, built in Power BI Desktop as a PBIP project</td><td data-l="Proposed in Fabric">The same measures in Direct Lake mode, reading the gold tables</td></tr>
+                        <tr><th scope="row">Report</th><td data-l="Today">Power BI Desktop; shown on this site as screenshots</td><td data-l="Proposed in Fabric">Published to a workspace and shared through a workspace app</td></tr>
+                        <tr><th scope="row">Job triage app</th><td data-l="Today">A front-end prototype; decisions stay in the browser</td><td data-l="Proposed in Fabric">Saves decisions to a SQL database in Fabric</td></tr>
+                        <tr><th scope="row">Security</th><td data-l="Today">3 roles, checked by query and by logic</td><td data-l="Proposed in Fabric">4 roles, tested live with test accounts before each release</td></tr>
+                        <tr><th scope="row">Sign-in</th><td data-l="Today">None</td><td data-l="Proposed in Fabric">Microsoft Entra ID, with groups for access and security roles</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Quick answers for the people who would use it</h3>
+            <div class="note">
+                <ul class="quick">
+                    <li><a href="#refresh">How fresh are the figures?</a><br>Job cost and schedule figures are as of the last closed month. Saved decisions show in the report within about 30 minutes.</li>
+                    <li><a href="#users">Who sees what?</a><br>Managers see their own company. Executives and finance see all companies. Field supervisors see all companies without pay rates.</li>
+                    <li><a href="#app">What happens to a saved decision?</a><br>It is stored with your name and the time, and everyone who can see that job can see it. You can change it later; each change is kept.</li>
+                    <li><a href="#users">Does it need a paid license?</a><br>In the recommended setup, yes: every user has Power BI Pro.</li>
+                </ul>
+            </div>
+
+            <nav aria-label="On this page">
+                <ul class="toc">
+                    <li><a href="#overview">Data flow</a></li>
+                    <li><a href="#medallion">Medallion layers</a></li>
+                    <li><a href="#model">Semantic model</a></li>
+                    <li><a href="#app">App and write-back</a></li>
+                    <li><a href="#users">Users and licenses</a></li>
+                    <li><a href="#security">Security</a></li>
+                    <li><a href="#refresh">Refresh and failures</a></li>
+                    <li><a href="#release">Release and recovery</a></li>
+                    <li><a href="#limits">Assumptions</a></li>
+                    <li><a href="#plan">Build order</a></li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="doc-section">
+        <div class="container">
+            <h2>Data flow, from sources to decisions</h2>
+            <p>Data moves left to right: from the source systems into OneLake, through three layers, into one semantic model that serves both the report and the app. Decisions made in the app go into a SQL database, which Fabric copies into OneLake so the report can show them too.</p>
+
+            <ol class="flow-steps" aria-label="The flow in steps">
+                <li>Source systems send their extracts to a Data Factory pipeline each night.</li>
+                <li>The pipeline lands them unchanged in the bronze lakehouse.</li>
+                <li>Python notebooks read bronze and build silver (cleaned tables) and gold (the star schema).</li>
+                <li>The semantic model reads gold in Direct Lake mode and serves the Power BI report and the job triage app.</li>
+                <li>The app saves each decision to a SQL database in Fabric through user data functions.</li>
+                <li>The database is copied into OneLake, and gold reads it through a shortcut, so the report shows each job's decision.</li>
+            </ol>
+
+            <p class="scroll-hint" id="dg-hint"><i class="fas fa-arrows-left-right" aria-hidden="true"></i> Scroll sideways inside the box to see the whole diagram.</p>
+            <figure class="diagram" tabindex="0" role="region" aria-label="Architecture diagram" aria-describedby="dg-hint">
+                <svg viewBox="0 0 1210 662" role="img" aria-labelledby="dg-title dg-desc" font-family="Manrope, system-ui, sans-serif">
+                    <title id="dg-title">Proposed OwenCore architecture on Microsoft Fabric</title>
+                    <desc id="dg-desc">Five source systems feed a Data Factory pipeline into a bronze lakehouse. Python notebooks read bronze and build a silver lakehouse and a gold lakehouse with the star schema. A Direct Lake semantic model with four security roles reads gold and serves the Power BI report and the job triage app. The app writes decisions through user data functions to a SQL database in Fabric, which is copied to OneLake and read back through a shortcut in gold. Microsoft Entra ID handles sign-in and security; Git and a CI/CD workflow handle release.</desc>
+                    <defs>
+                        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9AA3B2"/></marker>
+                        <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A3E635"/></marker>
+                    </defs>
+                    <g font-size="14" font-weight="700" fill="#9AA3B2" letter-spacing="0.04em">
+                        <text x="20" y="30">SOURCES (ASSUMED)</text>
+                        <text x="240" y="30">LOAD AND BUILD</text>
+                        <text x="450" y="30">ONELAKE: MEDALLION LAYERS</text>
+                        <text x="805" y="30">SERVE</text>
+                        <text x="1030" y="30">WRITE BACK</text>
+                    </g>
+
+                    <!-- Sources -->
+                    <g font-size="15" fill="#E8EBF0">
+                        <rect x="20" y="50" width="190" height="62" rx="8" fill="#181B23" stroke="#4A5263"/>
+                        <text x="34" y="76" font-weight="700">Job cost and ERP</text><text x="34" y="99" font-size="14" fill="#9AA3B2">cost, change orders</text>
+                        <rect x="20" y="124" width="190" height="62" rx="8" fill="#181B23" stroke="#4A5263"/>
+                        <text x="34" y="150" font-weight="700">Project controls</text><text x="34" y="173" font-size="14" fill="#9AA3B2">progress, earned value</text>
+                        <rect x="20" y="198" width="190" height="62" rx="8" fill="#181B23" stroke="#4A5263"/>
+                        <text x="34" y="224" font-weight="700">Timekeeping</text><text x="34" y="247" font-size="14" fill="#9AA3B2">hours by craft</text>
+                        <rect x="20" y="272" width="190" height="62" rx="8" fill="#181B23" stroke="#4A5263"/>
+                        <text x="34" y="298" font-weight="700">Safety and quality</text><text x="34" y="321" font-size="14" fill="#9AA3B2">events, tests, defects</text>
+                        <rect x="20" y="346" width="190" height="62" rx="8" fill="#181B23" stroke="#4A5263"/>
+                        <text x="34" y="372" font-weight="700">Equipment, plants</text><text x="34" y="395" font-size="14" fill="#9AA3B2">use, plant output</text>
+                    </g>
+                    <g stroke="#9AA3B2" stroke-width="1.5" fill="none">
+                        <path d="M210 81 H226 M210 155 H226 M210 229 H226 M210 303 H226 M210 377 H226 M226 81 V377"/>
+                        <path d="M226 135 H237" marker-end="url(#ar)"/>
+                    </g>
+
+                    <!-- Ingest and transform -->
+                    <g font-size="15" fill="#E8EBF0">
+                        <rect x="240" y="92" width="175" height="86" rx="8" fill="#181B23" stroke="#4A5263"/>
+                        <text x="254" y="118" font-weight="700">Pipeline</text>
+                        <text x="254" y="141" font-size="14" fill="#9AA3B2">Data Factory,</text>
+                        <text x="254" y="161" font-size="14" fill="#9AA3B2">nightly copy</text>
+                        <rect x="240" y="236" width="175" height="86" rx="8" fill="#181B23" stroke="#4A5263"/>
+                        <text x="254" y="262" font-weight="700">Python notebooks</text>
+                        <text x="254" y="285" font-size="14" fill="#9AA3B2">read bronze, build</text>
+                        <text x="254" y="305" font-size="14" fill="#9AA3B2">silver and gold</text>
+                    </g>
+                    <g stroke="#9AA3B2" stroke-width="1.5" fill="none">
+                        <path d="M415 120 H446" marker-end="url(#ar)"/>
+                        <path d="M450 138 H426 V258 H419" marker-end="url(#ar)"/>
+                        <path d="M415 296 H438 V216 H446" marker-end="url(#ar)"/>
+                        <path d="M438 296 V344 H446" marker-end="url(#ar)"/>
+                    </g>
+
+                    <!-- Medallion -->
+                    <g font-size="15" fill="#E8EBF0">
+                        <rect x="450" y="50" width="310" height="100" rx="10" fill="#181B23" stroke="#D08A4E" stroke-width="2"/>
+                        <text x="468" y="78" font-weight="800" fill="#D08A4E">Bronze lakehouse</text>
+                        <text x="468" y="102">Extracts as they land, kept</text>
+                        <text x="468" y="124" font-size="14" fill="#9AA3B2">every monthly cost export, unchanged</text>
+
+                        <rect x="450" y="166" width="310" height="100" rx="10" fill="#181B23" stroke="#8FA3B8" stroke-width="2"/>
+                        <text x="468" y="194" font-weight="800" fill="#8FA3B8">Silver lakehouse</text>
+                        <text x="468" y="218">Typed, de-duplicated tables</text>
+                        <text x="468" y="240" font-size="14" fill="#9AA3B2">one key each for job, company, date</text>
+
+                        <rect x="450" y="282" width="310" height="124" rx="10" fill="#181B23" stroke="#C9B58A" stroke-width="2"/>
+                        <text x="468" y="310" font-weight="800" fill="#C9B58A">Gold lakehouse</text>
+                        <text x="468" y="334">Star schema: 9 facts, 10 dimensions</text>
+                        <text x="468" y="356" font-size="14" fill="#9AA3B2">derived columns built here</text>
+                        <text x="468" y="378" font-size="14" fill="#9AA3B2">+ shortcut to the decision tables</text>
+                    </g>
+                    <g stroke="#9AA3B2" stroke-width="1.5" fill="none">
+                        <path d="M760 334 H801" marker-end="url(#ar)"/>
+                    </g>
+
+                    <!-- Serve -->
+                    <g font-size="15" fill="#E8EBF0">
+                        <rect x="805" y="282" width="190" height="104" rx="8" fill="#181B23" stroke="#4A5263"/>
+                        <text x="819" y="308" font-weight="700">Semantic model</text>
+                        <text x="819" y="331" font-size="14" fill="#9AA3B2">Direct Lake on OneLake</text>
+                        <text x="819" y="352" font-size="14" fill="#9AA3B2">275 measures</text>
+                        <text x="819" y="373" font-size="14" fill="#9AA3B2">4 security roles</text>
+                        <rect x="805" y="440" width="190" height="74" rx="8" fill="#181B23" stroke="#4A5263"/>
+                        <text x="819" y="468" font-weight="700">Power BI report</text>
+                        <text x="819" y="491" font-size="14" fill="#9AA3B2">in a workspace app</text>
+                    </g>
+                    <g stroke="#9AA3B2" stroke-width="1.5" fill="none">
+                        <path d="M900 386 V436" marker-end="url(#ar)"/>
+                        <path d="M995 316 H1026" marker-end="url(#ar)"/>
+                    </g>
+
+                    <!-- Write back -->
+                    <g font-size="15" fill="#E8EBF0">
+                        <rect x="1030" y="282" width="168" height="104" rx="8" fill="#181B23" stroke="#A3E635" stroke-width="2"/>
+                        <text x="1044" y="308" font-weight="700">Job triage app</text>
+                        <text x="1044" y="331" font-size="14" fill="#9AA3B2">Fabric app (preview);</text>
+                        <text x="1044" y="352" font-size="14" fill="#9AA3B2">report buttons first</text>
+                        <text x="1044" y="373" font-size="14" fill="#9AA3B2">reads job figures</text>
+                        <rect x="1030" y="450" width="168" height="90" rx="8" fill="#181B23" stroke="#A3E635" stroke-width="2"/>
+                        <text x="1044" y="476" font-weight="700">SQL database</text>
+                        <text x="1044" y="499" font-size="14" fill="#9AA3B2">decisions, limits,</text>
+                        <text x="1044" y="520" font-size="14" fill="#9AA3B2">access, audit</text>
+                    </g>
+                    <g stroke="#A3E635" stroke-width="1.5" fill="none">
+                        <path d="M1114 386 V446" marker-end="url(#arg)"/>
+                        <path d="M1114 540 V580 H605 V410" stroke-dasharray="6 5" marker-end="url(#arg)"/>
+                    </g>
+                    <text x="1122" y="410" font-size="14" fill="#A3E635">user data</text>
+                    <text x="1122" y="428" font-size="14" fill="#A3E635">functions</text>
+                    <text x="622" y="569" font-size="14" fill="#A3E635">copied to OneLake in near real time, read through a shortcut in gold</text>
+
+                    <!-- Bands -->
+                    <g font-size="14">
+                        <rect x="20" y="598" width="1178" height="26" rx="6" fill="#12141A" stroke="#4A5263"/>
+                        <text x="34" y="616" fill="#E8EBF0"><tspan font-weight="700">Microsoft Entra ID:</tspan> sign-in and groups for the workspaces, the report's workspace app, the job triage app and the 4 security roles</text>
+                        <rect x="20" y="630" width="1178" height="26" rx="6" fill="#12141A" stroke="#4A5263"/>
+                        <text x="34" y="648" fill="#E8EBF0"><tspan font-weight="700">Git and CI/CD:</tspan> Dev, Test and Prod workspaces; a workflow runs the checks before each promotion</text>
+                    </g>
+                </svg>
+            </figure>
+            <p class="diagram-caption">Grey arrows carry company data from the sources to the report. Green marks the decision path: the app writes decisions to the SQL database, and the dashed line brings them back into OneLake.</p>
+        </div>
+    </section>
+
+    <!-- MEDALLION -->
+    <section id="medallion" class="doc-section">
+        <div class="container">
+            <h2>Medallion layers</h2>
+            <p class="decision"><strong>Decision:</strong> three lakehouses, one for each layer, with the star schema the model already uses as gold.</p>
+            <div class="table-wrap">
+                <table class="arch">
+                    <thead><tr><th scope="col">Layer</th><th scope="col">What it holds</th><th scope="col">OwenCore example</th><th scope="col">Built by</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Bronze</th><td data-l="What it holds">Source extracts exactly as they arrive, never edited, so any month can be rebuilt</td><td data-l="OwenCore example">The job cost export and the timekeeping file for November 2026</td><td data-l="Built by">Data Factory pipeline (copy activity)</td></tr>
+                        <tr><th scope="row">Silver</th><td data-l="What it holds">Typed and de-duplicated Delta tables with one key for each job, company and date, and late corrections applied</td><td data-l="OwenCore example">Cost lines matched to their job, with a reversed entry netted off</td><td data-l="Built by">Python notebooks</td></tr>
+                        <tr><th scope="row">Gold</th><td data-l="What it holds">The star schema: 9 fact tables and 10 dimensions, with derived columns computed here</td><td data-l="OwenCore example"><code>fact_cost</code>, <code>fact_progress</code>, and <code>dim_Project</code> with the open-job flag</td><td data-l="Built by">Python notebooks</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The data is small today, about 95,000 rows across all tables, so Python notebooks are enough. Spark is held back for when the data grows, because its sessions cost more capacity than this volume needs. The layers still earn their place: bronze keeps every extract so any month can be rebuilt, silver gives seven companies' systems one set of keys, and gold is shared by the report, the app and any later work.</p>
+        </div>
+    </section>
+
+    <!-- MODEL -->
+    <section id="model" class="doc-section">
+        <div class="container">
+            <h2>Semantic model and report</h2>
+            <p class="decision"><strong>Decision:</strong> Direct Lake on OneLake, with security kept in the model.</p>
+            <ul>
+                <li><strong>Direct Lake.</strong> The model reads the gold Delta tables directly instead of keeping an imported copy. A refresh only points it at the newest table versions (Microsoft calls this framing), so it costs little. The first queries after each refresh are slower while columns load into memory.</li>
+                <li><strong>Moving from Import.</strong> This is a conversion of the table definitions, done with a script such as the migration functions in Semantic Link Labs, or with Tabular Editor. It is light here: the model has no calculated columns, and Power Query only sets column types. The 275 measures, the two calculation groups (time views and trend mode) and the security roles carry over.</li>
+                <li><strong>No mid-load reads.</strong> Automatic updates are turned off. The nightly run publishes every gold table first, then refreshes the model once, so readers never see half-loaded data.</li>
+                <li><strong>Security.</strong> Direct Lake on OneLake does not apply row-level security defined in SQL, so the roles stay in the model. The model connects to OneLake with a fixed identity, so report readers never need access to the lakehouses.</li>
+                <li><strong>Report.</strong> Published to the Prod workspace and shared through a workspace app, with one audience for each user group. Readers open it in a browser or the Power BI mobile app.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- APP -->
+    <section id="app" class="doc-section">
+        <div class="container">
+            <h2>Job triage app and write-back</h2>
+            <p class="decision"><strong>Decision:</strong> decisions go to a SQL database in Fabric through user data functions; report buttons first, the Fabric app once it is generally available.</p>
+            <p>In plain words: when a manager saves a decision, it is stored with their name and the time, and it shows next to the job's figures in the report within about 30 minutes. Everyone who can see that job can see the decision. It can be changed later, and every change is kept.</p>
+            <ul>
+                <li><strong>Day one.</strong> The write-back starts as buttons inside the Power BI report: a translytical task flow, which is a report button that writes data by calling a user data function. Both are generally available.</li>
+                <li><strong>Next.</strong> The <a class="src-link" href="owencore-triage.html">job triage app prototype</a> becomes a Fabric app, a workspace item whose backend runs in Fabric. Fabric apps were in preview when this page was checked, so they follow once generally available. The app calls the same functions.</li>
+                <li><strong>Reading figures.</strong> The app reads job figures from the semantic model through the Power BI REST API (executeQueries) with each user's own sign-in, so the same row-level security applies as in the report. This needs the tenant setting that allows the API, and Build permission on the model for the managers' groups.</li>
+                <li><strong>Who may write what.</strong> The functions connect to the database with their own identity, so database permissions cannot tell people apart. Each function checks the caller's Entra ID group before it writes: managers save decisions for their own company's jobs, and only finance can change the limits or the User Access table. Every change goes to an audit table with who and when.</li>
+                <li><strong>Limits.</strong> The cost and schedule limits (0.95 and 0.90) live in the database, and finance edits them in an admin screen of the app. Managers see them read-only. The editable limit boxes in the prototype are a demo control only.</li>
+                <li><strong>Back into the report.</strong> A SQL database in Fabric copies its tables into OneLake in near real time. A shortcut in gold lets the model show each job's decision status. During working hours the model refreshes every 30 minutes to pick up decisions; the copy needs a primary key on each table and a running capacity.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- USERS AND LICENSES -->
+    <section id="users" class="doc-section">
+        <div class="container">
+            <h2>Users, access and licenses</h2>
+            <p>The user numbers are assumptions, sized from the invented company: 7 regional businesses, 16 project managers and 64 open jobs.</p>
+            <div class="table-wrap">
+                <table class="arch">
+                    <thead><tr><th scope="col">Group</th><th scope="col" class="num">People</th><th scope="col">Uses</th><th scope="col">Data access</th><th scope="col">Pay rates</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Executives</th><td class="num" data-l="People">3</td><td data-l="Uses">Report</td><td data-l="Data access">All companies (All Companies role)</td><td data-l="Pay rates">Yes</td></tr>
+                        <tr><th scope="row">Southeast regional director</th><td class="num" data-l="People">1</td><td data-l="Uses">Report</td><td data-l="Data access">Southeast companies (Southeast Region role)</td><td data-l="Pay rates">Yes</td></tr>
+                        <tr><th scope="row">Company managers</th><td class="num" data-l="People">7</td><td data-l="Uses">Report, app</td><td data-l="Data access">Own company (Company Manager role)</td><td data-l="Pay rates">Yes</td></tr>
+                        <tr><th scope="row">Project managers</th><td class="num" data-l="People">16</td><td data-l="Uses">Report, app</td><td data-l="Data access">Own company, every job in it (Company Manager role)</td><td data-l="Pay rates">Yes</td></tr>
+                        <tr><th scope="row">Finance and project controls</th><td class="num" data-l="People">6</td><td data-l="Uses">Report; app admin screen for limits and access</td><td data-l="Data access">All companies (All Companies role)</td><td data-l="Pay rates">Yes</td></tr>
+                        <tr><th scope="row">Field supervisors</th><td class="num" data-l="People">25</td><td data-l="Uses">Report</td><td data-l="Data access">All companies (Field Operations role)</td><td data-l="Pay rates">No</td></tr>
+                        <tr><th scope="row">BI team</th><td class="num" data-l="People">2</td><td data-l="Uses">Builds and releases</td><td data-l="Data access">Everything (workspace admins; roles do not apply)</td><td data-l="Pay rates">Yes</td></tr>
+                    </tbody>
+                    <tfoot><tr><th scope="row">Total</th><td class="num" data-l="People">60</td><td colspan="3"></td></tr></tfoot>
+                </table>
+            </div>
+
+            <h3>Two ways to license it</h3>
+            <p>Capacity size decides who needs a paid license. On F64 and larger, people with a free Fabric license and the Viewer role can open reports. Below F64, every report reader needs Power BI Pro or Premium Per User (a per-person upgrade of Pro). People who build or change content need Pro at any size. A Fabric app needs a free or Pro license at any capacity size, but the report content inside it follows the report rules.</p>
+            <div class="options">
+                <div class="option">
+                    <h3>Option A: F8, Pro for all 60</h3>
+                    <p class="verdict">Recommended at 60 users.</p>
+                    <dl>
+                        <dt>Capacity</dt><dd>F8 for Prod, the starting size. F capacities are measured in capacity units (CUs); F8 has 8.</dd>
+                        <dt>Licenses</dt><dd>Power BI Pro for each of the 60 users.</dd>
+                        <dt>Why it fits</dt><dd>The model is light: about 95,000 rows, and its 21 timed queries took 88 ms at most on the Desktop build. On Fabric most capacity goes to background work instead: pipeline runs, notebook sessions, the SQL database and its copy, function calls and refreshes. Start pay-as-you-go, read the Fabric Capacity Metrics app over two month-end closes, then reserve the size that fits. Move to F16 if peaks run near the limit.</dd>
+                    </dl>
+                </div>
+                <div class="option">
+                    <h3>Option B: F64, free viewers</h3>
+                    <p class="verdict">Fits if readers grow.</p>
+                    <dl>
+                        <dt>Capacity</dt><dd>F64 for Prod: eight times the capacity units of F8.</dd>
+                        <dt>Licenses</dt><dd>Pro for the 2 people who build content. The other 58 read with free licenses.</dd>
+                        <dt>Why it fits</dt><dd>Capacity is priced per capacity unit, so this pays off only when the Pro licenses it saves cost more than the step from F8 to F64. With 60 users that is unlikely; compare current prices in your region before choosing. Before relying on it, also test that a free-license account can save a decision through the report buttons, because Microsoft's pages do not state that case.</dd>
+                    </dl>
+                </div>
+            </div>
+            <p>Dev and Test share a small F2 capacity, paused outside working hours by an Azure Automation schedule, because Fabric has no built-in pause schedule. Pausing bills any capacity use still owed, and it stops the SQL database copy, so Prod is never paused.</p>
+        </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section id="security" class="doc-section">
+        <div class="container">
+            <h2>Security</h2>
+            <p class="decision"><strong>Decision:</strong> every permission goes to an Entra ID group, and the model gets a fourth role so that readers without a company filter still see data.</p>
+            <ul>
+                <li><strong>Groups.</strong> One Entra ID group for each user group in the table above, and one for each security role.</li>
+                <li><strong>Workspaces.</strong> Only the BI team has a workspace role, and workspace admins see all data. Everyone else reaches the report through the workspace app and the job triage app, so nobody browses the lakehouses.</li>
+                <li><strong>All Companies</strong> (new) has no filter. It is needed because once a model has roles, a reader who belongs to none of them sees no data at all. Executives and finance are in this role.</li>
+                <li><strong>Company Manager</strong> (dynamic row-level security) filters every table to the companies listed for the reader's sign-in in the User Access table. Finance keeps that table in the SQL database, and it reaches the model through the same copy into OneLake.</li>
+                <li><strong>Southeast Region</strong> (static row-level security) keeps its rule, for the Southeast regional director.</li>
+                <li><strong>Field Operations</strong> (object-level security) still hides burdened pay rates (pay rates with overhead included), and every measure that uses them.</li>
+                <li><strong>Access changes.</strong> A change to User Access takes effect after the database copy and the next model refresh, within about 30 minutes in working hours. An alert fires if the copy falls more than an hour behind.</li>
+                <li><strong>Testing.</strong> Today the Company Manager role is checked by its logic only, because it needs a real sign-in. In Fabric each role is tested live with test accounts before each release.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- REFRESH AND FAILURES -->
+    <section id="refresh" class="doc-section">
+        <div class="container">
+            <h2>Refresh, freshness and failures</h2>
+            <p class="decision"><strong>Decision:</strong> one nightly load with checks before anything is published, and short refreshes in working hours for decisions.</p>
+            <p>In plain words: job cost and schedule figures are as of the last closed month, because the source systems close a month at a time. The report's "Data through" date says which month. Saved decisions show within about 30 minutes.</p>
+            <ol>
+                <li>Each night the pipeline copies whatever the source systems have published into bronze.</li>
+                <li>Notebooks rebuild the changed silver and gold tables in a staging step.</li>
+                <li>A check notebook rebuilds the 17 reconciliation figures. If any figure does not match, the run stops before gold is published.</li>
+                <li>Gold is published and the model is refreshed once. The "Data through" date comes from a control table in gold and moves only when a month closes.</li>
+                <li>From 7:00 to 19:00 the model also refreshes every 30 minutes, to pick up saved decisions. With the nightly refresh that is 25 a day, inside the limit of 48 scheduled refreshes.</li>
+            </ol>
+            <p><strong>When something fails:</strong> the pipeline sends a failure alert to the BI team by Teams or email, the model keeps the last good data, and the "Data through" date does not move, so readers can see the figures are not new. Runs are watched in the Fabric monitoring hub.</p>
+        </div>
+    </section>
+
+    <!-- RELEASE -->
+    <section id="release" class="doc-section">
+        <div class="container">
+            <h2>Workspaces, release and recovery</h2>
+            <p class="decision"><strong>Decision:</strong> three workspaces, with a workflow that runs the existing checks before every promotion.</p>
+            <ul>
+                <li><strong>Workspaces.</strong> Dev, Test and Prod, each holding its own lakehouses, notebooks, pipeline, database, model, report and app.</li>
+                <li><strong>Git.</strong> The Dev workspace is connected to the repository. The model and report are already saved as a PBIP project in Git; after the Direct Lake conversion the new definition is committed the same way.</li>
+                <li><strong>Promotion.</strong> A GitHub Actions workflow runs the checks that already exist (static checks, the 17 reconciliation figures, timed queries and the role tests), and only then calls the deployment pipeline API to move content from Dev to Test to Prod. Deployment rules and parameters point each stage at its own lakehouses and database.</li>
+                <li><strong>Connections.</strong> If the job cost or timekeeping systems are on site, an on-premises data gateway lets the pipeline reach them.</li>
+                <li><strong>Recovery.</strong> The SQL database keeps automatic backups with point-in-time restore. Delta tables keep earlier versions for a set retention period, and bronze keeps every extract, so any month can be rebuilt.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ASSUMPTIONS AND SOURCES -->
+    <section id="limits" class="doc-section">
+        <div class="container">
+            <h2>Assumptions and sources</h2>
+            <div class="note">
+                <ul>
+                    <li>This design is not deployed or load-tested. The capacity choice would be confirmed with the Fabric Capacity Metrics app on real use.</li>
+                    <li>User numbers are assumptions for an invented company. The source systems on the diagram are typical for a civil contractor, not named products.</li>
+                    <li>No prices are given, because they change and differ by region.</li>
+                    <li>On 22 December 2026, Fabric apps were in preview, while translytical task flows, user data functions and SQL database in Fabric were generally available. The status of Direct Lake on OneLake should be confirmed at build time.</li>
+                </ul>
+            </div>
+            <h3>Microsoft sources checked</h3>
+            <ul class="sources">
+                <li><a href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture" target="_blank" rel="noopener">Implement medallion lakehouse architecture in Fabric<span class="sr"> (opens in a new tab)</span></a></li>
+                <li><a href="https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview" target="_blank" rel="noopener">Direct Lake overview<span class="sr"> (opens in a new tab)</span></a> and <a href="https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-security-integration" target="_blank" rel="noopener">Direct Lake security integration<span class="sr"> (opens in a new tab)</span></a></li>
+                <li><a href="https://learn.microsoft.com/en-us/fabric/apps/create-app" target="_blank" rel="noopener">Create your first Fabric apps project<span class="sr"> (opens in a new tab)</span></a> and <a href="https://learn.microsoft.com/en-us/fabric/apps/licensing" target="_blank" rel="noopener">Licensing for Fabric Apps<span class="sr"> (opens in a new tab)</span></a></li>
+                <li><a href="https://learn.microsoft.com/en-us/power-bi/create-reports/translytical-task-flow-overview" target="_blank" rel="noopener">Understand translytical task flows<span class="sr"> (opens in a new tab)</span></a> and <a href="https://learn.microsoft.com/en-us/fabric/data-engineering/user-data-functions/user-data-functions-overview" target="_blank" rel="noopener">Fabric user data functions<span class="sr"> (opens in a new tab)</span></a></li>
+                <li><a href="https://learn.microsoft.com/en-us/fabric/database/sql/overview" target="_blank" rel="noopener">SQL database in Fabric overview<span class="sr"> (opens in a new tab)</span></a></li>
+                <li><a href="https://learn.microsoft.com/en-us/fabric/enterprise/licenses" target="_blank" rel="noopener">Microsoft Fabric licenses and capacity<span class="sr"> (opens in a new tab)</span></a> and <a href="https://learn.microsoft.com/en-us/fabric/enterprise/plan-capacity" target="_blank" rel="noopener">Plan your capacity size<span class="sr"> (opens in a new tab)</span></a></li>
+                <li><a href="https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps" target="_blank" rel="noopener">Publish a workspace app in Power BI<span class="sr"> (opens in a new tab)</span></a></li>
+                <li><a href="https://learn.microsoft.com/en-us/fabric/cicd/cicd-overview" target="_blank" rel="noopener">CI/CD in Microsoft Fabric<span class="sr"> (opens in a new tab)</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- BUILD ORDER -->
+    <section id="plan" class="doc-section">
+        <div class="container">
+            <h2>Build order</h2>
+            <p class="decision"><strong>Decision:</strong> move the report first, then the data flow, then the write-back.</p>
+            <ol>
+                <li><strong>Report on Fabric.</strong> Load the existing gold tables into a lakehouse, convert the model to Direct Lake, add the All Companies role and publish the report. Readers get the same report with sign-in and security.</li>
+                <li><strong>Data flow.</strong> Add the pipeline and notebooks for bronze and silver, with the reconciliation check before gold is published.</li>
+                <li><strong>Write-back.</strong> Add the SQL database, the user data functions and the report buttons, so managers can save decisions from day one.</li>
+                <li><strong>Job triage app.</strong> Rebuild the prototype as a Fabric app once Fabric apps are generally available, on the same functions and database.</li>
+            </ol>
+        </div>
+    </section>
+</main>
+
+<footer class="doc-footer">
+    <div class="container">
+        <a href="owencore.html">OwenCore documentation</a>
+        <a href="owencore-triage.html">Job triage app</a>
+        <a href="index.html">Back to portfolio</a>
+    </div>
+</footer>
+
+</body>
+</html>
