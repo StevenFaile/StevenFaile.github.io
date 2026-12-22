@@ -1115,3 +1115,14 @@ body.has-rail {
         animation: none !important;
     }
 }
+
+/* Phones: hide the icon rail. This must stay after the rail rules above, or they win. */
+@media (max-width: 768px) {
+    body.has-rail {
+        padding-left: 0;
+    }
+
+    .rail {
+        display: none;
+    }
+}
