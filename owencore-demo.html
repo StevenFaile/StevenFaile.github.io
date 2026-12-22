@@ -195,7 +195,7 @@
                 <button type="button" class="nav-arrow next" id="next" aria-label="Next slide" hidden><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                 <div class="dots" id="dots" hidden></div>
             </div>
-            <figcaption>Demo walkthrough of the OwenCore report, built in Power BI on fictional, synthetic data. This version adds the map of jobs at risk.</figcaption>
+            <figcaption>Demo walkthrough of the OwenCore report, built in Power BI on fictional, synthetic data. The pages follow the report's menu: Overview, Risk, Map, Glossary, the five model pages, then the Job detail page a reader opens from Risk.</figcaption>
         </figure>
     </div>
 </main>
@@ -208,19 +208,19 @@
 
 <script>
     (function () {
-        var base = 'assets/images/owencore/tour-map/';
+        var base = 'assets/images/owencore/tour-v3/';
         // Each slide: image, alt text and how long it stays on screen (ms)
         var slides = [
             { src: '1-overview.jpg', alt: 'Demo 1 of 10: Overview page', hold: 3200 },
             { src: '2-risk.jpg', alt: 'Demo 2 of 10: Risk page', hold: 2600 },
             { src: '3-map.jpg', alt: 'Demo 3 of 10: Map page', hold: 2600 },
-            { src: '4-job-detail.jpg', alt: 'Demo 4 of 10: Job detail page', hold: 2600 },
+            { src: '4-glossary.jpg', alt: 'Demo 4 of 10: Glossary page', hold: 2600 },
             { src: '5-model-checks.jpg', alt: 'Demo 5 of 10: Model checks page', hold: 2600 },
             { src: '6-star-schema.jpg', alt: 'Demo 6 of 10: Star schema page', hold: 2600 },
             { src: '7-security.jpg', alt: 'Demo 7 of 10: Security page', hold: 2600 },
             { src: '8-quality.jpg', alt: 'Demo 8 of 10: Quality page', hold: 2600 },
-            { src: '9-glossary.jpg', alt: 'Demo 9 of 10: Glossary page', hold: 2600 },
-            { src: '10-data-dictionary.jpg', alt: 'Demo 10 of 10: Data dictionary page', hold: 3000 }
+            { src: '9-data-dictionary.jpg', alt: 'Demo 9 of 10: Data dictionary page', hold: 2600 },
+            { src: '10-job-detail.jpg', alt: 'Demo 10 of 10: Job detail page', hold: 3000 }
         ];
 
         var loader = document.getElementById('demo-loader');
