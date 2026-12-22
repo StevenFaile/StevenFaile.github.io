@@ -115,6 +115,9 @@
             .model-diagram { overflow-x: auto; }
             .model-diagram img { width: 1000px; max-width: none; }
         }
+        /* dark.css hides the rail on phones, but a later rule in that file shows it again */
+        @media (max-width: 768px) { body.has-rail { padding-left: 0; } .rail { display: none; } }
+        .doc-section .btn { flex: 0 0 auto; }
     </style>
 </head>
 <body class="has-rail" id="top">
@@ -145,7 +148,7 @@
     <section id="purpose" class="doc-section">
         <div class="container">
             <h2>Purpose</h2>
-            <p>Loopline is a fictional cycle company. This report looks at its first-time buyers and how many of them come back. It measures two windows: an order within 90 days of the first order, and an order in the three calendar months after the first order. It then breaks the result down by month of first order, by country, and by whether the first order included a bike.</p>
+            <p>Loopline is a fictional cycle company. This report looks at its first-time buyers and how many of them come back. It measures two windows: an order within 90 days of the first order, and an order in the three calendar months after the first order. It then breaks the result down by month of first order, by country, and by whether the first order included a bike, and follows one group of buyers for 270 days.</p>
             <p>The report also compares sales for the latest 12 complete months with the 12 months before, so the repeat-purchase numbers can be read alongside overall growth.</p>
 
             <h3>Headline numbers</h3>
@@ -159,12 +162,16 @@
                     <div class="label">within 90 days, from the Aug to Oct 2003 group to the Jan to Mar 2004 group</div>
                 </div>
                 <div class="stat-card">
-                    <div class="value">6.5% to 6.1%</div>
-                    <div class="label">the same measure without Canada, which accounts for much of the change</div>
+                    <div class="value">23.7%</div>
+                    <div class="label">of the Aug to Oct 2003 group had ordered again by day 270 (818 of 3,454)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">38.3% to 20.7%</div>
+                    <div class="label">within 90 days in Canada. Every other country together went from 6.5% to 6.1%</div>
                 </div>
                 <div class="stat-card">
                     <div class="value">$16.47M</div>
-                    <div class="label">sales in the latest 12 complete months, 2.9 times the $5.76M of the year before, which holds bikes only</div>
+                    <div class="label">sales in the latest 12 complete months, against $5.76M. Sales on first orders went from $5.76M to $5.62M, so the rise is repeat orders</div>
                 </div>
             </div>
         </div>
@@ -175,9 +182,9 @@
         <div class="container">
             <h2>Decisions this report supports</h2>
             <ol class="decision-list">
-                <li><strong>Is repeat buying getting better or worse for new customers?</strong> The 90-day rate moved from 10.5% (Aug to Oct 2003 group) to 7.3% (Jan to Mar 2004 group). The Come back and 90 days or 3 months pages show the rates by month.</li>
-                <li><strong>Does one country explain the change?</strong> The Overview page splits repeat rates by country. Without Canada, the 90-day rate is 6.5% to 6.1%, and Canada accounts for much of the change.</li>
-                <li><strong>Which categories and territories drive sales growth?</strong> The Year on year page compares the latest 12 complete months ($16.47M) with the year before ($5.76M, which holds bikes only), split by category and territory. Bikes alone are up 169%.</li>
+                <li><strong>Is repeat buying slowing, and where?</strong> The 90-day rate moved from 10.5% (Aug to Oct 2003 group) to 7.3% (Jan to Mar 2004 group). The Canada page shows a fall from 38.3% to 20.7% there, and 6.5% to 6.1% everywhere else. Outside Canada, buyers with no bike in their first order held at 8.0% to 8.2%.</li>
+                <li><strong>How long should a repeat target run?</strong> The After 90 days page follows 3,454 buyers for 270 days. By day 90, 10.5% had ordered again. By day 270 it was 23.7%.</li>
+                <li><strong>What drives the sales growth?</strong> The Year on year page compares the latest 12 complete months ($16.47M) with the year before ($5.76M, bikes only). Bike sales are up 169%, but sales on first orders slipped to $5.62M. The rise is repeat orders, which this sample only records from July 2003.</li>
             </ol>
             <p>The data shows whether these numbers move. It doesn't show why they move.</p>
         </div>
@@ -192,11 +199,12 @@
                 <strong>Read these before drawing conclusions.</strong>
                 <ul>
                     <li>July 2004 is incomplete. It is left out of the 12-month comparison.</li>
-                    <li>No customer places a second order before 1 July 2003, so repeat rates for the earliest months can't be measured.</li>
+                    <li>No customer places a second order before 1 July 2003, so repeat rates for the earliest months can't be measured, and years of repeat orders land in the latest year. Growth in this data says more about the sample than about demand.</li>
+                    <li>The date shift is not a whole number of years, so read no season into the months.</li>
                     <li>Differences between months or countries show what the data says. They don't show why it happens.</li>
                 </ul>
             </div>
-            <p>Photo on the report: ozanyavuzphoto on Pexels.</p>
+            <p>Photos: cyclist by ozanyavuzphoto, bicycles by Akhil s Nair and jersey by Munbaik Cycling Clothing (Pexels); saddle by Mitchel Lensink (Unsplash).</p>
         </div>
     </section>
 
@@ -207,7 +215,9 @@
             <ul>
                 <li>Built in Power BI Desktop as a PBIP project, with a semantic model and report pages.</li>
                 <li>Columns are loaded from prepared files, as the Data dictionary lineage shows.</li>
-                <li>Every measure and column is listed on the Data dictionary page, with control checks against the source file.</li>
+                <li>Every measure and column is listed on the Data dictionary page, with eight control checks against the source file.</li>
+                <li>A separate Python script recalculates the figures from Microsoft's source files, and each sentence with a number is checked against it.</li>
+                <li>The headline drawings are SVG pictures written in DAX. The trends are native Power BI charts, so a reader can hover and filter.</li>
             </ul>
         </div>
     </section>
@@ -241,11 +251,11 @@
     <section id="model" class="doc-section">
         <div class="container">
             <h2>Model and selected DAX</h2>
-            <p>The model has one Sales fact table with Date, Customer, Product and Territory dimensions, and a Cohort table of first-order months joined to Customer. The diagram is drawn from the model's relationship file, and each code block is copied unchanged from the model.</p>
+            <p>The model has one Sales fact table with Date, Customer, Product, Territory and Order timing dimensions, and a Cohort table of first-order months joined to Customer. The diagram is drawn from the model's relationship file, and each code block is copied unchanged from the model.</p>
             <!-- MODEL:START -->
 <figure class="model-diagram">
-    <img src="assets/images/diagrams/loopline-model.svg" width="1200" height="340" alt="Model diagram: one Sales fact table joined to Date, Customer, Product and Territory, with Cohort joined to Customer. 5 relationships, all active.">
-    <figcaption>The Sales table is the fact table. Cohort is a table of first-order months, joined to Customer by cohort month.</figcaption>
+    <img src="assets/images/diagrams/loopline-model.svg" width="1200" height="340" alt="Model diagram: one Sales fact table joined to Date, Customer, Product, Territory and Order timing, with Cohort joined to Customer. 6 relationships, all active.">
+    <figcaption>The Sales table is the fact table. Cohort is a table of first-order months, joined to Customer by cohort month. Order timing groups each sale by the time since the customer's first order.</figcaption>
 </figure>
 <p class="code-caption">Measure Returned within 90 days (Report Measures.tmdl): Customers who ordered again within 90 days of their first order.</p>
 <pre class="code-block" tabindex="0"><code>// First-time buyers who ordered again within 90 days.
@@ -263,6 +273,18 @@ IF ( [Three months measurable] = 1, DIVIDE ( [Returned in following 3 months], [
 VAR lastFirst = MAX ( Cohort[Latest first order date] )
 RETURN
     IF ( lastFirst + [Return window days] &lt;= [Data end date], 1, 0 )</code></pre>
+<p class="code-caption">Measure Follow-up repeat rate (Report Measures.tmdl): Share of the August to October 2003 first-time buyers who had ordered again by a given day.</p>
+<pre class="code-block" tabindex="0"><code>// Share of the August to October 2003 first-time buyers who had ordered again by a given day.
+VAR dayLimit = MAX ( 'Follow-up'[Day] )
+VAR a = CALCULATE ( [Anchor cohort first], REMOVEFILTERS ( Cohort ) )
+RETURN
+    CALCULATE (
+        DIVIDE (
+            COUNTROWS ( FILTER ( Customer, Customer[Days to return] &gt;= 1 &amp;&amp; Customer[Days to return] &lt;= dayLimit ) ) + 0,
+            COUNTROWS ( Customer )
+        ),
+        KEEPFILTERS ( FILTER ( ALL ( Cohort[Cohort month] ), Cohort[Cohort month] &gt;= a &amp;&amp; Cohort[Cohort month] &lt; EDATE ( a, 3 ) ) )
+    )</code></pre>
 <!-- MODEL:END -->
         </div>
     </section>
@@ -271,21 +293,39 @@ RETURN
     <section id="pages" class="doc-section">
         <div class="container">
             <h2>What is on each page</h2>
-            <ul class="page-list">
-                <li><strong>Overview:</strong> the headline repeat rate, a split by country, and a sales comparison. Start here.</li>
-                <li><strong>Come back:</strong> repeat rates by month of first order, and whether the first order included a bike.</li>
-                <li><strong>90 days or 3 months:</strong> the two repeat windows compared side by side, including how many customers count under both rules.</li>
-                <li><strong>Year on year:</strong> sales by category and by territory, comparing the latest 12 months with the year before.</li>
-                <li><strong>Terms:</strong> plain-English definitions of the terms used across the report, with examples and edge cases.</li>
-                <li><strong>Data dictionary:</strong> every table, column and measure the report reads, with definitions, lineage and control checks.</li>
-            </ul>
-
             <p><a href="loopline2c-demo.html" class="btn btn-secondary">View Dashboard</a></p>
-
-            <div class="figure">
-                <img src="assets/images/loopline2c/overview.png" alt="Loopline Overview page showing the 8.5 percent repeat rate and sales cards" loading="lazy">
-                <figcaption>Overview: the headline repeat rate and sales comparison.</figcaption>
-            </div>
+            <figure class="figure">
+                <a href="assets/images/loopline3/1-overview.jpg" target="_blank" rel="noopener"><img src="assets/images/loopline3/1-overview.jpg" width="1440" height="810" alt="Loopline Overview page" loading="lazy" style="height:auto"></a>
+                <figcaption><strong>Overview:</strong> 8.5% of first-time buyers ordered again within 90 days. The slowdown is mostly in Canada, and the sales growth is repeat orders.</figcaption>
+            </figure>
+            <figure class="figure">
+                <a href="assets/images/loopline3/2-come-back.jpg" target="_blank" rel="noopener"><img src="assets/images/loopline3/2-come-back.jpg" width="1440" height="810" alt="Loopline Come back page" loading="lazy" style="height:auto"></a>
+                <figcaption><strong>Come back:</strong> The 90-day rate fell from 10.5% to 7.3%. Buyers whose first order had no bike return far more often.</figcaption>
+            </figure>
+            <figure class="figure">
+                <a href="assets/images/loopline3/3-after-90-days.jpg" target="_blank" rel="noopener"><img src="assets/images/loopline3/3-after-90-days.jpg" width="1440" height="810" alt="Loopline After 90 days page" loading="lazy" style="height:auto"></a>
+                <figcaption><strong>After 90 days:</strong> Most repeat buyers return later: 10.5% by day 90, 23.7% by day 270.</figcaption>
+            </figure>
+            <figure class="figure">
+                <a href="assets/images/loopline3/4-canada.jpg" target="_blank" rel="noopener"><img src="assets/images/loopline3/4-canada.jpg" width="1440" height="810" alt="Loopline Canada page" loading="lazy" style="height:auto"></a>
+                <figcaption><strong>Canada:</strong> Canada fell from 38.3% to 20.7%. Every other country together went from 6.5% to 6.1%.</figcaption>
+            </figure>
+            <figure class="figure">
+                <a href="assets/images/loopline3/5-90-days-or-3-months.jpg" target="_blank" rel="noopener"><img src="assets/images/loopline3/5-90-days-or-3-months.jpg" width="1440" height="810" alt="Loopline 90 days or 3 months page" loading="lazy" style="height:auto"></a>
+                <figcaption><strong>90 days or 3 months:</strong> Each rule counts 773 buyers, but 222 of them are counted by only one rule.</figcaption>
+            </figure>
+            <figure class="figure">
+                <a href="assets/images/loopline3/6-year-on-year.jpg" target="_blank" rel="noopener"><img src="assets/images/loopline3/6-year-on-year.jpg" width="1440" height="810" alt="Loopline Year on year page" loading="lazy" style="height:auto"></a>
+                <figcaption><strong>Year on year:</strong> Bike sales rose 169%, yet sales on first orders slipped from $5.76M to $5.62M.</figcaption>
+            </figure>
+            <figure class="figure">
+                <a href="assets/images/loopline3/7-terms.jpg" target="_blank" rel="noopener"><img src="assets/images/loopline3/7-terms.jpg" width="1440" height="810" alt="Loopline Terms page" loading="lazy" style="height:auto"></a>
+                <figcaption><strong>Terms:</strong> Every term in the report in plain English, with an edge case for each.</figcaption>
+            </figure>
+            <figure class="figure">
+                <a href="assets/images/loopline3/8-data-dictionary.jpg" target="_blank" rel="noopener"><img src="assets/images/loopline3/8-data-dictionary.jpg" width="1440" height="810" alt="Loopline Data dictionary page" loading="lazy" style="height:auto"></a>
+                <figcaption><strong>Data dictionary:</strong> Every field and measure, read from the model, with eight checks against the source file.</figcaption>
+            </figure>
         </div>
     </section>
 </main>
