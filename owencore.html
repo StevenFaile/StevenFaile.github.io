@@ -129,6 +129,7 @@
     <a href="#challenge" class="rail-link" title="Technical challenge and solution" aria-label="Technical challenge and solution"><i class="fas fa-puzzle-piece"></i></a>
     <a href="#model" class="rail-link" title="Model and selected DAX" aria-label="Model and selected DAX"><i class="fas fa-diagram-project"></i></a>
     <a href="#pages" class="rail-link" title="What is on each page" aria-label="What is on each page"><i class="fas fa-table-cells-large"></i></a>
+    <a href="#app" class="rail-link" title="Job triage app" aria-label="Job triage app"><i class="fas fa-clipboard-check"></i></a>
 </nav>
 
 <header class="doc-header">
@@ -294,6 +295,23 @@ RETURN
             <div class="figure">
                 <img src="assets/images/owencore/tour-v3/1-overview.jpg" width="1600" height="900" alt="OwenCore Overview page: a green sign reading revenue up 5.3% and margin down 1.1 points, five figures, monthly revenue and margin by company" loading="lazy">
                 <figcaption>Overview: the headline sign, five figures against last year, monthly revenue and margin by company.</figcaption>
+            </div>
+        </div>
+    </section>
+
+    <!-- JOB TRIAGE APP -->
+    <section id="app" class="doc-section">
+        <div class="container">
+            <h2>Job triage app (Fabric App concept)</h2>
+            <p>The report shows which jobs are at risk. The job triage app is where a manager acts on them. For each of the 14 jobs at risk, the manager names an owner, then agrees a recovery plan with a due date and a next step, or escalates the job with a reason. Every decision is listed in the app's Activity view.</p>
+            <p>The app uses the same invented data as the report and the same rule for a job at risk: cost performance (CPI) to date under 0.95, or schedule performance (SPI) to date under 0.90. That is why both show 14 of the 64 open jobs.</p>
+            <p>It is a front-end prototype, not deployed to Fabric. Decisions stay in your browser and there is no sign-in. The app page explains what a deployed Fabric App would add.</p>
+
+            <p><a href="owencore-triage.html" class="btn btn-secondary">Open App</a></p>
+
+            <div class="figure">
+                <img src="assets/images/owencore/triage.jpg" width="1600" height="900" alt="OwenCore job triage app: the headline 14 jobs need an owner, the list of jobs at risk with their CPI and SPI, and the selected job's figures and trend" loading="lazy">
+                <figcaption>Job triage: the jobs at risk on the left, the selected job's figures and trend on the right. The decision form sits below the trend.</figcaption>
             </div>
         </div>
     </section>
