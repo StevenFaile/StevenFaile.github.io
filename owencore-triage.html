@@ -122,12 +122,17 @@ th{font-weight:600}
 .through{margin-left:0;padding-bottom:10px}header .wrap{gap:6px 18px;padding-top:10px}
 .how td,.how th{display:block;padding:4px 0;border:0}.how tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.how thead{display:none}
 .how td::before{content:attr(data-l);display:block;font-size:14px;color:var(--mut)}
-.concept a{display:inline-block;padding:10px 0}
+.concept a{display:inline-block;padding:10px 0}.links{gap:0 20px}
 .limtog{display:inline-block;margin-top:14px}.limits{display:none}.top.lim-open .limits{display:flex}
 .tolist,.tolist:focus{display:none}
 .sofar{white-space:normal}.sofar.none{display:none}
+.limits{flex:1 1 100%}
+.row,.cols{grid-template-columns:24px minmax(0,1fr) 54px 54px 10px;padding-left:14px;padding-right:12px}
+.row b{hyphens:auto;overflow-wrap:anywhere}
+.row::after{content:"";width:8px;height:8px;border-top:2px solid var(--mut);border-right:2px solid var(--mut);transform:rotate(45deg);margin-left:-2px}
 #toast{left:16px;right:16px;bottom:16px;max-width:none}
 }
+@media(max-width:360px){.row,.cols{grid-template-columns:22px minmax(0,1fr) 50px 50px 10px;gap:6px}}
 </style>
 </head>
 <body>
@@ -207,7 +212,7 @@ function list(){
 function heads(){
  var r=JOBS.filter(risk),c=function(s){return r.filter(function(j){return dec(j).status===s}).length},n=c('none'),a=c('assigned'),p=c('plan'),e=c('esc'),both=r.filter(function(j){return cost(j)&&late(j)}).length,done=[];
  if(a)done.push(pl(a,'owner assigned','owners assigned'));
- $('lead').textContent=r.length&&!n?'Review plans as they come due. Every decision is listed in Activity.':'Choose a job, name an owner and save. Your decisions appear in Activity.';if(p)done.push(pl(p,'plan agreed','plans agreed'));if(e)done.push(e+' escalated');
+ $('lead').textContent=r.length&&!n?'Review plans as they come due. Every decision is listed in Activity.':matchMedia('(max-width:960px)').matches?'Tap a job to see its figures and decide what happens next.':'Choose a job, name an owner and save. Your decisions appear in Activity.';if(p)done.push(pl(p,'plan agreed','plans agreed'));if(e)done.push(e+' escalated');
  $('head').textContent=!r.length?'No open job misses these limits':n?pl(n,'job needs an owner','jobs need an owner'):a?pl(a,'job needs a recovery plan','jobs need a recovery plan'):'Every job at risk has a plan or is escalated';
  $('sub').textContent=r.length+' of '+JOBS.length+' open jobs are at risk: '+r.filter(cost).length+' miss the cost limit and '+r.filter(late).length+' the schedule limit'+(both?' ('+both+' '+(both===1?'misses':'miss')+' both)':'')+'.';
  $('sofar').textContent=done.length?'So far: '+done.join(', ')+'.':'No decisions saved yet.';$('sofar').classList.toggle('none',!done.length);
