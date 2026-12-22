@@ -37,128 +37,36 @@
             color: var(--muted);
             font-size: 0.9rem;
         }
-        .demo-stage {
-            padding: 48px 0 72px;
+        .demo-stage { padding: 32px 0 64px; }
+        .demo-stage .container { max-width: 1480px; }
+        .demo-stage figure { margin: 0 auto; max-width: calc((100vh - 210px) * 16 / 9); min-width: min(100%, 720px); }
+        .slide-link { display: block; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; background: #F6F7F5; }
+        .slide-link img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+        .demo-stage figcaption { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: start; padding: 16px 0 0; }
+        .slide-text { min-height: 3.6em; max-width: 760px; }
+        .slide-title { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-strong); }
+        .slide-count { color: var(--muted); font-weight: 600; font-size: 0.95rem; margin-left: 8px; }
+        .slide-text p { color: var(--text); font-size: 1rem; line-height: 1.6; }
+        .slide-controls { display: flex; gap: 10px; }
+        .slide-controls button { cursor: pointer; font-size: 0.95rem; min-height: 46px; }
+        .page-tabs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding-top: 8px; }
+        .page-tabs button {
+            font: 600 0.9rem var(--font-body); color: var(--text); background: var(--surface); border: 1px solid var(--border-strong);
+            border-radius: 8px; padding: 9px 14px; min-height: 44px; cursor: pointer;
         }
-        .demo-stage figure {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 14px;
-            max-width: 960px;
-            margin: 0 auto;
+        .page-tabs button:hover { border-color: var(--accent); }
+        .page-tabs button[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+        .demo-hint { grid-column: 1 / -1; color: var(--muted); font-size: 0.9rem; }
+        @media (max-width: 720px) {
+            .demo-stage { padding: 20px 0 48px; }
+            .demo-stage .container { width: 100%; padding: 0 14px; }
+            .demo-stage figcaption { grid-template-columns: 1fr; }
+            .slide-controls button { flex: 1; }
         }
-        .demo-stage img {
-            display: block;
-            width: 100%;
-            border-radius: 8px;
-        }
-        [hidden] {
-            display: none !important;
-        }
-        .demo-frame {
-            position: relative;
-            min-height: 240px;
-        }
-        .slides {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border-radius: 8px;
-            overflow: hidden;
-            background: var(--bg);
-        }
-        .slide {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            opacity: 0;
-            transition: opacity 0.7s ease;
-        }
-        .slide.is-active {
-            opacity: 1;
-        }
-        .dots {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 14px;
-        }
-        .dot {
-            width: 11px;
-            height: 11px;
-            padding: 0;
-            border-radius: 50%;
-            border: 1px solid var(--border-strong);
-            background: transparent;
-            cursor: pointer;
-        }
-        .dot.is-active {
-            background: var(--accent);
-            border-color: var(--accent);
-        }
-        .demo-loader {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            background: var(--surface);
-            border-radius: 8px;
-            color: var(--muted);
-            font-family: var(--font-heading);
-            font-weight: 700;
-            z-index: 1;
-        }
-        .spinner {
-            width: 38px;
-            height: 38px;
-            border: 3px solid var(--border-strong);
-            border-top-color: var(--accent);
-            border-radius: 50%;
-            animation: spin 0.9s linear infinite;
-        }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        .nav-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 2;
-            width: 46px;
-            height: 46px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            border: 1px solid var(--border-strong);
-            background: rgba(10, 11, 15, 0.78);
-            color: var(--text-strong);
-            font-size: 1rem;
-            cursor: pointer;
-            transition: border-color 0.2s ease, color 0.2s ease;
-        }
-        .nav-arrow:hover,
-        .nav-arrow:focus-visible {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-        .nav-arrow.prev {
-            left: 24px;
-        }
-        .nav-arrow.next {
-            right: 24px;
-        }
-        .demo-stage figcaption {
-            color: var(--muted);
-            font-size: 0.95rem;
-            padding: 14px 4px 2px;
-        }
+        .btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+        /* dark.css hides the rail on phones, but a later rule in that file shows it again */
+        @media (max-width: 768px) { body.has-rail { padding-left: 0; } .rail { display: none; } }
+        .demo-bar .btn { flex: 0 0 auto; }
     </style>
 </head>
 <body class="has-rail">
@@ -176,7 +84,7 @@
     <div class="container">
         <div>
             <strong>OwenCore demo</strong>
-            <small>Ten report pages, shown in order. Use the button to return to the portfolio.</small>
+            <small>Ten report pages. Move through them at your own pace.</small>
         </div>
         <a href="index.html" class="btn">Back to portfolio</a>
     </div>
@@ -184,18 +92,33 @@
 
 <main class="demo-stage">
     <div class="container">
-        <figure>
-            <div class="demo-frame" id="demo-frame">
-                <div class="demo-loader" id="demo-loader" role="status" aria-live="polite">
-                    <span class="spinner" aria-hidden="true"></span>
-                    <span id="demo-loader-text">Loading...</span>
+        <figure id="demo">
+            <a class="slide-link" id="slide-link" href="assets/images/owencore/tour-v3/1-overview.jpg" target="_blank" rel="noopener" title="Open this page full size">
+                <img id="slide" src="assets/images/owencore/tour-v3/1-overview.jpg" width="1600" height="900" alt="OwenCore report, Overview page. Revenue is up 5.3% to $949.8M for January to November 2026, but margin is down 1.1 points to 11.6%.">
+            </a>
+            <figcaption>
+                <div class="slide-text" aria-live="polite">
+                    <span class="slide-title" id="slide-title">Overview</span><span class="slide-count" id="slide-count">1 of 10</span>
+                    <p id="slide-note">Revenue is up 5.3% to $949.8M for January to November 2026, but margin is down 1.1 points to 11.6%.</p>
                 </div>
-                <div class="slides" id="slides"></div>
-                <button type="button" class="nav-arrow prev" id="prev" aria-label="Previous slide" hidden><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-                <button type="button" class="nav-arrow next" id="next" aria-label="Next slide" hidden><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-                <div class="dots" id="dots" hidden></div>
-            </div>
-            <figcaption>Demo walkthrough of the OwenCore report, built in Power BI on fictional, synthetic data. The pages follow the report's menu: Overview, Risk, Map, Glossary, the five model pages, then the Job detail page a reader opens from Risk.</figcaption>
+                <div class="slide-controls">
+                    <button type="button" class="btn btn-secondary" id="prev">Previous</button>
+                    <button type="button" class="btn" id="next">Next page</button>
+                </div>
+                <ul class="page-tabs" aria-label="Report pages">
+                    <li><button type="button" data-slide="0" aria-current="true">Overview</button></li>
+                    <li><button type="button" data-slide="1">Risk</button></li>
+                    <li><button type="button" data-slide="2">Map</button></li>
+                    <li><button type="button" data-slide="3">Glossary</button></li>
+                    <li><button type="button" data-slide="4">Model checks</button></li>
+                    <li><button type="button" data-slide="5">Star schema</button></li>
+                    <li><button type="button" data-slide="6">Security</button></li>
+                    <li><button type="button" data-slide="7">Quality</button></li>
+                    <li><button type="button" data-slide="8">Data dictionary</button></li>
+                    <li><button type="button" data-slide="9">Job detail</button></li>
+                </ul>
+                <p class="demo-hint">Select the picture to open it full size. The left and right arrow keys work too. Built in Power BI on invented data; OwenCore is a fictional company. A reader opens Job detail from the Risk page.</p>
+            </figcaption>
         </figure>
     </div>
 </main>
@@ -209,118 +132,49 @@
 <script>
     (function () {
         var base = 'assets/images/owencore/tour-v3/';
-        // Each slide: image, alt text and how long it stays on screen (ms)
+        // Each page of the report: picture, name and the one thing it says. Nothing moves on by itself.
         var slides = [
-            { src: '1-overview.jpg', alt: 'Demo 1 of 10: Overview page', hold: 3200 },
-            { src: '2-risk.jpg', alt: 'Demo 2 of 10: Risk page', hold: 2600 },
-            { src: '3-map.jpg', alt: 'Demo 3 of 10: Map page', hold: 2600 },
-            { src: '4-glossary.jpg', alt: 'Demo 4 of 10: Glossary page', hold: 2600 },
-            { src: '5-model-checks.jpg', alt: 'Demo 5 of 10: Model checks page', hold: 2600 },
-            { src: '6-star-schema.jpg', alt: 'Demo 6 of 10: Star schema page', hold: 2600 },
-            { src: '7-security.jpg', alt: 'Demo 7 of 10: Security page', hold: 2600 },
-            { src: '8-quality.jpg', alt: 'Demo 8 of 10: Quality page', hold: 2600 },
-            { src: '9-data-dictionary.jpg', alt: 'Demo 9 of 10: Data dictionary page', hold: 2600 },
-            { src: '10-job-detail.jpg', alt: 'Demo 10 of 10: Job detail page', hold: 3000 }
+            {"src": "1-overview.jpg", "title": "Overview", "note": "Revenue is up 5.3% to $949.8M for January to November 2026, but margin is down 1.1 points to 11.6%."},
+            {"src": "2-risk.jpg", "title": "Risk", "note": "14 of 64 open jobs are at risk: 8 over the cost limit and 7 behind schedule, with Union Grove Grade on both lists."},
+            {"src": "3-map.jpg", "title": "Map", "note": "California has 4 of the 14 jobs at risk. New York has only two open jobs, and both are at risk."},
+            {"src": "4-glossary.jpg", "title": "Glossary", "note": "Every KPI and term in plain English, with how it is calculated and how to read it."},
+            {"src": "5-model-checks.jpg", "title": "Model checks", "note": "All 17 checked figures match the source files, and all 520 model objects have a description."},
+            {"src": "6-star-schema.jpg", "title": "Star schema", "note": "One model holds 9 fact tables, 10 dimensions and 275 measures, with no calculated columns."},
+            {"src": "7-security.jpg", "title": "Security", "note": "Each region sees only its own jobs, and field staff cannot see pay rates. Two of the three roles are tested with a query, one by logic only."},
+            {"src": "8-quality.jpg", "title": "Quality", "note": "The checks and 21 timed queries behind the report. The slowest query takes 88 ms, against a target of under 500 ms."},
+            {"src": "9-data-dictionary.jpg", "title": "Data dictionary", "note": "Every table, column and measure, with its description, definition and lineage."},
+            {"src": "10-job-detail.jpg", "title": "Job detail", "note": "Union Grove Grade misses both limits: cost performance is 0.921 and schedule performance is 0.886."}
         ];
-
-        var loader = document.getElementById('demo-loader');
-        var text = document.getElementById('demo-loader-text');
-        var spinner = loader.querySelector('.spinner');
-        var slidesEl = document.getElementById('slides');
-        var dotsEl = document.getElementById('dots');
-        var images = [];
         var current = 0;
-        var timer = null;
+        var get = function (id) { return document.getElementById(id); };
+        var tabs = document.querySelectorAll('.page-tabs button');
 
-        function setLoading(count) {
-            text.textContent = 'Loading ' + count + ' of ' + slides.length + '...';
+        function preload(i) { if (slides[i]) { new Image().src = base + slides[i].src; } }
+
+        function show(i) {
+            current = Math.max(0, Math.min(slides.length - 1, i));
+            var page = slides[current];
+            get('slide').src = base + page.src;
+            get('slide').alt = 'OwenCore report, ' + page.title + ' page. ' + page.note;
+            get('slide-link').href = base + page.src;
+            get('slide-title').textContent = page.title;
+            get('slide-count').textContent = (current + 1) + ' of ' + slides.length;
+            get('slide-note').textContent = page.note;
+            get('prev').disabled = current === 0;
+            get('next').disabled = current === slides.length - 1;
+            tabs.forEach(function (tab, n) { tab.setAttribute('aria-current', n === current ? 'true' : 'false'); });
+            preload(current + 1);
         }
 
-        function show(index) {
-            current = index;
-            images.forEach(function (img, i) { img.classList.toggle('is-active', i === index); });
-            dotsEl.querySelectorAll('.dot').forEach(function (dot, i) {
-                dot.classList.toggle('is-active', i === index);
-                dot.setAttribute('aria-current', i === index ? 'true' : 'false');
-            });
-        }
-
-        var paused = false;
-
-        function scheduleNext() {
-            clearTimeout(timer);
-            if (paused) { return; }
-            timer = setTimeout(function () {
-                show((current + 1) % slides.length);
-                scheduleNext();
-            }, slides[current].hold);
-        }
-
-        function jumpTo(index) {
-            show(index);
-            scheduleNext();
-        }
-
-        function step(delta) {
-            jumpTo((current + delta + slides.length) % slides.length);
-        }
-
-        document.getElementById('prev').addEventListener('click', function () { step(-1); });
-        document.getElementById('next').addEventListener('click', function () { step(1); });
-
-        // Hovering over the slide pauses the show so a reader can take their time
-        var frame = document.getElementById('demo-frame');
-        frame.addEventListener('mouseenter', function () { paused = true; clearTimeout(timer); });
-        frame.addEventListener('mouseleave', function () { paused = false; if (images.length) { scheduleNext(); } });
-
+        get('prev').addEventListener('click', function () { show(current - 1); });
+        get('next').addEventListener('click', function () { show(current + 1); });
+        tabs.forEach(function (tab, n) { tab.addEventListener('click', function () { show(n); }); });
         document.addEventListener('keydown', function (event) {
-            if (!images.length) { return; }
-            if (event.key === 'ArrowLeft') { step(-1); }
-            if (event.key === 'ArrowRight') { step(1); }
+            if (event.altKey || event.ctrlKey || event.metaKey) { return; }
+            if (event.key === 'ArrowLeft') { show(current - 1); }
+            if (event.key === 'ArrowRight') { show(current + 1); }
         });
-
-        function fail() {
-            spinner.hidden = true;
-            text.textContent = "Couldn't load the demo. Please refresh the page.";
-        }
-
-        // Preload every slide so the show never stalls mid-way
-        var loaded = 0;
-        var failed = false;
-        var sources = slides.map(function (slide) {
-            return new Promise(function (resolve, reject) {
-                var img = new Image();
-                img.onload = function () { loaded += 1; setLoading(loaded); resolve(img); };
-                img.onerror = reject;
-                img.src = base + slide.src;
-            });
-        });
-        setLoading(0);
-
-        Promise.all(sources).then(function (loadedImages) {
-            loadedImages.forEach(function (preloaded, i) {
-                var img = document.createElement('img');
-                img.className = 'slide';
-                img.src = preloaded.src;
-                img.alt = slides[i].alt;
-                slidesEl.appendChild(img);
-                images.push(img);
-
-                var dot = document.createElement('button');
-                dot.type = 'button';
-                dot.className = 'dot';
-                dot.setAttribute('aria-label', 'Show slide ' + (i + 1));
-                dot.addEventListener('click', function () { jumpTo(i); });
-                dotsEl.appendChild(dot);
-            });
-            dotsEl.hidden = false;
-            document.getElementById('prev').hidden = false;
-            document.getElementById('next').hidden = false;
-            loader.hidden = true;
-            jumpTo(0);
-        }).catch(function () {
-            if (!failed) { failed = true; fail(); }
-        });
+        show(0);
     })();
 </script>
 </body>
